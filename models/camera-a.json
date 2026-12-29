@@ -159,7 +159,23 @@
      "color": "#7ec8e3"
     }
    ],
-   "quote": null
+   "quote": null,
+   "labels": [
+    {
+     "shape": 1,
+     "face": "front",
+     "text": "50mm",
+     "size": 2.5,
+     "color": "#ffffff"
+    },
+    {
+     "shape": 1,
+     "face": "front",
+     "text": "1:1.8",
+     "size": 2.5,
+     "color": "#ffffff"
+    }
+   ]
   },
   {
    "id": "lens_mount_ring",
@@ -581,7 +597,16 @@
      "color": "#c0c5ca"
     }
    ],
-   "quote": null
+   "quote": null,
+   "labels": [
+    {
+     "shape": 0,
+     "face": "bottom",
+     "text": "OPEN",
+     "size": 2.0,
+     "color": "#ffffff"
+    }
+   ]
   },
   {
    "id": "rewind_crank",
@@ -644,6 +669,22 @@
      ],
      "r": 1.8,
      "h": 4
+    }
+   ],
+   "labels": [
+    {
+     "shape": 1,
+     "face": "top",
+     "text": "100",
+     "size": 1.2,
+     "color": "#ffffff"
+    },
+    {
+     "shape": 1,
+     "face": "top",
+     "text": "ASA",
+     "size": 1.5,
+     "color": "#ffffff"
     }
    ]
   },
@@ -719,6 +760,22 @@
      "material": "matte_plastic",
      "color": "#1a1b1e"
     }
+   ],
+   "labels": [
+    {
+     "shape": 0,
+     "face": "top",
+     "text": "S",
+     "size": 1.5,
+     "color": "#e63946"
+    },
+    {
+     "shape": 0,
+     "face": "top",
+     "text": "10",
+     "size": 1.5,
+     "color": "#ffffff"
+    }
    ]
   },
   {
@@ -757,6 +814,29 @@
      "h": 1,
      "material": "brushed_steel",
      "color": "#d4d8dc"
+    }
+   ],
+   "labels": [
+    {
+     "shape": 0,
+     "face": "top",
+     "text": "1000",
+     "size": 1.8,
+     "color": "#ffffff"
+    },
+    {
+     "shape": 0,
+     "face": "top",
+     "text": "60",
+     "size": 1.8,
+     "color": "#ffffff"
+    },
+    {
+     "shape": 0,
+     "face": "top",
+     "text": "B",
+     "size": 1.8,
+     "color": "#ffffff"
     }
    ]
   },
@@ -798,6 +878,22 @@
      "h": 4,
      "hole": 1.4,
      "bevel": 0.4
+    }
+   ],
+   "labels": [
+    {
+     "shape": 0,
+     "face": "top",
+     "text": "A",
+     "size": 1.5,
+     "color": "#ffffff"
+    },
+    {
+     "shape": 0,
+     "face": "top",
+     "text": "L",
+     "size": 1.5,
+     "color": "#ffffff"
     }
    ]
   },
@@ -1331,7 +1427,16 @@
      "r": 1
     }
    ],
-   "quote": null
+   "quote": null,
+   "labels": [
+    {
+     "shape": 1,
+     "face": "front",
+     "text": "S",
+     "size": 2.0,
+     "color": "#ffffff"
+    }
+   ]
   },
   {
    "id": "front_body_shell",

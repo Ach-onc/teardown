@@ -133,6 +133,22 @@
      "color": "#d4af37",
      "material": "gold"
     }
+   ],
+   "labels": [
+    {
+     "shape": 0,
+     "face": "top",
+     "text": "+",
+     "size": 4.0,
+     "color": "#ffffff"
+    },
+    {
+     "shape": 2,
+     "face": "bottom",
+     "text": "-",
+     "size": 4.0,
+     "color": "#ffffff"
+    }
    ]
   },
   {
@@ -851,6 +867,36 @@
      "bevel": 0.8,
      "color": "#ddaa11"
     }
+   ],
+   "labels": [
+    {
+     "shape": 0,
+     "face": "front",
+     "text": "A",
+     "size": 5.0,
+     "color": "#ffffff"
+    },
+    {
+     "shape": 1,
+     "face": "front",
+     "text": "B",
+     "size": 5.0,
+     "color": "#ffffff"
+    },
+    {
+     "shape": 2,
+     "face": "front",
+     "text": "X",
+     "size": 5.0,
+     "color": "#ffffff"
+    },
+    {
+     "shape": 3,
+     "face": "front",
+     "text": "Y",
+     "size": 5.0,
+     "color": "#ffffff"
+    }
    ]
   },
   {
@@ -1046,6 +1092,22 @@
      ],
      "r": 1
     }
+   ],
+   "labels": [
+    {
+     "shape": 0,
+     "face": "top",
+     "text": "LB",
+     "size": 2.5,
+     "color": "#888888"
+    },
+    {
+     "shape": 1,
+     "face": "top",
+     "text": "RB",
+     "size": 2.5,
+     "color": "#888888"
+    }
    ]
   },
   {
@@ -1099,6 +1161,15 @@
      "color": "#888888",
      "material": "magnet"
     }
+   ],
+   "labels": [
+    {
+     "shape": 0,
+     "face": "top",
+     "text": "LT",
+     "size": 2.5,
+     "color": "#888888"
+    }
    ]
   },
   {
@@ -1151,6 +1222,15 @@
      "h": 12,
      "color": "#888888",
      "material": "magnet"
+    }
+   ],
+   "labels": [
+    {
+     "shape": 0,
+     "face": "top",
+     "text": "RT",
+     "size": 2.5,
+     "color": "#888888"
     }
    ]
   },

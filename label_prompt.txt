@@ -1,0 +1,5 @@
+Below are the parts of a 3D model of: {TITLE}
+List the lettering and symbols a person would really see printed or moulded on it: button letters, dial numbers, "+" and "-", port names, scale marks. Only text you are sure the real product has. No brand names or logos. Internal chips get none.
+Return JSON {"labels":[{"part": part id, "shape": index in that part's shape list, "face": "front"|"back"|"top"|"bottom"|"left"|"right" (the side of the object it can be read from), "text": up to 10 characters, "size": letter height in mm that fits on that shape, "color": "#hex"}]}
+Units mm, X right, Y up, Z toward the viewer.
+{PARTS}

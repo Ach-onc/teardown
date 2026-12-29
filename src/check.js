@@ -12,7 +12,7 @@ function samples(meshes, n) {                                        // points s
   return out;
 }
 export function check(parts) {
-  const L = parts.map(p => { const meshes = []; p.o.updateWorldMatrix(true, true); p.o.traverse(m => m.isMesh && meshes.push(m)); for (const m of meshes) m.geometry.boundsTree ??= new MeshBVH(m.geometry);
+  const L = parts.map(p => { const meshes = []; p.o.updateWorldMatrix(true, true); p.o.traverse(m => m.isMesh && !m.userData.decal && meshes.push(m)); for (const m of meshes) m.geometry.boundsTree ??= new MeshBVH(m.geometry);
     return { p, id: p.d.id, name: p.d.name, meshes, boxes: meshes.map(m => new THREE.Box3().setFromObject(m)), box: new THREE.Box3().setFromObject(p.o) }; }).filter(l => l.meshes.length);
   for (const l of L) l.pts = samples(l.meshes, 220);
   const depth = (pt, m) => { ray.set(pt, DIR); ray.far = 1e5; if (ray.intersectObject(m, false).length % 2 === 0) return 0;            // odd number of walls crossed = inside

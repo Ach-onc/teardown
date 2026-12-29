@@ -1,49 +1,57 @@
+// The page: loads a model, takes it apart, and keeps improving the picture while nothing moves.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { N8AOPass } from 'n8ao';
-import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
-import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
-import { buildPart } from './build.js';
+import { makeView } from './view.js';
+import { buildModel } from './build.js';
 import { check } from './check.js';
-const $ = s => document.querySelector(s), MODELS = window.MODELS, warnings = [];
-const r = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
-r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1; $('#stage').append(r.domElement);
-const scene = new THREE.Scene(); scene.background = new THREE.Color('#d9d6d0'); scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), .03).texture; scene.environmentIntensity = .62;
-const cam = new THREE.PerspectiveCamera(28, 1, 1, 8000), ctl = new OrbitControls(cam, r.domElement); ctl.enableDamping = true;
-const key = new THREE.DirectionalLight('#fff3e2', 1.9); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0004; key.shadow.normalBias = .3; scene.add(key, key.target);
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShadowMaterial({ opacity: .22 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
-const comp = new EffectComposer(r, new THREE.WebGLRenderTarget(1, 1, { samples: 4, type: THREE.HalfFloatType })), ao = new N8AOPass(scene, cam, 1, 1); ao.configuration.gammaCorrection = false; ao.configuration.intensity = 2.5; comp.addPass(ao); comp.addPass(new OutputPass());
-let parts = [], model, open = 0, target = 0, picked = null, group;
-const ease = t => t * t * (3 - 2 * t);
+const $ = s => document.querySelector(s), MODELS = window.MODELS, warnings = [], v = makeView($('#stage canvas')), { scene, cam, key, floor } = v, ctl = new OrbitControls(cam, v.r.domElement); ctl.enableDamping = true; ctl.maxPolarAngle = 1.75;
+const R = 24, LAMP = new THREE.Vector3(-42, 74, 58);                   // every model is shown at the same size, so one set of studio lights suits them all
+let parts = [], model, open = 0, target = 0, picked = null, stage, still = 0, shot = null, count = 0; const FRAMES = 128;
+const ease = t => t * t * (3 - 2 * t), wake = () => { still = 0; if (shot) { shot.done(); shot = null; } };
 function load(slug) {
-  model = MODELS[slug]; if (group) scene.remove(group); group = new THREE.Group(); scene.add(group); warnings.length = 0; picked = null;
-  parts = model.parts.map(d => { const o = buildPart(d, w => warnings.push(slug + ' ' + w)); group.add(o); return { d, o, v: new THREE.Vector3(...[0, 1, 2].map(i => +d.explode?.[i] || 0)), step: +d.step || 1 }; });
-  const last = Math.max(...parts.map(p => p.step)); parts.forEach(p => p.k = last > 1 ? (p.step - 1) / (last - 1) : 0);
+  wake(); model = MODELS[slug]; if (stage) { scene.remove(stage); stage.traverse(m => { m.geometry?.dispose(); [m.material].flat().forEach(x => { x?.map?.dispose(); x?.dispose(); }); }); } stage = new THREE.Group(); warnings.length = 0; picked = null;
+  parts = buildModel(model, w => warnings.push(slug + ' ' + w)).map((o, i) => { const d = model.parts[i]; stage.add(o); return { d, o, v: new THREE.Vector3(...[0, 1, 2].map(k => +d.explode?.[k] || 0)), step: +d.step || 1 }; });
+  const last = Math.max(...parts.map(p => p.step)); parts.forEach(p => p.k = last > 1 ? (p.step - 1) / (last - 1) : 0); stage.scale.setScalar(R / new THREE.Box3().setFromObject(stage).getBoundingSphere(new THREE.Sphere()).radius); scene.add(stage);
   $('h1').textContent = model.title; $('#sum').textContent = model.summary; $('#list').replaceChildren(...parts.map(p => { const b = document.createElement('button'); b.textContent = p.d.name; b.onclick = () => pick(p); p.b = b; return b; }));
   open = target = 0; $('#x').value = 0; pose(); frame(true); pick(null);
 }
-function pose() { for (const p of parts) p.o.position.copy(p.v).multiplyScalar(ease(Math.min(1, Math.max(0, (open * 1.7 - p.k * .7))))); }
-let fit = { c: new THREE.Vector3(), d: 500 };
-function frame(jump) { const b = new THREE.Box3().setFromObject(group), s = b.getBoundingSphere(new THREE.Sphere()); const d = s.radius / Math.sin(cam.fov * Math.PI / 360) / Math.min(1, cam.aspect) * .92; fit = { c: s.center, d }; floor.scale.setScalar(s.radius * 14); floor.position.set(s.center.x, b.min.y - .5, s.center.z);
-  if (jump) { cam.position.copy(s.center).add(new THREE.Vector3(.5, .38, .85).normalize().multiplyScalar(d)); ctl.target.copy(s.center); }
-  else { const v = cam.position.clone().sub(ctl.target).setLength(d); ctl.target.copy(s.center); cam.position.copy(s.center).add(v); }
-  key.position.copy(s.center).add(new THREE.Vector3(.5, 1, .7).multiplyScalar(s.radius * 2)); key.target.position.copy(s.center); const c = key.shadow.camera; c.left = c.bottom = -s.radius * 2.4; c.right = c.top = s.radius * 2.4; c.near = 1; c.far = s.radius * 9; c.updateProjectionMatrix();
-  ao.configuration.aoRadius = Math.max(4, s.radius * .06); ao.configuration.distanceFalloff = .6; }
+const pose = () => { for (const p of parts) p.o.position.copy(p.v).multiplyScalar(ease(Math.min(1, Math.max(0, open * 1.7 - p.k * .7)))); };
+// how far back the camera must be so every part is in the picture, with a margin
+function reach(dir, s) {
+  const right = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), dir).normalize(), up = new THREE.Vector3().crossVectors(dir, right), ty = Math.tan(cam.fov * Math.PI / 360) * .8, tx = ty * cam.aspect * 1.08, q = new THREE.Vector3(); let d = 10;
+  for (const p of parts) { const b = new THREE.Box3().setFromObject(p.o); for (let i = 0; i < 8; i++) { q.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).sub(s.center); d = Math.max(d, q.dot(dir) + Math.max(Math.abs(q.dot(right)) / tx, Math.abs(q.dot(up)) / ty)); } } return d;
+}
+let fit = { c: new THREE.Vector3(), d: 100 };
+function frame(jump) {
+  const b = new THREE.Box3().setFromObject(stage), s = b.getBoundingSphere(new THREE.Sphere()), dir = jump ? new THREE.Vector3(-.36, .36, .86).normalize() : cam.position.clone().sub(ctl.target).normalize(), d = reach(dir, s); fit = { c: s.center, d }; ctl.target.copy(s.center); cam.position.copy(s.center).addScaledVector(dir, d);
+  floor.position.y = b.min.y - .05; const k = Math.max(1, s.radius / R), c = key.shadow.camera; key.position.copy(LAMP).multiplyScalar(k).add(s.center); key.target.position.copy(s.center); key.target.updateMatrixWorld(); c.left = c.bottom = -s.radius * 1.9; c.right = c.top = s.radius * 1.9; c.near = 5; c.far = 260 * k; c.updateProjectionMatrix(); v.dirty = true;
+}
 function pick(p) {
-  picked = p; for (const q of parts) { q.b.className = q === p ? 'on' : ''; q.o.traverse(m => { if (m.isMesh) { m.material.emissive.set(q === p ? '#ff6a1a' : '#000'); m.material.emissiveIntensity = q === p ? .28 : 0; } }); }
+  wake(); picked = p; for (const q of parts) { q.b.className = q === p ? 'on' : ''; q.o.traverse(m => { if (m.isMesh) for (const x of [m.material].flat()) if (x.emissive) { x.userData.e ??= [x.emissive.getHex(), x.emissiveIntensity]; x.emissive.set(q === p ? '#ff7a2a' : x.userData.e[0]); x.emissiveIntensity = q === p ? .16 : x.userData.e[1]; } }); }
   $('#card').hidden = !p; if (!p) return; const s = model.sources?.[p.d.source]; $('#card h2').textContent = p.d.name; $('#card p').textContent = p.d.does;
   const a = $('#card a'); a.textContent = !s ? 'Best guess: no source names this part' : (s.exact ? 'Confirmed: ' : 'Typical for this kind of thing: ') + s.title; if (s && /^https:\/\/(www\.ifixit\.com|en\.wikipedia\.org)\//.test(s.url)) a.href = s.url; else a.removeAttribute('href');
 }
 const ray = new THREE.Raycaster(); let down;
-r.domElement.onpointerdown = e => down = [e.clientX, e.clientY];
-r.domElement.onpointerup = e => { if (Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return; const b = r.domElement.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2), cam);
-  const h = ray.intersectObject(group, true)[0]; let o = h?.object; while (o && o.parent !== group) o = o.parent; pick(parts.find(p => p.o === o) || null); };
-$('#x').oninput = e => target = +e.target.value; $('#pick').onchange = e => load(e.target.value);
-for (const k in MODELS) $('#pick').add(new Option(MODELS[k].title, k));
-function size() { const b = $('#stage').getBoundingClientRect(); r.setSize(b.width, b.height); comp.setPixelRatio(r.getPixelRatio()); comp.setSize(b.width, b.height); cam.aspect = b.width / b.height; cam.updateProjectionMatrix(); }
-addEventListener('resize', size); size(); load(Object.keys(MODELS)[0]);
-r.setAnimationLoop(() => { if (Math.abs(target - open) > .0005) { open += (target - open) * .12; pose(); frame(false); } ctl.update(); comp.render(); });
-// hooks for the screenshot test and the fix round
-const VIEWS = { front: [0, .05, 1], back: [0, .05, -1], left: [-1, .05, .01], right: [1, .05, .01], top: [0, 1, .01], corner: [.5, .38, .85] };
-window.T = { load, warnings, check: () => check(parts), look(n) { frame(true); const c = fit.c; cam.position.copy(c).add(new THREE.Vector3(...VIEWS[n]).normalize().multiplyScalar(fit.d)); ctl.target.copy(c); ctl.update(); comp.render(); }, set(v) { open = target = v; $('#x').value = v; pose(); frame(true); }, pick: i => pick(parts[i]), boxes: () => parts.map(p => { const b = new THREE.Box3().setFromObject(p.o); return { id: p.d.id, min: b.min.toArray(), max: b.max.toArray() }; }) };
+const hit = (x, y) => { const b = v.r.domElement.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((x - b.left) / b.width * 2 - 1, 1 - (y - b.top) / b.height * 2), cam); return ray.intersectObject(stage, true)[0]; };
+v.r.domElement.addEventListener('pointerdown', e => down = [e.clientX, e.clientY]);
+v.r.domElement.addEventListener('pointerup', e => { if (Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return; let o = hit(e.clientX, e.clientY)?.object; while (o && o.parent !== stage) o = o.parent; pick(parts.find(p => p.o === o) || null); });
+$('#x').oninput = e => { target = +e.target.value; wake(); }; $('#pick').onchange = e => load(e.target.value); for (const k in MODELS) $('#pick').add(new Option(MODELS[k].title, k));
+ctl.addEventListener('change', () => { if (!busy) wake(); }); addEventListener('resize', () => { wake(); v.resize(); frame(false); });
+// While nothing moves, take the same picture again and again through slightly different spots of the lens and the lamp, and average them.
+let busy = false;
+function expose(n) {
+  busy = true; const p = cam.position.clone(), l = key.position.clone();
+  if (!shot) { const q = v.r.getDrawingBufferSize(new THREE.Vector2()); v.focus = focus(); shot = v.exposure(q.x, q.y, { lamp: 15, aperture: .5 }); count = 0; }
+  for (let i = 0; i < n; i++) { shot.add(); cam.position.copy(p); key.position.copy(l); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); count++; } shot.develop(); busy = false;
+}
+const focus = () => { const b = v.r.domElement.getBoundingClientRect(), h = hit(b.left + b.width / 2, b.top + b.height / 2); return Math.max(10, (h ? h.distance : fit.d) * .985); };
+v.quality(0); v.resize(); load(Object.keys(MODELS)[0]);
+function tick() {
+  if (Math.abs(target - open) > .0005) { open += (target - open) * .12; if (Math.abs(target - open) <= .0005) open = target; pose(); frame(false); wake(); }
+  if (!shot) ctl.update(); if (still++ < 12) { v.focus += (focus() - v.focus) * .3; v.render(); } else if (count < FRAMES || !shot) expose(3);
+}
+v.r.setAnimationLoop(tick);
+const VIEWS = { front: [0, .05, 1], back: [0, .05, -1], left: [-1, .05, .01], right: [1, .05, .01], top: [0, 1, .01], corner: [-.36, .36, .86] };
+window.T = { v, load, warnings, check() { wake(); const k = stage.scale.x; stage.scale.setScalar(1); stage.updateMatrixWorld(true); const r = check(parts); stage.scale.setScalar(k); stage.updateMatrixWorld(true); return r; },
+  set(x) { open = target = x; $('#x').value = x; pose(); frame(true); wake(); }, look(n, zoom = 1) { frame(true); const c = fit.c; cam.position.copy(c).addScaledVector(new THREE.Vector3(...(VIEWS[n] || n)).normalize(), fit.d / zoom); ctl.target.copy(c); ctl.update(); wake(); },
+  near(id, zoom, dir) { const b = new THREE.Box3().setFromObject(parts.find(p => p.d.id === id).o), s = b.getBoundingSphere(new THREE.Sphere()); ctl.target.copy(s.center); cam.position.copy(s.center).addScaledVector(new THREE.Vector3(...dir).normalize(), s.radius * zoom); ctl.update(); wake(); }, photo(n) { v.r.setAnimationLoop(null); wake(); for (let i = 0; i < 3; i++) v.render(); expose(n); }, live() { wake(); v.r.setAnimationLoop(tick); }, pick: i => pick(parts[i]) };
