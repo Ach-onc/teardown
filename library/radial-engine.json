@@ -1,6 +1,6 @@
 {
  "title": "Radial air engine",
- "summary": "A small engine you can 3D print. It runs on compressed air.",
+ "summary": "A small 3D-printed engine. It runs on a balloon, or just by blowing into it.",
  "explode": "auto",
  "author": "Slava Z.",
  "authorUrl": "https://sketchfab.com/slava",
@@ -8,9 +8,29 @@
  "licence": "CC BY 4.0",
  "parts": [
   {
-   "match": "^Piston",
+   "match": "^polySurface13$",
+   "name": "Crankshaft",
+   "does": "Turns the push of the pistons into spinning."
+  },
+  {
+   "match": "^polySurface1[012]$",
+   "name": "Gears",
+   "does": "Trade speed for strength and carry the spin out."
+  },
+  {
+   "match": "^polySurface3$",
+   "name": "Air inlet",
+   "does": "Air from the balloon comes in through this pipe."
+  },
+  {
+   "match": "^polySurface1$",
+   "name": "Valve disc",
+   "does": "Spins with the shaft and lets air into one cylinder after another."
+  },
+  {
+   "match": "^Piston|^polySurface4",
    "name": "Pistons",
-   "does": "Air pushes them out one after another, and that turns the shaft."
+   "does": "The glove fingers push them one after another, and that turns the shaft."
   },
   {
    "match": "^Lid",
@@ -19,28 +39,33 @@
   },
   {
    "match": "^GloveFinger",
-   "name": "Rubber seals",
-   "does": "Fingers cut from a rubber glove, used to keep the air in."
+   "name": "Glove fingers",
+   "does": "Three fingers cut from a rubber glove. Air blows them up, and they push the pistons."
   },
   {
    "match": "^Ring",
    "name": "Rings",
-   "does": "Clamp the rubber seals in place."
+   "does": "Hold the edge of the rubber."
   },
   {
    "match": "^Washer",
-   "name": "Washers",
-   "does": "Spread the pressure of the bolts."
+   "name": "Piston discs",
+   "does": "Printed discs with a star-shaped hole that sit on the piston rods."
   },
   {
    "match": "^Bolt|^Nut",
    "name": "Bolts and nuts",
-   "does": "Hold the engine together. These are the metal parts you buy, the rest is printed."
+   "does": "Small M3 bolts. With the glove fingers, these are the only parts that are not printed."
   },
   {
-   "match": "^polySurface|^Plate",
-   "name": "Body and gears",
-   "does": "The printed body that holds the cylinders, and the gears that carry the motion out."
+   "match": "^polySurface(2|9)$|^Plate",
+   "name": "Body",
+   "does": "The printed frame and the plates that hold the cylinders."
+  },
+  {
+   "match": "^polySurface1[45]$",
+   "name": "Metal washers",
+   "does": "Sit under the bolts and gears so they turn smoothly."
   }
  ]
 }

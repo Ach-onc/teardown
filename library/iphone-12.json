@@ -1,6 +1,6 @@
 {
  "title": "iPhone 12",
- "summary": "Every layer of the phone, down to the screws.",
+ "summary": "Every layer of the phone, down to the screws. Rebuilt from repair photos, so small details can differ.",
  "explode": "animation",
  "name": "_mat_.*$",
  "author": "Peter_D",
@@ -9,14 +9,14 @@
  "licence": "CC BY 4.0",
  "parts": [
   {
-   "match": "^front_panel$|^cover$",
+   "match": "^front_panel$",
    "name": "Screen",
    "does": "The display and its glass. Repairs start here: it swings open like a book."
   },
   {
-   "match": "^cover_flex_cables",
-   "name": "Screen cables",
-   "does": "Flat, bendy cables that carry the picture and your touches between the screen and the main board."
+   "match": "^cover$|^cover_flex_cables|^simholder_cable_cover|^motherboard_cover|^motherboard_cables_cover",
+   "name": "Metal cover plates",
+   "does": "Screwed down over the cable plugs so they cannot come loose."
   },
   {
    "match": "^glue_sticker",
@@ -30,28 +30,23 @@
   },
   {
    "match": "^front_cam",
-   "name": "Front camera",
-   "does": "Takes selfies and works with the face sensors."
+   "name": "Front camera and Face ID camera",
+   "does": "Takes selfies, and reads your face to unlock the phone. If this part is swapped, Face ID stops working."
   },
   {
    "match": "^front_sensor",
-   "name": "Face sensors",
-   "does": "Project and read a pattern of invisible dots to recognise your face."
+   "name": "Light sensor cable",
+   "does": "Sits by the earpiece and measures how bright the room is."
   },
   {
    "match": "^earspeaker",
    "name": "Earpiece speaker",
-   "does": "The speaker you hold to your ear. It also plays sound in stereo with the one at the bottom."
+   "does": "The speaker you hold to your ear. The same black module holds the sensor that notices your ear, and a hidden light that helps Face ID in the dark."
   },
   {
    "match": "^battery",
    "name": "Battery",
    "does": "Stores the power. It is held in with stretchy glue strips."
-  },
-  {
-   "match": "^motherboard_cover|^motherboard_cables_cover",
-   "name": "Board shields",
-   "does": "Metal plates that press the cable plugs down and block interference."
   },
   {
    "match": "^motherboard",
@@ -65,13 +60,13 @@
   },
   {
    "match": "^back_cam_(glass|hole|flash)",
-   "name": "Rear camera glass",
+   "name": "Rear camera glass and rings",
    "does": "Protects the lenses and the flash from outside."
   },
   {
    "match": "^back_cam|^inside_cam",
    "name": "Rear cameras",
-   "does": "The wide and ultra-wide cameras in one block."
+   "does": "The wide and ultra-wide cameras in one block, with their metal holder."
   },
   {
    "match": "^flashlight",
@@ -115,8 +110,8 @@
   },
   {
    "match": "^simholder",
-   "name": "SIM tray",
-   "does": "Holds the SIM card."
+   "name": "SIM tray and reader",
+   "does": "The tray holds the SIM card. The black box reads it."
   },
   {
    "match": "^mic",
@@ -139,12 +134,17 @@
    "does": "Turns the screen on and off."
   },
   {
-   "match": "^grid_wires|^inside_body|^backplate",
-   "name": "Inner frame",
-   "does": "The metal tray everything is screwed to."
+   "match": "^grid_wires",
+   "name": "Speaker mesh",
+   "does": "Fine mesh behind the holes in the frame. Lets sound out and keeps dust away."
   },
   {
-   "match": "^profile_housing",
+   "match": "^backplate",
+   "name": "Inner frame",
+   "does": "The plate everything is fixed to."
+  },
+  {
+   "match": "^profile_housing|^inside_body",
    "name": "Aluminium frame",
    "does": "The flat band round the edge. It is cut into sections so the antennas can work."
   },

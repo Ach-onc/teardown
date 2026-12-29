@@ -3,7 +3,7 @@
 Real objects you can take apart in your browser: one good model per kind of device.
 
 The 3D models are made by people who share them under Creative Commons licences. Each one is credited on the page.
-No AI makes the models. The short part descriptions were written with an AI's help and are not checked against repair guides yet.
+No AI makes the models. The short part descriptions were written with an AI's help. Each piece was looked at, but only a few were checked against repair guides.
 
 | Model | Author | Licence |
 |---|---|---|

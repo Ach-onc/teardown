@@ -22,8 +22,8 @@
    "does": "The main knife."
   },
   {
-   "match": "^knifeS|^halfMoon",
-   "name": "Small blades",
+   "match": "^knifeS",
+   "name": "Small blade",
    "does": "For finer cutting."
   },
   {
@@ -37,14 +37,24 @@
    "does": "Spring open again after each cut."
   },
   {
-   "match": "^opener",
+   "match": "^halfMoon",
    "name": "Can opener",
-   "does": "Opens tins."
+   "does": "Cuts round the rim of a tin, bite by bite."
+  },
+  {
+   "match": "^opener",
+   "name": "Bottle opener",
+   "does": "Lifts bottle caps. The flat tip is the large screwdriver."
+  },
+  {
+   "match": "^auger",
+   "name": "Corkscrew",
+   "does": "Winds into a cork so you can pull it out."
   },
   {
    "match": "^screwdriver",
    "name": "Screwdrivers",
-   "does": "Flat tips; the large one is also a bottle opener."
+   "does": "Tips for different screws."
   },
   {
    "match": "^hooker",
@@ -52,9 +62,9 @@
    "does": "For carrying parcels by their string."
   },
   {
-   "match": "^auger|^Leather",
-   "name": "Reamer and needle",
-   "does": "Make holes in leather, cloth or wood."
+   "match": "^Leather",
+   "name": "Reamer",
+   "does": "Punches and widens holes in leather or cloth. The small hole takes a thread for sewing."
   },
   {
    "match": "^magnifier|^glass",

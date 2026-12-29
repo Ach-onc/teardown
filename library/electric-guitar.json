@@ -28,39 +28,39 @@
    "does": "The long wooden part you hold."
   },
   {
-   "match": "^Fret|^pCylinder",
+   "match": "^Fret",
    "name": "Frets",
    "does": "Metal strips. Pressing a string against one makes it shorter, so the note is higher."
   },
   {
-   "match": "^Nutt",
-   "name": "Nut",
-   "does": "Spaces the strings at the top of the neck."
+   "match": "^pCylinder",
+   "name": "Fret markers",
+   "does": "Small dots that show you where you are on the neck."
   },
   {
-   "match": "^Tuning|^pCube",
+   "match": "^Tuning|^Nutt",
    "name": "Tuners",
    "does": "Turn to tighten or loosen each string."
   },
   {
-   "match": "^Tensioner",
+   "match": "^Tensioner|^pCube",
    "name": "Bridge",
    "does": "Holds the strings at the body end and sets their height and length."
   },
   {
    "match": "^Knob",
    "name": "Knobs",
-   "does": "Volume and tone."
+   "does": "Usually volume and tone."
   },
   {
    "match": "^Plastics",
-   "name": "Pickguard",
-   "does": "Protects the body from the pick, and carries the electronics."
+   "name": "Pickup frames",
+   "does": "Hold the pickups in the body, right under the strings."
   },
   {
    "match": "^back_cover",
-   "name": "Back cover",
-   "does": "Covers the springs at the back."
+   "name": "Back covers",
+   "does": "Close the openings in the back of the body."
   },
   {
    "match": "^Base",
