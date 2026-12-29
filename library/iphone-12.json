@@ -165,5 +165,10 @@
   0.22,
   0.88
  ],
- "animated": true
+ "animated": true,
+ "smooth": false,
+ "back": [
+  "#ecd9ae",
+  "#b8965c"
+ ]
 }

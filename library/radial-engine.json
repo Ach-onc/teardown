@@ -119,5 +119,10 @@
    "finish": "rubber",
    "color": "#0b5f78"
   }
- ]
+ ],
+ "back": [
+  "#86aaa0",
+  "#3a554f"
+ ],
+ "mark": "#ffffff"
 }

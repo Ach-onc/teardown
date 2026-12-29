@@ -12,9 +12,9 @@ No AI makes the models. The short part descriptions were written with an AI's he
 | [Electric guitar](https://sketchfab.com/3d-models/electric-guitar-animated-exploded-view-36592d5c6f084d46b0b3daaa643c07e7) | Addison Moyer | CC BY 4.0 |
 | [Radial air engine](https://sketchfab.com/3d-models/3d-printable-radial-pneumatic-engine-3cbddbecd6c5462391e9936a3ccd7d32) | Slava Z. | CC BY 4.0 |
 
-Changes made to them: new lighting, new surfaces on the guitar and the engine, leftover objects hidden, and a new take-apart for everything except the iPhone, whose author animated it.
+Changes made to them: new lighting, new surfaces on the guitar and the engine, rounder curves on everything except the iPhone, leftover objects hidden, and a new take-apart for everything except the iPhone, whose author animated it.
 
-Click a part to turn and zoom around it. Click it again to see it on its own. Esc goes back.
+Scroll to take the model apart, drag to turn it, and use the bar to zoom. Click a part to outline it and look around it. Click it again to see it on its own. Esc goes back.
 
 ## How it fits together
 | File | Job |
@@ -25,6 +25,7 @@ Click a part to turn and zoom around it. Click it again to see it on its own. Es
 | `src/finish.js` | realistic plastic, metal, rubber and lacquer for models that came with plain colours |
 | `src/view.js` | studio lights, lens blur, soft shadows (from One of one) |
 | `src/main.js`, `src/index.html` | the page |
+| `prepare.py`, `src/prepare.js`, `src/smooth.js` | run once per new model: rounds off blocky curves and saves `smooth.glb` next to the original |
 | `build.py` | puts it all in `dist/` |
 | `tests/use.py` | uses the page like a person |
 | `tests/parts.py` | clicks every part of every model |

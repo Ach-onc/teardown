@@ -24,7 +24,7 @@ function detail(m, kind, amp, wear, k, axis) {
 const KINDS = {
   gloss: [{ metalness: .25, roughness: .3, clearcoat: 1, clearcoatRoughness: .12, specularIntensity: 1 }, 1, .035, .6],
   print: [{ metalness: 0, roughness: .36, clearcoat: .45, clearcoatRoughness: .3, specularIntensity: 1 }, 1, .055, .5], steel: [{ metalness: 1, roughness: .24, clearcoat: 0 }, 2, .006, .7], rubber: [{ metalness: 0, roughness: .5, clearcoat: .12, clearcoatRoughness: .5, sheen: .5, sheenRoughness: .5, sheenColor: new THREE.Color('#9ad4e0') }, 3, .05, .4],
-  lacquer: [{ metalness: 0, roughness: .42, clearcoat: 1, clearcoatRoughness: .035 }, 2, 0, .25], plastic: [{ metalness: 0, roughness: .34, clearcoat: .25, clearcoatRoughness: .25 }, 2, .008, .5], chrome: [{ metalness: 1, roughness: .1 }, 2, .002, .6], satin: [{ metalness: 0, roughness: .4, clearcoat: .5, clearcoatRoughness: .28 }, 2, .004, .4] };
+  lacquer: [{ metalness: 0, roughness: .42, clearcoat: .6, clearcoatRoughness: .035 }, 2, 0, .25], plastic: [{ metalness: 0, roughness: .34, clearcoat: .25, clearcoatRoughness: .25 }, 2, .008, .5], chrome: [{ metalness: 1, roughness: .1 }, 2, .002, .6], satin: [{ metalness: 0, roughness: .4, clearcoat: .5, clearcoatRoughness: .28 }, 2, .004, .4] };
 export function finish(old, look, k, axis) {
   const [o, kind, amp, wear] = KINDS[look.finish], m = new THREE.MeshPhysicalMaterial({ ...o, name: old.name, color: look.color ? new THREE.Color(look.color) : old.color.clone(), map: old.map || null, normalMap: old.normalMap || null, side: old.side }); if (look.roughness) m.roughness = look.roughness; return detail(m, kind, amp, wear, k, axis);
 }

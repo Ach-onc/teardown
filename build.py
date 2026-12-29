@@ -5,7 +5,7 @@ r = subprocess.run([str(R/'vendor/esbuild.exe'), 'src/main.js', '--bundle', '--m
 if r.returncode: sys.exit(r.stderr)
 L = {p.stem: json.loads(p.read_text('utf-8')) for p in sorted((R/'library').glob('*.json'))}
 for k, c in L.items():
-    g, o = SRC/c.get('file', k)/'model.glb', D/'models'/f'{k}.js'
+    d, o = SRC/c.get('file', k), D/'models'/f'{k}.js'; g = d/'smooth.glb' if c.get('smooth') is not False and (d/'smooth.glb').exists() else d/'model.glb'        # smooth.glb comes from prepare.py
     if not o.exists() or o.stat().st_mtime < g.stat().st_mtime: o.write_text(f'window.GLB[{json.dumps(k)}]="{base64.b64encode(g.read_bytes()).decode()}";', 'ascii')
 h = (R/'src/index.html').read_text('utf-8').replace('/*MODELS*/', json.dumps(L, ensure_ascii=False).replace('<', '\\u003c')).replace('/*JS*/', r.stdout.replace('</script', '<\\/script'))
 (D/'index.html').write_text(h, 'utf-8'); print('built', {k: f"{(D/'models'/f'{k}.js').stat().st_size/1e6:.0f} MB" for k in L})

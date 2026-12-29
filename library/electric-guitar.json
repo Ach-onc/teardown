@@ -220,5 +220,13 @@
    "finish": "chrome",
    "color": "#d9a066"
   }
+ ],
+ "smooth": {
+  "skip": "^Base|Screw_MAIN",
+  "outline": "^Base_"
+ },
+ "back": [
+  "#d9a48f",
+  "#8c5748"
  ]
 }
