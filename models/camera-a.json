@@ -1,0 +1,1906 @@
+{
+ "title": "Canon AE-1 35mm SLR Camera",
+ "summary": "A 1976 microprocessor-controlled 35mm single-lens reflex film camera featuring a modular aluminum-alloy chassis, horizontal cloth shutter, and Canon FD breech-lock lens mount.",
+ "size_mm": [
+  141,
+  87,
+  86
+ ],
+ "parts": [
+  {
+   "id": "fd_lens_assembly",
+   "name": "Canon FD 50mm f/1.8 Lens",
+   "does": "Collects light and focuses the image onto the reflex mirror and 35mm film plane, with manual focus and aperture rings.",
+   "source": 0,
+   "material": "matte_plastic",
+   "color": "#1a1b1e",
+   "step": 1,
+   "explode": [
+    0,
+    0,
+    90
+   ],
+   "shapes": [
+    {
+     "type": "lathe",
+     "pos": [
+      0,
+      -8,
+      26
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "profile": [
+      [
+       26,
+       0
+      ],
+      [
+       30,
+       0
+      ],
+      [
+       30,
+       7
+      ],
+      [
+       28.5,
+       8
+      ],
+      [
+       28.5,
+       16
+      ],
+      [
+       29.5,
+       17
+      ],
+      [
+       29.5,
+       29
+      ],
+      [
+       27.5,
+       31
+      ],
+      [
+       27.5,
+       37
+      ],
+      [
+       25,
+       37
+      ],
+      [
+       25,
+       32
+      ],
+      [
+       21,
+       32
+      ],
+      [
+       21,
+       0
+      ]
+     ]
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      0,
+      -8,
+      29.5
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "r": 30.2,
+     "h": 6,
+     "hole": 25,
+     "material": "brushed_steel",
+     "color": "#d0d4d8"
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      0,
+      -8,
+      47
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "r": 29.8,
+     "h": 11,
+     "hole": 26,
+     "material": "rubber",
+     "color": "#141517"
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      0,
+      -8,
+      53
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "r": 21,
+     "h": 4,
+     "material": "glass",
+     "color": "#7ec8e3"
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      0,
+      -8,
+      30
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "r": 16,
+     "h": 4,
+     "material": "glass",
+     "color": "#7ec8e3"
+    }
+   ],
+   "quote": null
+  },
+  {
+   "id": "lens_mount_ring",
+   "name": "Canon FD Breech-Lock Mount",
+   "does": "Provides a wear-free mating surface and bayonet lugs to lock FD lenses onto the camera body at the exact flange focal distance.",
+   "source": 0,
+   "material": "brushed_steel",
+   "color": "#d4d8dc",
+   "step": 2,
+   "explode": [
+    0,
+    0,
+    55
+   ],
+   "shapes": [
+    {
+     "type": "cylinder",
+     "pos": [
+      0,
+      -8,
+      21.5
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "r": 28.5,
+     "h": 3.5,
+     "hole": 22.5,
+     "bevel": 0.4
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      0,
+      -8,
+      19.8
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "r": 24.5,
+     "h": 2,
+     "hole": 22.5,
+     "material": "steel",
+     "color": "#9aa0a6"
+    },
+    {
+     "type": "screw",
+     "pos": [
+      20,
+      12,
+      21.5
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "r": 1.2,
+     "h": 4,
+     "material": "steel",
+     "color": "#c0c5ca"
+    },
+    {
+     "type": "screw",
+     "pos": [
+      -20,
+      12,
+      21.5
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "r": 1.2,
+     "h": 4,
+     "material": "steel",
+     "color": "#c0c5ca"
+    },
+    {
+     "type": "screw",
+     "pos": [
+      20,
+      -28,
+      21.5
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "r": 1.2,
+     "h": 4,
+     "material": "steel",
+     "color": "#c0c5ca"
+    },
+    {
+     "type": "screw",
+     "pos": [
+      -20,
+      -28,
+      21.5
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "r": 1.2,
+     "h": 4,
+     "material": "steel",
+     "color": "#c0c5ca"
+    }
+   ],
+   "quote": null
+  },
+  {
+   "id": "battery_door",
+   "name": "Battery Door & Action Grip",
+   "does": "Seals the battery compartment on the front-left of the body and forms a textured finger grip.",
+   "source": 0,
+   "material": "matte_plastic",
+   "color": "#1a1b1e",
+   "step": 3,
+   "explode": [
+    -32,
+    0,
+    45
+   ],
+   "shapes": [
+    {
+     "type": "box",
+     "pos": [
+      -43,
+      -9,
+      22.5
+     ],
+     "size": [
+      17,
+      36,
+      3
+     ],
+     "r": 1.2
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      -37,
+      -9,
+      24.5
+     ],
+     "r": 3.5,
+     "h": 34,
+     "bevel": 0.5
+    }
+   ],
+   "quote": null
+  },
+  {
+   "id": "battery_4lr44",
+   "name": "4LR44 6V Battery",
+   "does": "Powers the microprocessor, silicon photocell light meter, and electromagnetic shutter; the camera will not operate without it.",
+   "source": 0,
+   "material": "battery",
+   "color": "#2b5b84",
+   "step": 4,
+   "explode": [
+    -50,
+    0,
+    60
+   ],
+   "shapes": [
+    {
+     "type": "cylinder",
+     "pos": [
+      -43,
+      -9,
+      18
+     ],
+     "r": 6.2,
+     "h": 24,
+     "bevel": 0.4
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      -43,
+      3.8,
+      18
+     ],
+     "r": 2.8,
+     "h": 1.6,
+     "material": "brass",
+     "color": "#d4af37"
+    }
+   ],
+   "quote": null
+  },
+  {
+   "id": "back_door",
+   "name": "Hinged Film Back Door",
+   "does": "Keeps the 35mm film chamber light-tight and presses the film flat against the focal plane with a spring-loaded pressure plate.",
+   "source": null,
+   "material": "matte_plastic",
+   "color": "#1c1d20",
+   "step": 5,
+   "explode": [
+    0,
+    0,
+    -58
+   ],
+   "shapes": [
+    {
+     "type": "box",
+     "pos": [
+      0,
+      -8,
+      -21.5
+     ],
+     "size": [
+      130,
+      58,
+      4
+     ],
+     "r": 1.5
+    },
+    {
+     "type": "box",
+     "pos": [
+      -4,
+      -8,
+      -18.8
+     ],
+     "size": [
+      48,
+      34,
+      1.5
+     ],
+     "r": 0.4,
+     "material": "steel",
+     "color": "#3a3d42"
+    },
+    {
+     "type": "box",
+     "pos": [
+      -42,
+      -8,
+      -23.8
+     ],
+     "size": [
+      18,
+      14,
+      0.8
+     ],
+     "r": 0.5,
+     "material": "brushed_steel",
+     "color": "#c8ccd0"
+    }
+   ]
+  },
+  {
+   "id": "bottom_plate",
+   "name": "Brass Bottom Plate",
+   "does": "Protects the lower wind gears and houses the tripod socket, film rewind release button, and Power Winder A coupler.",
+   "source": 0,
+   "material": "brass",
+   "color": "#d8dce0",
+   "step": 6,
+   "explode": [
+    0,
+    -55,
+    0
+   ],
+   "shapes": [
+    {
+     "type": "extrude",
+     "pos": [
+      0,
+      -38.5,
+      0
+     ],
+     "rot": [
+      -90,
+      0,
+      0
+     ],
+     "smooth": true,
+     "depth": 3.5,
+     "bevel": 0.6,
+     "hollow": 1.5,
+     "open": "+z",
+     "outline": [
+      [
+       70.5,
+       0
+      ],
+      [
+       69.5,
+       7
+      ],
+      [
+       66.5,
+       13
+      ],
+      [
+       61,
+       17
+      ],
+      [
+       53,
+       19
+      ],
+      [
+       25,
+       19
+      ],
+      [
+       0,
+       19
+      ],
+      [
+       -25,
+       19
+      ],
+      [
+       -53,
+       19
+      ],
+      [
+       -61,
+       17
+      ],
+      [
+       -66.5,
+       13
+      ],
+      [
+       -69.5,
+       7
+      ],
+      [
+       -70.5,
+       0
+      ],
+      [
+       -69.5,
+       -7
+      ],
+      [
+       -66.5,
+       -13
+      ],
+      [
+       -61,
+       -17
+      ],
+      [
+       -53,
+       -19
+      ],
+      [
+       -25,
+       -19
+      ],
+      [
+       0,
+       -19
+      ],
+      [
+       25,
+       -19
+      ],
+      [
+       53,
+       -19
+      ],
+      [
+       61,
+       -17
+      ],
+      [
+       66.5,
+       -13
+      ],
+      [
+       69.5,
+       -7
+      ]
+     ]
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      0,
+      -37,
+      0
+     ],
+     "r": 6,
+     "h": 2,
+     "hole": 3.2,
+     "material": "steel",
+     "color": "#9aa0a6"
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      -38,
+      -37.5,
+      -6
+     ],
+     "r": 3.2,
+     "h": 2,
+     "material": "steel",
+     "color": "#c0c5ca"
+    }
+   ],
+   "quote": null
+  },
+  {
+   "id": "rewind_crank",
+   "name": "Film Rewind Crank & ASA Dial",
+   "does": "Rewinds exposed 35mm film back into its cassette, pulls up to open the back door, and sets the film ASA sensitivity.",
+   "source": null,
+   "material": "brushed_steel",
+   "color": "#d4d8dc",
+   "step": 7,
+   "explode": [
+    54,
+    42,
+    0
+   ],
+   "shapes": [
+    {
+     "type": "cylinder",
+     "pos": [
+      54,
+      33,
+      -2
+     ],
+     "r": 11,
+     "h": 5,
+     "bevel": 0.4,
+     "material": "matte_plastic",
+     "color": "#1e2024"
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      54,
+      37.5,
+      -2
+     ],
+     "r": 8,
+     "h": 4,
+     "bevel": 0.4
+    },
+    {
+     "type": "box",
+     "pos": [
+      47,
+      40.5,
+      -2
+     ],
+     "size": [
+      14,
+      2.2,
+      4
+     ],
+     "r": 0.6
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      41,
+      42.5,
+      -2
+     ],
+     "r": 1.8,
+     "h": 4
+    }
+   ]
+  },
+  {
+   "id": "advance_lever",
+   "name": "Film Advance Lever & Frame Counter",
+   "does": "Manually advances the 35mm film one frame while simultaneously cocking the shutter curtains and reflex mirror.",
+   "source": null,
+   "material": "brushed_steel",
+   "color": "#d4d8dc",
+   "step": 8,
+   "explode": [
+    -52,
+    42,
+    0
+   ],
+   "shapes": [
+    {
+     "type": "cylinder",
+     "pos": [
+      -50,
+      33,
+      -2
+     ],
+     "r": 10,
+     "h": 4,
+     "bevel": 0.4
+    },
+    {
+     "type": "tube",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "r": 2.2,
+     "path": [
+      [
+       -50,
+       34,
+       -2
+      ],
+      [
+       -56,
+       34,
+       -14
+      ],
+      [
+       -63,
+       34,
+       -22
+      ]
+     ]
+    },
+    {
+     "type": "box",
+     "pos": [
+      -63,
+      34,
+      -21
+     ],
+     "rot": [
+      0,
+      35,
+      0
+     ],
+     "size": [
+      6,
+      5,
+      11
+     ],
+     "r": 1.2,
+     "material": "matte_plastic",
+     "color": "#1a1b1e"
+    }
+   ]
+  },
+  {
+   "id": "shutter_speed_dial",
+   "name": "Shutter Speed Dial",
+   "does": "Selects exposure time from 2 seconds to 1/1000 second plus Bulb for the electronically timed shutter.",
+   "source": 0,
+   "material": "matte_plastic",
+   "color": "#1e2024",
+   "step": 9,
+   "explode": [
+    -32,
+    45,
+    0
+   ],
+   "shapes": [
+    {
+     "type": "cylinder",
+     "pos": [
+      -34,
+      33,
+      5
+     ],
+     "r": 9.5,
+     "h": 6.5,
+     "bevel": 0.5
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      -34,
+      36.5,
+      5
+     ],
+     "r": 6.5,
+     "h": 1,
+     "material": "brushed_steel",
+     "color": "#d4d8dc"
+    }
+   ]
+  },
+  {
+   "id": "shutter_button",
+   "name": "Shutter Release Button & Collar",
+   "does": "Triggers the light meter on half-press and signals the microprocessor to fire the shutter on full press.",
+   "source": null,
+   "material": "brushed_steel",
+   "color": "#dce0e4",
+   "step": 10,
+   "explode": [
+    -50,
+    50,
+    0
+   ],
+   "shapes": [
+    {
+     "type": "cylinder",
+     "pos": [
+      -50,
+      33,
+      9
+     ],
+     "r": 5.5,
+     "h": 3.5,
+     "bevel": 0.4,
+     "material": "matte_plastic",
+     "color": "#1a1b1e"
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      -50,
+      36,
+      9
+     ],
+     "r": 3.5,
+     "h": 4,
+     "hole": 1.4,
+     "bevel": 0.4
+    }
+   ]
+  },
+  {
+   "id": "eyepiece_finder",
+   "name": "Viewfinder Eyepiece",
+   "does": "Frames the rear optical opening of the pentaprism for eye-level viewing and shields stray light.",
+   "source": 1,
+   "material": "matte_plastic",
+   "color": "#1c1d20",
+   "step": 11,
+   "explode": [
+    0,
+    0,
+    -40
+   ],
+   "shapes": [
+    {
+     "type": "box",
+     "pos": [
+      0,
+      26,
+      -18.5
+     ],
+     "size": [
+      24,
+      15,
+      4
+     ],
+     "r": 1.2
+    },
+    {
+     "type": "box",
+     "pos": [
+      0,
+      26,
+      -17.5
+     ],
+     "size": [
+      15,
+      10,
+      3
+     ],
+     "r": 0.5,
+     "material": "glass",
+     "color": "#a8d8ea"
+    }
+   ]
+  },
+  {
+   "id": "hot_shoe",
+   "name": "Flash Hot Shoe",
+   "does": "Mounts external Speedlite flashes and triggers X-sync at 1/60 second via center and dedicated auto-flash contacts.",
+   "source": 0,
+   "material": "brushed_steel",
+   "color": "#d4d8dc",
+   "step": 12,
+   "explode": [
+    0,
+    74,
+    0
+   ],
+   "shapes": [
+    {
+     "type": "box",
+     "pos": [
+      0,
+      44.5,
+      -2
+     ],
+     "size": [
+      20,
+      2.5,
+      19
+     ],
+     "r": 0.5
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      0,
+      46,
+      -2
+     ],
+     "r": 1.5,
+     "h": 0.8,
+     "material": "gold",
+     "color": "#e5b842"
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      -5,
+      46,
+      -5
+     ],
+     "r": 1.1,
+     "h": 0.8,
+     "material": "gold",
+     "color": "#e5b842"
+    }
+   ],
+   "quote": null
+  },
+  {
+   "id": "top_cover",
+   "name": "ABS Top Panel",
+   "does": "Injection-molded ABS plastic shell finished in satin chrome to look like metal while reducing weight and manufacturing cost.",
+   "source": 0,
+   "material": "gloss_plastic",
+   "color": "#dde1e5",
+   "step": 13,
+   "explode": [
+    0,
+    56,
+    0
+   ],
+   "shapes": [
+    {
+     "type": "extrude",
+     "pos": [
+      0,
+      27,
+      0
+     ],
+     "rot": [
+      -90,
+      0,
+      0
+     ],
+     "smooth": true,
+     "depth": 9,
+     "bevel": 0.7,
+     "hollow": 1.5,
+     "open": "-z",
+     "outline": [
+      [
+       70.5,
+       0
+      ],
+      [
+       69.5,
+       7
+      ],
+      [
+       66.5,
+       13
+      ],
+      [
+       61,
+       17
+      ],
+      [
+       53,
+       19
+      ],
+      [
+       25,
+       19
+      ],
+      [
+       0,
+       19
+      ],
+      [
+       -25,
+       19
+      ],
+      [
+       -53,
+       19
+      ],
+      [
+       -61,
+       17
+      ],
+      [
+       -66.5,
+       13
+      ],
+      [
+       -69.5,
+       7
+      ],
+      [
+       -70.5,
+       0
+      ],
+      [
+       -69.5,
+       -7
+      ],
+      [
+       -66.5,
+       -13
+      ],
+      [
+       -61,
+       -17
+      ],
+      [
+       -53,
+       -19
+      ],
+      [
+       -25,
+       -19
+      ],
+      [
+       0,
+       -19
+      ],
+      [
+       25,
+       -19
+      ],
+      [
+       53,
+       -19
+      ],
+      [
+       61,
+       -17
+      ],
+      [
+       66.5,
+       -13
+      ],
+      [
+       69.5,
+       -7
+      ]
+     ]
+    },
+    {
+     "type": "extrude",
+     "pos": [
+      0,
+      36.5,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "smooth": false,
+     "depth": 32,
+     "bevel": 0.8,
+     "outline": [
+      [
+       -22,
+       -5.5
+      ],
+      [
+       22,
+       -5.5
+      ],
+      [
+       14,
+       5.5
+      ],
+      [
+       -14,
+       5.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pentaprism",
+   "name": "Roof Pentaprism",
+   "does": "Reflects light twice internally to present an upright, laterally correct image to the photographer's eye.",
+   "source": 1,
+   "material": "glass",
+   "color": "#a8d8ea",
+   "step": 14,
+   "explode": [
+    0,
+    42,
+    18
+   ],
+   "shapes": [
+    {
+     "type": "extrude",
+     "pos": [
+      0,
+      24,
+      0
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ],
+     "smooth": false,
+     "depth": 28,
+     "bevel": 0.5,
+     "outline": [
+      [
+       -13,
+       -10
+      ],
+      [
+       11,
+       -10
+      ],
+      [
+       13,
+       2
+      ],
+      [
+       -3,
+       12
+      ],
+      [
+       -13,
+       4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "meter_galvanometer",
+   "name": "Light Meter Galvanometer",
+   "does": "Uses a silicon photocell signal to swing the exposure needle along the vertical f-stop scale inside the viewfinder.",
+   "source": 0,
+   "material": "copper",
+   "color": "#b87333",
+   "step": 15,
+   "explode": [
+    28,
+    34,
+    10
+   ],
+   "shapes": [
+    {
+     "type": "cylinder",
+     "pos": [
+      19,
+      22,
+      -4
+     ],
+     "r": 5.5,
+     "h": 8,
+     "material": "steel",
+     "color": "#888e94"
+    },
+    {
+     "type": "box",
+     "pos": [
+      15,
+      22,
+      -6
+     ],
+     "size": [
+      8,
+      1.2,
+      1.2
+     ],
+     "material": "brushed_steel",
+     "color": "#e04040"
+    }
+   ]
+  },
+  {
+   "id": "focusing_screen",
+   "name": "Split-Image Focusing Screen",
+   "does": "Diffuses the image from the reflex mirror and provides a split-image rangefinder and microprism collar for sharp manual focusing.",
+   "source": 0,
+   "material": "clear_plastic",
+   "color": "#d9f0f7",
+   "step": 16,
+   "explode": [
+    0,
+    28,
+    14
+   ],
+   "shapes": [
+    {
+     "type": "box",
+     "pos": [
+      0,
+      12,
+      3
+     ],
+     "size": [
+      26,
+      2.2,
+      18
+     ],
+     "r": 0.3
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      0,
+      12.2,
+      3
+     ],
+     "r": 4.5,
+     "h": 2.4
+    }
+   ]
+  },
+  {
+   "id": "ic_main_pcb",
+   "name": "Digital IC & Main Circuit Board",
+   "does": "Houses the pioneering digital integrated circuit that computes automatic aperture exposure and controls shutter timing.",
+   "source": 0,
+   "material": "pcb",
+   "color": "#1e6b3a",
+   "step": 17,
+   "explode": [
+    0,
+    24,
+    34
+   ],
+   "shapes": [
+    {
+     "type": "box",
+     "pos": [
+      0,
+      17,
+      15.5
+     ],
+     "size": [
+      58,
+      10,
+      1.6
+     ],
+     "r": 0.4
+    },
+    {
+     "type": "box",
+     "pos": [
+      -16,
+      17,
+      17
+     ],
+     "size": [
+      14,
+      7,
+      2.2
+     ],
+     "r": 0.3,
+     "material": "matte_plastic",
+     "color": "#1a1b1e"
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      18,
+      17,
+      17.5
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "r": 2.8,
+     "h": 4.5,
+     "material": "aluminium",
+     "color": "#4a78a8"
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      8,
+      17,
+      17.5
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "r": 2.2,
+     "h": 4,
+     "material": "matte_plastic",
+     "color": "#2a2d30"
+    }
+   ]
+  },
+  {
+   "id": "self_timer_lever",
+   "name": "Self-Timer & Stop-Down Lever",
+   "does": "Activates a 10-second electronic delay before shutter release and allows depth-of-field preview.",
+   "source": null,
+   "material": "matte_plastic",
+   "color": "#1c1d20",
+   "step": 18,
+   "explode": [
+    -32,
+    0,
+    40
+   ],
+   "shapes": [
+    {
+     "type": "cylinder",
+     "pos": [
+      -29,
+      -4,
+      23.5
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "r": 4.2,
+     "h": 3,
+     "material": "brushed_steel",
+     "color": "#d4d8dc"
+    },
+    {
+     "type": "box",
+     "pos": [
+      -29,
+      -11,
+      24.2
+     ],
+     "size": [
+      4.5,
+      16,
+      2.2
+     ],
+     "r": 1
+    }
+   ],
+   "quote": null
+  },
+  {
+   "id": "front_body_shell",
+   "name": "Front Leatherette & Trim Panels",
+   "does": "Covers the front chassis with textured black leatherette for grip and satin chrome edge trim.",
+   "source": null,
+   "material": "leather",
+   "color": "#18191c",
+   "step": 19,
+   "explode": [
+    0,
+    0,
+    26
+   ],
+   "shapes": [
+    {
+     "type": "box",
+     "pos": [
+      45,
+      -8,
+      18.5
+     ],
+     "size": [
+      38,
+      54,
+      2
+     ],
+     "r": 1
+    },
+    {
+     "type": "box",
+     "pos": [
+      -45,
+      -8,
+      18.5
+     ],
+     "size": [
+      38,
+      54,
+      2
+     ],
+     "r": 1
+    }
+   ]
+  },
+  {
+   "id": "mirror_box",
+   "name": "Mirror Box Module",
+   "does": "Forms a matte-black light-tight chamber between the lens mount, reflex mirror, and focusing screen.",
+   "source": 0,
+   "material": "matte_plastic",
+   "color": "#16171a",
+   "step": 20,
+   "explode": [
+    0,
+    0,
+    45
+   ],
+   "shapes": [
+    {
+     "type": "extrude",
+     "pos": [
+      0,
+      -8,
+      4
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "smooth": false,
+     "depth": 24,
+     "hollow": 2,
+     "open": "+z",
+     "outline": [
+      [
+       -20,
+       -18
+      ],
+      [
+       20,
+       -18
+      ],
+      [
+       20,
+       18
+      ],
+      [
+       -20,
+       18
+      ]
+     ]
+    }
+   ],
+   "quote": null
+  },
+  {
+   "id": "reflex_mirror",
+   "name": "Instant-Return Reflex Mirror",
+   "does": "Reflects incoming lens light upward at 45 degrees into the pentaprism, flipping up out of the light path during exposure.",
+   "source": 1,
+   "material": "glass",
+   "color": "#c8e6f5",
+   "step": 21,
+   "explode": [
+    0,
+    0,
+    60
+   ],
+   "shapes": [
+    {
+     "type": "box",
+     "pos": [
+      0,
+      -7,
+      4
+     ],
+     "rot": [
+      -45,
+      0,
+      0
+     ],
+     "size": [
+      26,
+      20,
+      1.4
+     ],
+     "r": 0.2
+    },
+    {
+     "type": "box",
+     "pos": [
+      0,
+      -7.8,
+      3.2
+     ],
+     "rot": [
+      -45,
+      0,
+      0
+     ],
+     "size": [
+      27,
+      21,
+      1
+     ],
+     "r": 0.2,
+     "material": "brass",
+     "color": "#9c8240"
+    }
+   ],
+   "quote": null
+  },
+  {
+   "id": "mirror_linkage",
+   "name": "Mirror Linkage & Damper",
+   "does": "Drives the rapid upward swing and return of the reflex mirror using mechanical levers and a governor gear.",
+   "source": 0,
+   "material": "brass",
+   "color": "#c8a951",
+   "step": 22,
+   "explode": [
+    -45,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "type": "box",
+     "pos": [
+      -22,
+      -6,
+      4
+     ],
+     "size": [
+      2,
+      22,
+      16
+     ],
+     "r": 0.4,
+     "material": "steel",
+     "color": "#8c9298"
+    },
+    {
+     "type": "gear",
+     "pos": [
+      -23.5,
+      -12,
+      6
+     ],
+     "rot": [
+      0,
+      0,
+      90
+     ],
+     "r": 5,
+     "h": 2,
+     "teeth": 14,
+     "hole": 1.5
+    },
+    {
+     "type": "spring",
+     "pos": [
+      -23.5,
+      2,
+      2
+     ],
+     "r": 2.2,
+     "h": 9,
+     "wire": 0.5,
+     "turns": 7,
+     "material": "steel",
+     "color": "#b0b5ba"
+    }
+   ],
+   "quote": null
+  },
+  {
+   "id": "shutter_curtains",
+   "name": "Horizontal Cloth Focal-Plane Shutter",
+   "does": "Travels horizontally across the 24x36mm film gate using two cloth curtains to expose the film for the selected shutter speed.",
+   "source": 0,
+   "material": "matte_plastic",
+   "color": "#1a1b1e",
+   "step": 23,
+   "explode": [
+    0,
+    0,
+    -20
+   ],
+   "shapes": [
+    {
+     "type": "box",
+     "pos": [
+      -8,
+      -8,
+      -10.5
+     ],
+     "size": [
+      19,
+      24,
+      0.6
+     ]
+    },
+    {
+     "type": "box",
+     "pos": [
+      11,
+      -8,
+      -11.5
+     ],
+     "size": [
+      18,
+      24,
+      0.6
+     ],
+     "color": "#26282c"
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      -21,
+      -8,
+      -11
+     ],
+     "r": 3.2,
+     "h": 34,
+     "material": "brass",
+     "color": "#c8a951"
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      21,
+      -8,
+      -11
+     ],
+     "r": 3.2,
+     "h": 34,
+     "material": "brass",
+     "color": "#c8a951"
+    }
+   ]
+  },
+  {
+   "id": "shutter_electromagnets",
+   "name": "Shutter Control Electromagnets",
+   "does": "Hold and release the opening and closing shutter curtains electronically according to the microprocessor's timing pulse.",
+   "source": 0,
+   "material": "copper",
+   "color": "#b87333",
+   "step": 24,
+   "explode": [
+    0,
+    -50,
+    0
+   ],
+   "shapes": [
+    {
+     "type": "cylinder",
+     "pos": [
+      -26,
+      -26,
+      -4
+     ],
+     "r": 4,
+     "h": 9
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      -17,
+      -26,
+      -4
+     ],
+     "r": 4,
+     "h": 9
+    },
+    {
+     "type": "box",
+     "pos": [
+      -21.5,
+      -31,
+      -4
+     ],
+     "size": [
+      18,
+      2,
+      9
+     ],
+     "material": "steel",
+     "color": "#7c8288"
+    }
+   ],
+   "quote": null
+  },
+  {
+   "id": "film_takeup_spool",
+   "name": "Film Take-Up Spool",
+   "does": "Captures the film leader and winds exposed frames onto the right-hand spool with a toothed sprocket shaft.",
+   "source": null,
+   "material": "matte_plastic",
+   "color": "#222428",
+   "step": 25,
+   "explode": [
+    0,
+    0,
+    -50
+   ],
+   "shapes": [
+    {
+     "type": "cylinder",
+     "pos": [
+      -53,
+      -8,
+      -6
+     ],
+     "r": 9.5,
+     "h": 42,
+     "hole": 3
+    },
+    {
+     "type": "gear",
+     "pos": [
+      -36,
+      -8,
+      -10
+     ],
+     "r": 5,
+     "h": 32,
+     "teeth": 8,
+     "hole": 2,
+     "material": "steel",
+     "color": "#b0b5ba"
+    }
+   ],
+   "quote": null
+  },
+  {
+   "id": "rewind_fork_shaft",
+   "name": "Film Rewind Fork & Cassette Shaft",
+   "does": "Engages the 35mm film cassette spool inside the left chamber to rewind the roll after shooting.",
+   "source": null,
+   "material": "steel",
+   "color": "#b8bec4",
+   "step": 26,
+   "explode": [
+    0,
+    50,
+    0
+   ],
+   "shapes": [
+    {
+     "type": "cylinder",
+     "pos": [
+      54,
+      4,
+      -2
+     ],
+     "r": 6.5,
+     "h": 32,
+     "hole": 2.2
+    },
+    {
+     "type": "box",
+     "pos": [
+      54,
+      -12,
+      -2
+     ],
+     "size": [
+      8,
+      5,
+      2.2
+     ],
+     "r": 0.4
+    }
+   ],
+   "quote": null
+  },
+  {
+   "id": "wind_gear_train",
+   "name": "Film Advance Gear Train",
+   "does": "Transfers torque from the film advance lever to the take-up spool, shutter cocking drums, and mirror linkage.",
+   "source": null,
+   "material": "brass",
+   "color": "#d4af37",
+   "step": 27,
+   "explode": [
+    -44,
+    -36,
+    0
+   ],
+   "shapes": [
+    {
+     "type": "gear",
+     "pos": [
+      -52,
+      -36,
+      -4
+     ],
+     "r": 8,
+     "h": 2.5,
+     "teeth": 20,
+     "hole": 2
+    },
+    {
+     "type": "gear",
+     "pos": [
+      -37,
+      -36,
+      -4
+     ],
+     "r": 7.5,
+     "h": 2.5,
+     "teeth": 18,
+     "hole": 2,
+     "material": "steel",
+     "color": "#9aa0a6"
+    }
+   ]
+  },
+  {
+   "id": "aluminum_chassis",
+   "name": "Aluminum Alloy Main Chassis",
+   "does": "Provides the rigid structural backbone shared across the Canon A-series SLRs, supporting the lens mount, film gate, and modular assemblies.",
+   "source": 0,
+   "material": "aluminium",
+   "color": "#b0b5ba",
+   "step": 28,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "type": "box",
+     "pos": [
+      0,
+      18,
+      6
+     ],
+     "size": [
+      130,
+      6,
+      6
+     ],
+     "r": 1
+    },
+    {
+     "type": "box",
+     "pos": [
+      0,
+      -34,
+      6
+     ],
+     "size": [
+      130,
+      6,
+      6
+     ],
+     "r": 1
+    },
+    {
+     "type": "box",
+     "pos": [
+      -32,
+      -8,
+      6
+     ],
+     "size": [
+      12,
+      46,
+      6
+     ],
+     "r": 1
+    },
+    {
+     "type": "box",
+     "pos": [
+      32,
+      -8,
+      6
+     ],
+     "size": [
+      12,
+      46,
+      6
+     ],
+     "r": 1
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      54,
+      -8,
+      0
+     ],
+     "r": 15.5,
+     "h": 54,
+     "hole": 13.5
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      -54,
+      -8,
+      0
+     ],
+     "r": 15.5,
+     "h": 54,
+     "hole": 13.5
+    }
+   ],
+   "quote": null
+  }
+ ],
+ "sources": [
+  {
+   "title": "Wikipedia: Canon AE-1",
+   "url": "https://en.wikipedia.org/wiki/Canon_AE-1"
+  },
+  {
+   "title": "Wikipedia: Single-lens reflex camera",
+   "url": "https://en.wikipedia.org/wiki/Single-lens_reflex_camera"
+  }
+ ],
+ "ai": "gemini-4-hydrogen",
+ "rounds": 1
+}

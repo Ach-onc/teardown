@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Teardown</title>
+<style>*{box-sizing:border-box}body{margin:0;height:100vh;display:grid;grid-template-columns:1fr 290px;font:15px/1.5 "Segoe UI",system-ui,sans-serif;color:#24221f;background:#d9d6d0}#stage{position:relative;min-width:0}#stage canvas{position:absolute;inset:0}
+aside{background:#f3f1ec;padding:20px;overflow:auto;display:flex;flex-direction:column;gap:12px}h1{font-size:21px;line-height:1.2;margin:0}h2{font-size:17px;margin:0}p{margin:0}#list button{display:block;width:100%;text-align:left;border:0;background:none;padding:5px 8px;border-radius:5px;font:inherit;cursor:pointer}#list button:hover{background:#e4e0d8}#list .on{background:#24221f;color:#fff}
+#card{position:absolute;left:24px;top:24px;width:300px;background:#f3f1ec;padding:16px;border-radius:8px;z-index:2}#card a{display:block;margin-top:8px;font-size:13px;color:#8a4312}#bar{position:absolute;left:24px;right:24px;bottom:24px;z-index:2;display:flex;gap:14px;align-items:center}#x{flex:1;accent-color:#24221f}select{font:inherit;padding:6px}</style>
+<div id="stage"><div id="card" hidden><h2></h2><p></p><a target="_blank" rel="noopener noreferrer"></a></div><div id="bar"><label for="x">Take apart</label><input id="x" type="range" min="0" max="1" step=".001" value="0"></div></div>
+<aside><select id="pick" aria-label="Model"></select><h1></h1><p id="sum"></p><div id="list"></div></aside>
+<script>window.MODELS=/*MODELS*/;</script><script>/*JS*/</script></html>

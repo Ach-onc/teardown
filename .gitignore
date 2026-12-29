@@ -1,0 +1,8 @@
+.env
+node_modules/
+__pycache__/
+vendor/
+dist/
+shots/
+models/*.log
+models/old/

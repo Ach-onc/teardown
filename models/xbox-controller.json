@@ -1,0 +1,1214 @@
+{
+ "title": "Xbox Wireless Controller",
+ "summary": "A sophisticated game controller featuring dual circuit boards, haptic impulse triggers, and a modular ergonomic shell.",
+ "size_mm": [
+  153,
+  102,
+  61
+ ],
+ "parts": [
+  {
+   "id": "batt_cover",
+   "name": "Battery Cover",
+   "does": "Protects the battery compartment on the rear of the controller.",
+   "source": 1,
+   "quote": "Remove battery cover and battery",
+   "material": "matte_plastic",
+   "color": "#101010",
+   "step": 1,
+   "explode": [
+    0,
+    0,
+    -40
+   ],
+   "shapes": [
+    {
+     "type": "extrude",
+     "pos": [
+      0,
+      15,
+      -28
+     ],
+     "rot": [
+      180,
+      0,
+      0
+     ],
+     "outline": [
+      [
+       -25,
+       0
+      ],
+      [
+       -20,
+       25
+      ],
+      [
+       20,
+       25
+      ],
+      [
+       25,
+       0
+      ],
+      [
+       20,
+       -15
+      ],
+      [
+       -20,
+       -15
+      ]
+     ],
+     "depth": 4,
+     "dome": 3
+    }
+   ]
+  },
+  {
+   "id": "aa_batteries",
+   "name": "AA Batteries",
+   "does": "Provides 3V DC power to the controller via two cells.",
+   "source": 0,
+   "quote": "removing the battery pack",
+   "material": "battery",
+   "color": "#222222",
+   "step": 2,
+   "explode": [
+    0,
+    0,
+    -60
+   ],
+   "shapes": [
+    {
+     "type": "cylinder",
+     "pos": [
+      -7,
+      15,
+      -22
+     ],
+     "r": 7,
+     "h": 50,
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "color": "#FFD700"
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      7,
+      15,
+      -22
+     ],
+     "r": 7,
+     "h": 50,
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "color": "#FFD700"
+    }
+   ]
+  },
+  {
+   "id": "grip_l",
+   "name": "Left Side Panel",
+   "does": "Ergonomic grip cover that hides the internal assembly screws.",
+   "source": 0,
+   "quote": "Remove the side panels exposing",
+   "material": "matte_plastic",
+   "color": "#151515",
+   "step": 3,
+   "explode": [
+    -50,
+    0,
+    -10
+   ],
+   "shapes": [
+    {
+     "type": "extrude",
+     "pos": [
+      -60,
+      -10,
+      -5
+     ],
+     "rot": [
+      0,
+      -30,
+      0
+     ],
+     "outline": [
+      [
+       -10,
+       40
+      ],
+      [
+       15,
+       40
+      ],
+      [
+       20,
+       -40
+      ],
+      [
+       -15,
+       -40
+      ]
+     ],
+     "depth": 15,
+     "smooth": true,
+     "dome": 10
+    }
+   ]
+  },
+  {
+   "id": "grip_r",
+   "name": "Right Side Panel",
+   "does": "Ergonomic grip cover that matches the left side for symmetrical handling.",
+   "source": 0,
+   "quote": "By removing all side panels",
+   "material": "matte_plastic",
+   "color": "#151515",
+   "step": 4,
+   "explode": [
+    50,
+    0,
+    -10
+   ],
+   "shapes": [
+    {
+     "type": "extrude",
+     "pos": [
+      60,
+      -10,
+      -5
+     ],
+     "rot": [
+      0,
+      30,
+      0
+     ],
+     "outline": [
+      [
+       -15,
+       40
+      ],
+      [
+       10,
+       40
+      ],
+      [
+       15,
+       -40
+      ],
+      [
+       -20,
+       -40
+      ]
+     ],
+     "depth": 15,
+     "smooth": true,
+     "dome": 10
+    }
+   ]
+  },
+  {
+   "id": "t8_screws",
+   "name": "Chassis Screws",
+   "does": "Five security screws that hold the front and back housings together.",
+   "source": 0,
+   "quote": "all 5 TR8 security screws have appeared",
+   "material": "steel",
+   "color": "#888888",
+   "step": 5,
+   "explode": [
+    0,
+    0,
+    30
+   ],
+   "shapes": [
+    {
+     "type": "screw",
+     "pos": [
+      0,
+      15,
+      -25
+     ],
+     "r": 1.5,
+     "h": 12
+    }
+   ],
+   "copies": [
+    [
+     -55,
+     30,
+     0
+    ],
+    [
+     55,
+     30,
+     0
+    ],
+    [
+     -55,
+     -20,
+     0
+    ],
+    [
+     55,
+     -20,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "faceplate",
+   "name": "Front Faceplate",
+   "does": "The main decorative and structural top shell of the controller.",
+   "source": 0,
+   "quote": "remove the front face plate",
+   "material": "matte_plastic",
+   "color": "#101010",
+   "step": 6,
+   "explode": [
+    0,
+    0,
+    80
+   ],
+   "shapes": [
+    {
+     "type": "extrude",
+     "pos": [
+      0,
+      0,
+      20
+     ],
+     "outline": [
+      [
+       -75,
+       -20
+      ],
+      [
+       -65,
+       -50
+      ],
+      [
+       -40,
+       -50
+      ],
+      [
+       -20,
+       -20
+      ],
+      [
+       20,
+       -20
+      ],
+      [
+       40,
+       -50
+      ],
+      [
+       65,
+       -50
+      ],
+      [
+       75,
+       -20
+      ],
+      [
+       75,
+       30
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       -50,
+       50
+      ],
+      [
+       -75,
+       30
+      ]
+     ],
+     "smooth": true,
+     "depth": 5,
+     "hollow": 2,
+     "dome": 8
+    }
+   ]
+  },
+  {
+   "id": "thumbstick_l",
+   "name": "Left Analog Stick",
+   "does": "Provides directional input with a textured rim for thumb grip.",
+   "source": 4,
+   "quote": "analog sticks feature a new textured rim",
+   "material": "rubber",
+   "color": "#202020",
+   "step": 7,
+   "explode": [
+    -40,
+    15,
+    100
+   ],
+   "shapes": [
+    {
+     "type": "lathe",
+     "pos": [
+      -40,
+      15,
+      22
+     ],
+     "profile": [
+      [
+       0,
+       0
+      ],
+      [
+       8,
+       0
+      ],
+      [
+       8,
+       2
+      ],
+      [
+       3,
+       8
+      ],
+      [
+       10,
+       12
+      ],
+      [
+       10,
+       15
+      ],
+      [
+       0,
+       15
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "thumbstick_r",
+   "name": "Right Analog Stick",
+   "does": "Provides camera or secondary directional control.",
+   "source": 4,
+   "quote": "redesigned analog sticks",
+   "material": "rubber",
+   "color": "#202020",
+   "step": 8,
+   "explode": [
+    40,
+    -15,
+    100
+   ],
+   "shapes": [
+    {
+     "type": "lathe",
+     "pos": [
+      40,
+      -15,
+      22
+     ],
+     "profile": [
+      [
+       0,
+       0
+      ],
+      [
+       8,
+       0
+      ],
+      [
+       8,
+       2
+      ],
+      [
+       3,
+       8
+      ],
+      [
+       10,
+       12
+      ],
+      [
+       10,
+       15
+      ],
+      [
+       0,
+       15
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dpad",
+   "name": "D-Pad",
+   "does": "A mechanical four-way directional cross for menu navigation and movement.",
+   "source": 4,
+   "quote": "D-pad was changed to use a more traditional 4-way design",
+   "material": "gloss_plastic",
+   "color": "#101010",
+   "step": 9,
+   "explode": [
+    -15,
+    -15,
+    95
+   ],
+   "shapes": [
+    {
+     "type": "box",
+     "pos": [
+      -15,
+      -15,
+      22
+     ],
+     "size": [
+      20,
+      6,
+      6
+     ]
+    },
+    {
+     "type": "box",
+     "pos": [
+      -15,
+      -15,
+      22
+     ],
+     "size": [
+      6,
+      20,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abxy_buttons",
+   "name": "ABXY Face Buttons",
+   "does": "Primary input buttons with color-coded hovering letters.",
+   "source": 0,
+   "quote": "A B X Y buttons",
+   "material": "gloss_plastic",
+   "color": "#101010",
+   "step": 10,
+   "explode": [
+    40,
+    15,
+    110
+   ],
+   "shapes": [
+    {
+     "type": "cylinder",
+     "pos": [
+      40,
+      25,
+      22
+     ],
+     "r": 5,
+     "h": 8,
+     "color": "#00FF00"
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      50,
+      15,
+      22
+     ],
+     "r": 5,
+     "h": 8,
+     "color": "#FF0000"
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      30,
+      15,
+      22
+     ],
+     "r": 5,
+     "h": 8,
+     "color": "#0000FF"
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      40,
+      5,
+      22
+     ],
+     "r": 5,
+     "h": 8,
+     "color": "#FFFF00"
+    }
+   ]
+  },
+  {
+   "id": "guide_button",
+   "name": "Xbox Guide Button",
+   "does": "The main power and menu button that glows when active.",
+   "source": 4,
+   "quote": "officially called the Xbox button",
+   "material": "clear_plastic",
+   "color": "#FFFFFF",
+   "step": 11,
+   "explode": [
+    0,
+    35,
+    90
+   ],
+   "shapes": [
+    {
+     "type": "cylinder",
+     "pos": [
+      0,
+      35,
+      25
+     ],
+     "r": 8,
+     "h": 6
+    }
+   ]
+  },
+  {
+   "id": "view_menu_share",
+   "name": "Interface Buttons",
+   "does": "Small buttons for View, Menu, and social Sharing functionality.",
+   "source": 4,
+   "quote": "Start and Back buttons are replaced by Menu and View",
+   "material": "matte_plastic",
+   "color": "#101010",
+   "step": 12,
+   "explode": [
+    0,
+    15,
+    90
+   ],
+   "shapes": [
+    {
+     "type": "cylinder",
+     "pos": [
+      -15,
+      15,
+      22
+     ],
+     "r": 3,
+     "h": 5
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      15,
+      15,
+      22
+     ],
+     "r": 3,
+     "h": 5
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      0,
+      5,
+      22
+     ],
+     "r": 2.5,
+     "h": 4
+    }
+   ]
+  },
+  {
+   "id": "conductive_pad",
+   "name": "Button Rubber Pad",
+   "does": "Conductive silicone that completes the circuit when buttons are pressed.",
+   "source": 3,
+   "quote": "Remove the grey rubber button backing",
+   "material": "rubber",
+   "color": "#C0C0C0",
+   "step": 13,
+   "explode": [
+    40,
+    15,
+    50
+   ],
+   "shapes": [
+    {
+     "type": "extrude",
+     "pos": [
+      40,
+      15,
+      15
+     ],
+     "outline": [
+      [
+       -15,
+       -15
+      ],
+      [
+       15,
+       -15
+      ],
+      [
+       15,
+       15
+      ],
+      [
+       -15,
+       15
+      ]
+     ],
+     "depth": 2
+    }
+   ]
+  },
+  {
+   "id": "bumpers",
+   "name": "Shoulder Bumpers",
+   "does": "A single plastic bridge containing the LB and RB buttons.",
+   "source": 3,
+   "quote": "Remove the bumpers by pushing down",
+   "material": "matte_plastic",
+   "color": "#101010",
+   "step": 14,
+   "explode": [
+    0,
+    55,
+    30
+   ],
+   "shapes": [
+    {
+     "type": "extrude",
+     "pos": [
+      0,
+      45,
+      10
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "outline": [
+      [
+       -70,
+       0
+      ],
+      [
+       -65,
+       10
+      ],
+      [
+       65,
+       10
+      ],
+      [
+       70,
+       0
+      ]
+     ],
+     "depth": 15,
+     "smooth": true
+    }
+   ]
+  },
+  {
+   "id": "trigger_l",
+   "name": "Left Trigger",
+   "does": "Analog pull button for precise input like acceleration.",
+   "source": 4,
+   "quote": "two analog triggers",
+   "material": "matte_plastic",
+   "color": "#101010",
+   "step": 15,
+   "explode": [
+    -50,
+    50,
+    0
+   ],
+   "shapes": [
+    {
+     "type": "extrude",
+     "pos": [
+      -50,
+      40,
+      0
+     ],
+     "rot": [
+      20,
+      0,
+      0
+     ],
+     "outline": [
+      [
+       -10,
+       -10
+      ],
+      [
+       -8,
+       15
+      ],
+      [
+       8,
+       15
+      ],
+      [
+       10,
+       -10
+      ]
+     ],
+     "depth": 20,
+     "smooth": true
+    }
+   ]
+  },
+  {
+   "id": "trigger_r",
+   "name": "Right Trigger",
+   "does": "Analog pull button often used for braking or shooting.",
+   "source": 4,
+   "quote": "triggers themselves now have a smoother feel",
+   "material": "matte_plastic",
+   "color": "#101010",
+   "step": 16,
+   "explode": [
+    50,
+    50,
+    0
+   ],
+   "shapes": [
+    {
+     "type": "extrude",
+     "pos": [
+      50,
+      40,
+      0
+     ],
+     "rot": [
+      20,
+      0,
+      0
+     ],
+     "outline": [
+      [
+       -10,
+       -10
+      ],
+      [
+       -8,
+       15
+      ],
+      [
+       8,
+       15
+      ],
+      [
+       10,
+       -10
+      ]
+     ],
+     "depth": 20,
+     "smooth": true
+    }
+   ]
+  },
+  {
+   "id": "daughter_pcb",
+   "name": "Daughter Board",
+   "does": "Secondary board that handles power delivery and external ports.",
+   "source": 3,
+   "quote": "daughter board",
+   "material": "pcb",
+   "color": "#006600",
+   "step": 17,
+   "explode": [
+    0,
+    0,
+    20
+   ],
+   "shapes": [
+    {
+     "type": "box",
+     "pos": [
+      0,
+      0,
+      5
+     ],
+     "size": [
+      60,
+      40,
+      1.6
+     ]
+    },
+    {
+     "type": "box",
+     "pos": [
+      0,
+      0,
+      7
+     ],
+     "size": [
+      10,
+      10,
+      5
+     ],
+     "material": "steel",
+     "color": "#AAAAAA"
+    }
+   ]
+  },
+  {
+   "id": "main_pcb",
+   "name": "Main MCU Board",
+   "does": "The brain of the controller containing the processor and wireless radio.",
+   "source": 3,
+   "quote": "Remove the 6 T6 screws from the main board",
+   "material": "pcb",
+   "color": "#006600",
+   "step": 18,
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "shapes": [
+    {
+     "type": "extrude",
+     "pos": [
+      0,
+      0,
+      12
+     ],
+     "outline": [
+      [
+       -70,
+       -10
+      ],
+      [
+       -50,
+       -30
+      ],
+      [
+       50,
+       -30
+      ],
+      [
+       70,
+       -10
+      ],
+      [
+       70,
+       30
+      ],
+      [
+       -70,
+       30
+      ]
+     ],
+     "depth": 1.6
+    },
+    {
+     "type": "box",
+     "pos": [
+      -40,
+      15,
+      14
+     ],
+     "size": [
+      12,
+      12,
+      6
+     ],
+     "material": "steel",
+     "color": "#777777"
+    },
+    {
+     "type": "box",
+     "pos": [
+      40,
+      -15,
+      14
+     ],
+     "size": [
+      12,
+      12,
+      6
+     ],
+     "material": "steel",
+     "color": "#777777"
+    }
+   ]
+  },
+  {
+   "id": "rumble_l",
+   "name": "Left Rumble Motor",
+   "does": "Large weighted motor for heavy haptic vibrations.",
+   "source": 0,
+   "quote": "Tape down the rumbler motors",
+   "material": "steel",
+   "color": "#AAAAAA",
+   "step": 19,
+   "explode": [
+    -70,
+    -30,
+    20
+   ],
+   "shapes": [
+    {
+     "type": "cylinder",
+     "pos": [
+      -55,
+      -25,
+      5
+     ],
+     "r": 10,
+     "h": 20
+    },
+    {
+     "type": "lathe",
+     "pos": [
+      -55,
+      -40,
+      5
+     ],
+     "profile": [
+      [
+       0,
+       0
+      ],
+      [
+       12,
+       0
+      ],
+      [
+       12,
+       5
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "color": "#666666"
+    }
+   ]
+  },
+  {
+   "id": "rumble_r",
+   "name": "Right Rumble Motor",
+   "does": "Small weighted motor for high-frequency haptic vibrations.",
+   "source": 1,
+   "quote": "De-solder rumble pack",
+   "material": "steel",
+   "color": "#AAAAAA",
+   "step": 20,
+   "explode": [
+    70,
+    -30,
+    20
+   ],
+   "shapes": [
+    {
+     "type": "cylinder",
+     "pos": [
+      55,
+      -25,
+      5
+     ],
+     "r": 8,
+     "h": 18
+    },
+    {
+     "type": "lathe",
+     "pos": [
+      55,
+      -38,
+      5
+     ],
+     "profile": [
+      [
+       0,
+       0
+      ],
+      [
+       10,
+       0
+      ],
+      [
+       10,
+       4
+      ],
+      [
+       0,
+       4
+      ]
+     ],
+     "color": "#666666"
+    }
+   ]
+  },
+  {
+   "id": "audio_jack",
+   "name": "3.5mm Headphone Jack",
+   "does": "Allows connection of standard wired headsets for audio.",
+   "source": 1,
+   "quote": "3.5mm jack socket next to expansion port",
+   "material": "matte_plastic",
+   "color": "#101010",
+   "step": 21,
+   "explode": [
+    0,
+    -40,
+    0
+   ],
+   "shapes": [
+    {
+     "type": "box",
+     "pos": [
+      0,
+      -25,
+      8
+     ],
+     "size": [
+      12,
+      8,
+      10
+     ]
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      0,
+      -28,
+      12
+     ],
+     "r": 2,
+     "h": 5,
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "material": "brass"
+    }
+   ]
+  },
+  {
+   "id": "rear_chassis",
+   "name": "Rear Housing",
+   "does": "The bottom half of the outer shell that holds the internal components.",
+   "source": 3,
+   "quote": "rear housing shell",
+   "material": "matte_plastic",
+   "color": "#101010",
+   "step": 22,
+   "explode": [
+    0,
+    0,
+    -20
+   ],
+   "shapes": [
+    {
+     "type": "extrude",
+     "pos": [
+      0,
+      0,
+      -15
+     ],
+     "outline": [
+      [
+       -75,
+       -20
+      ],
+      [
+       -65,
+       -50
+      ],
+      [
+       -40,
+       -50
+      ],
+      [
+       -20,
+       -20
+      ],
+      [
+       20,
+       -20
+      ],
+      [
+       40,
+       -50
+      ],
+      [
+       65,
+       -50
+      ],
+      [
+       75,
+       -20
+      ],
+      [
+       75,
+       30
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       -50,
+       50
+      ],
+      [
+       -75,
+       30
+      ]
+     ],
+     "smooth": true,
+     "depth": 10,
+     "hollow": 2,
+     "open": "+z",
+     "dome": 5
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "iFixit: Xbox One Wireless Controller Teardown",
+   "url": "https://www.ifixit.com/Teardown/Xbox+One+Wireless+Controller+Teardown/72986"
+  },
+  {
+   "title": "iFixit: Xbox One Wireless Controller 1697 Teardown",
+   "url": "https://www.ifixit.com/Teardown/Xbox+One+Wireless+Controller+1697+Teardown/47065"
+  },
+  {
+   "title": "iFixit: Xbox One Wireless Controller Teardown",
+   "url": "https://www.ifixit.com/Teardown/Xbox+One+Wireless+Controller+Teardown/122645"
+  },
+  {
+   "title": "iFixit: Xbox One Elite Controller (Model 1698) teardown",
+   "url": "https://www.ifixit.com/Teardown/Xbox+One+Elite+Controller+(Model+1698)+teardown/157801"
+  },
+  {
+   "title": "Wikipedia: Xbox Wireless Controller",
+   "url": "https://en.wikipedia.org/wiki/Xbox_Wireless_Controller"
+  }
+ ],
+ "ai": "gemini-3-flash-preview"
+}

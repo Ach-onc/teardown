@@ -1,0 +1,1392 @@
+{
+ "title": "DeWalt DCD771 Cordless Drill",
+ "summary": "An exploded 3D model of the DeWalt DCD771 20V MAX cordless drill detailing its outer casing, Li-ion battery pack, variable speed trigger switch, planetary gearbox, and brushed DC motor assembly.",
+ "size_mm": [
+  76,
+  228,
+  215
+ ],
+ "parts": [
+  {
+   "id": "battery_pack",
+   "name": "20V Li-Ion Battery Pack Housing",
+   "does": "Houses the rechargeable lithium-ion cells and slots into the base of the drill handle.",
+   "source": 1,
+   "quote": "battery (located at the bottom of the drill)",
+   "material": "matte_plastic",
+   "color": "#1a1a1a",
+   "step": 1,
+   "explode": [
+    0,
+    -100,
+    50
+   ],
+   "shapes": [
+    {
+     "type": "extrude",
+     "outline": [
+      [
+       -36,
+       -15
+      ],
+      [
+       -36,
+       25
+      ],
+      [
+       36,
+       25
+      ],
+      [
+       36,
+       -15
+      ]
+     ],
+     "depth": 86,
+     "r": 6,
+     "hollow": 2.5,
+     "open": "+y",
+     "dome": 4,
+     "material": "matte_plastic",
+     "color": "#1a1a1a"
+    },
+    {
+     "type": "box",
+     "pos": [
+      0,
+      13,
+      0
+     ],
+     "size": [
+      68,
+      6,
+      82
+     ],
+     "r": 2,
+     "material": "matte_plastic",
+     "color": "#e5a900"
+    }
+   ]
+  },
+  {
+   "id": "battery_button",
+   "name": "Battery Latch Release Button",
+   "does": "Spring-loaded latch button pressed down to release the battery pack from the drill handle.",
+   "source": 1,
+   "quote": "push down on the yellow button located on the battery",
+   "material": "matte_plastic",
+   "color": "#e5a900",
+   "step": 2,
+   "explode": [
+    0,
+    -90,
+    65
+   ],
+   "shapes": [
+    {
+     "type": "box",
+     "pos": [
+      0,
+      -112,
+      18
+     ],
+     "size": [
+      24,
+      12,
+      16
+     ],
+     "r": 2
+    }
+   ]
+  },
+  {
+   "id": "battery_cells",
+   "name": "Lithium-Ion 18650 Cell Array",
+   "does": "Five rechargeable lithium-ion battery cells connected in series to provide 20V direct current power.",
+   "source": 4,
+   "quote": "Lithium-ion cells can be manufactured",
+   "material": "battery",
+   "color": "#4a7c59",
+   "step": 3,
+   "explode": [
+    0,
+    -120,
+    40
+   ],
+   "shapes": [
+    {
+     "type": "cylinder",
+     "pos": [
+      -22,
+      -132,
+      -20
+     ],
+     "r": 9,
+     "h": 65,
+     "rot": [
+      90,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      -11,
+      -132,
+      -20
+     ],
+     "r": 9,
+     "h": 65,
+     "rot": [
+      90,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      0,
+      -132,
+      -20
+     ],
+     "r": 9,
+     "h": 65,
+     "rot": [
+      90,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      11,
+      -132,
+      -20
+     ],
+     "r": 9,
+     "h": 65,
+     "rot": [
+      90,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      22,
+      -132,
+      -20
+     ],
+     "r": 9,
+     "h": 65,
+     "rot": [
+      90,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chuck_screw",
+   "name": "Chuck Retaining Screw (Left-Hand Thread)",
+   "does": "Secures the keyless chuck to the spindle shaft using a reverse Torx T20 thread.",
+   "source": 0,
+   "quote": "screw in the center of the chuck. ***This screw is left-hand threaded***",
+   "material": "steel",
+   "color": "#2a2a2a",
+   "step": 4,
+   "explode": [
+    0,
+    20,
+    160
+   ],
+   "shapes": [
+    {
+     "type": "screw",
+     "pos": [
+      0,
+      20,
+      112
+     ],
+     "r": 2.5,
+     "h": 16,
+     "rot": [
+      90,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "drill_chuck",
+   "name": "Keyless Drill Chuck Assembly",
+   "does": "Hand-tightened 1/2-inch chuck sleeve that grips drill bits and driver bits securely.",
+   "source": 0,
+   "quote": "Loosen the chuck until it is all of the way open",
+   "material": "matte_plastic",
+   "color": "#222222",
+   "step": 5,
+   "explode": [
+    0,
+    20,
+    125
+   ],
+   "shapes": [
+    {
+     "type": "lathe",
+     "pos": [
+      0,
+      20,
+      88
+     ],
+     "profile": [
+      [
+       20,
+       0
+      ],
+      [
+       20,
+       35
+      ],
+      [
+       16,
+       48
+      ],
+      [
+       12,
+       54
+      ]
+     ],
+     "hole": 5,
+     "rot": [
+      -90,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      0,
+      20,
+      105
+     ],
+     "r": 6,
+     "h": 18,
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "material": "steel",
+     "color": "#d0d0d0"
+    }
+   ]
+  },
+  {
+   "id": "clutch_collar",
+   "name": "Torque Selector Clutch Collar",
+   "does": "Adjustable numbered collar that sets the maximum torque slip limit before the clutch disengages.",
+   "source": null,
+   "quote": null,
+   "material": "matte_plastic",
+   "color": "#1a1a1a",
+   "step": 6,
+   "explode": [
+    0,
+    20,
+    95
+   ],
+   "shapes": [
+    {
+     "type": "lathe",
+     "pos": [
+      0,
+      20,
+      58
+     ],
+     "profile": [
+      [
+       23,
+       0
+      ],
+      [
+       23,
+       16
+      ],
+      [
+       21,
+       20
+      ]
+     ],
+     "hole": 18.5,
+     "rot": [
+      -90,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clutch_spring_detents",
+   "name": "Clutch Detent Spring & Steel Balls",
+   "does": "Provides calibrated spring resistance against detent balls to maintain selected torque settings.",
+   "source": null,
+   "quote": null,
+   "material": "steel",
+   "color": "#c0c0c0",
+   "step": 7,
+   "explode": [
+    0,
+    20,
+    80
+   ],
+   "shapes": [
+    {
+     "type": "spring",
+     "pos": [
+      0,
+      20,
+      47
+     ],
+     "r": 19,
+     "h": 10,
+     "wire": 1.5,
+     "turns": 4,
+     "rot": [
+      90,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      14,
+      34,
+      47
+     ],
+     "r": 2.5,
+     "h": 5,
+     "rot": [
+      0,
+      0,
+      90
+     ]
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      -14,
+      34,
+      47
+     ],
+     "r": 2.5,
+     "h": 5,
+     "rot": [
+      0,
+      0,
+      90
+     ]
+    }
+   ]
+  },
+  {
+   "id": "housing_screws",
+   "name": "Camshell Housing Screws",
+   "does": "Fastens the left and right halves of the plastic outer drill housing together.",
+   "source": null,
+   "quote": null,
+   "material": "steel",
+   "color": "#1a1a1a",
+   "step": 8,
+   "explode": [
+    80,
+    0,
+    0
+   ],
+   "copies": [
+    [
+     16,
+     30,
+     -50
+    ],
+    [
+     16,
+     30,
+     -10
+    ],
+    [
+     16,
+     -20,
+     -30
+    ],
+    [
+     16,
+     -60,
+     -25
+    ],
+    [
+     16,
+     -95,
+     -20
+    ],
+    [
+     16,
+     10,
+     25
+    ]
+   ],
+   "shapes": [
+    {
+     "type": "screw",
+     "pos": [
+      16,
+      25,
+      -50
+     ],
+     "r": 1.6,
+     "h": 14,
+     "rot": [
+      0,
+      90,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rubber_grips",
+   "name": "Ergonomic Handle Rubber Overmold",
+   "does": "Textured black rubber inserts co-molded onto the handle for grip, dampening, and user comfort.",
+   "source": null,
+   "quote": null,
+   "material": "rubber",
+   "color": "#1a1a1a",
+   "step": 9,
+   "explode": [
+    65,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "type": "extrude",
+     "pos": [
+      18,
+      -45,
+      -25
+     ],
+     "outline": [
+      [
+       -10,
+       -35
+      ],
+      [
+       -8,
+       25
+      ],
+      [
+       10,
+       30
+      ],
+      [
+       12,
+       -30
+      ]
+     ],
+     "depth": 18,
+     "dome": 3,
+     "rot": [
+      0,
+      90,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "right_housing",
+   "name": "Right Outer Housing Clamshell",
+   "does": "Right structural half of the DeWalt yellow and black molded plastic drill body.",
+   "source": null,
+   "quote": null,
+   "material": "matte_plastic",
+   "color": "#e5a900",
+   "step": 10,
+   "explode": [
+    95,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "type": "extrude",
+     "pos": [
+      16,
+      -20,
+      -15
+     ],
+     "outline": [
+      [
+       -35,
+       -90
+      ],
+      [
+       -35,
+       -40
+      ],
+      [
+       -15,
+       10
+      ],
+      [
+       -15,
+       45
+      ],
+      [
+       35,
+       45
+      ],
+      [
+       35,
+       -15
+      ],
+      [
+       0,
+       -90
+      ]
+     ],
+     "depth": 36,
+     "hollow": 2.5,
+     "open": "-x",
+     "dome": 4,
+     "material": "matte_plastic",
+     "color": "#e5a900"
+    }
+   ]
+  },
+  {
+   "id": "left_housing",
+   "name": "Left Outer Housing Clamshell",
+   "does": "Left structural half of the yellow and black plastic body containing internal mounting ribbing.",
+   "source": null,
+   "quote": null,
+   "material": "matte_plastic",
+   "color": "#e5a900",
+   "step": 11,
+   "explode": [
+    -95,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "type": "extrude",
+     "pos": [
+      -16,
+      -20,
+      -15
+     ],
+     "outline": [
+      [
+       -35,
+       -90
+      ],
+      [
+       -35,
+       -40
+      ],
+      [
+       -15,
+       10
+      ],
+      [
+       -15,
+       45
+      ],
+      [
+       35,
+       45
+      ],
+      [
+       35,
+       -15
+      ],
+      [
+       0,
+       -90
+      ]
+     ],
+     "depth": 36,
+     "hollow": 2.5,
+     "open": "+x",
+     "dome": 4,
+     "material": "matte_plastic",
+     "color": "#e5a900"
+    }
+   ]
+  },
+  {
+   "id": "forward_reverse_switch",
+   "name": "Forward / Reverse Switch Bar",
+   "does": "Three-position push bar that toggles rotation direction or locks the trigger switch in neutral.",
+   "source": 0,
+   "quote": "putting the forward reverse switch in the middle position",
+   "material": "matte_plastic",
+   "color": "#1a1a1a",
+   "step": 12,
+   "explode": [
+    0,
+    50,
+    0
+   ],
+   "shapes": [
+    {
+     "type": "cylinder",
+     "pos": [
+      0,
+      32,
+      -18
+     ],
+     "r": 4,
+     "h": 38,
+     "rot": [
+      0,
+      0,
+      90
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gear_selector_switch",
+   "name": "Dual-Speed Gearbox Selector Switch",
+   "does": "Sliding selector switch on top of the drill that shifts between low speed/high torque and high speed.",
+   "source": 0,
+   "quote": "gear box selector switch on the top of the drill",
+   "material": "matte_plastic",
+   "color": "#1a1a1a",
+   "step": 13,
+   "explode": [
+    0,
+    70,
+    0
+   ],
+   "shapes": [
+    {
+     "type": "box",
+     "pos": [
+      0,
+      43,
+      -15
+     ],
+     "size": [
+      22,
+      10,
+      26
+     ],
+     "r": 2
+    }
+   ]
+  },
+  {
+   "id": "trigger_switch",
+   "name": "Variable Speed Trigger Switch Module",
+   "does": "Pistol-grip trigger assembly housing potentiometer for speed control and main power contacts.",
+   "source": 2,
+   "quote": "first trigger-switch, pistol-grip portable drill",
+   "material": "matte_plastic",
+   "color": "#1a1a1a",
+   "step": 14,
+   "explode": [
+    0,
+    0,
+    -55
+   ],
+   "shapes": [
+    {
+     "type": "extrude",
+     "pos": [
+      0,
+      15,
+      -22
+     ],
+     "outline": [
+      [
+       -6,
+       -18
+      ],
+      [
+       -6,
+       12
+      ],
+      [
+       6,
+       16
+      ],
+      [
+       6,
+       -14
+      ]
+     ],
+     "depth": 22,
+     "r": 2,
+     "material": "matte_plastic",
+     "color": "#1a1a1a"
+    },
+    {
+     "type": "box",
+     "pos": [
+      0,
+      15,
+      -36
+     ],
+     "size": [
+      24,
+      32,
+      20
+     ],
+     "material": "matte_plastic",
+     "color": "#2a2a2a"
+    }
+   ]
+  },
+  {
+   "id": "control_pcb",
+   "name": "Main Control PCB & Heatsink",
+   "does": "Circuit board regulating speed, battery protection circuitry, LED illumination, and MOSFET cooling.",
+   "source": null,
+   "quote": null,
+   "material": "pcb",
+   "color": "#1b4d2e",
+   "step": 15,
+   "explode": [
+    0,
+    -40,
+    -70
+   ],
+   "shapes": [
+    {
+     "type": "box",
+     "pos": [
+      0,
+      -35,
+      -20
+     ],
+     "size": [
+      26,
+      45,
+      4
+     ],
+     "material": "pcb",
+     "color": "#1b4d2e"
+    },
+    {
+     "type": "box",
+     "pos": [
+      0,
+      -35,
+      -16
+     ],
+     "size": [
+      18,
+      20,
+      6
+     ],
+     "material": "aluminium",
+     "color": "#c0c0c0"
+    }
+   ]
+  },
+  {
+   "id": "battery_terminal_block",
+   "name": "Handle Base Battery Terminal Block",
+   "does": "Heavy-gauge copper blade receptacle connecting internal drill wiring to battery contacts.",
+   "source": null,
+   "quote": null,
+   "material": "matte_plastic",
+   "color": "#1a1a1a",
+   "step": 16,
+   "explode": [
+    0,
+    -60,
+    -45
+   ],
+   "shapes": [
+    {
+     "type": "box",
+     "pos": [
+      0,
+      -100,
+      -20
+     ],
+     "size": [
+      32,
+      16,
+      28
+     ],
+     "material": "matte_plastic",
+     "color": "#1a1a1a"
+    },
+    {
+     "type": "box",
+     "pos": [
+      -8,
+      -94,
+      -20
+     ],
+     "size": [
+      3,
+      8,
+      12
+     ],
+     "material": "copper",
+     "color": "#b87333"
+    },
+    {
+     "type": "box",
+     "pos": [
+      8,
+      -94,
+      -20
+     ],
+     "size": [
+      3,
+      8,
+      12
+     ],
+     "material": "copper",
+     "color": "#b87333"
+    }
+   ]
+  },
+  {
+   "id": "planetary_gearbox_housing",
+   "name": "Planetary Gearbox Housing Case",
+   "does": "Cast aluminium enclosure housing the dual-stage planetary gear reduction mechanism.",
+   "source": null,
+   "quote": null,
+   "material": "aluminium",
+   "color": "#a0a0a0",
+   "step": 17,
+   "explode": [
+    0,
+    20,
+    50
+   ],
+   "shapes": [
+    {
+     "type": "cylinder",
+     "pos": [
+      0,
+      20,
+      20
+     ],
+     "r": 22,
+     "h": 36,
+     "hole": 14,
+     "rot": [
+      90,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "planetary_gears_stage1",
+   "name": "First Stage Planetary Gear Set",
+   "does": "Primary gear reduction set converting high motor RPM into intermediate rotational speed.",
+   "source": null,
+   "quote": null,
+   "material": "steel",
+   "color": "#d0d0d0",
+   "step": 18,
+   "explode": [
+    0,
+    20,
+    35
+   ],
+   "shapes": [
+    {
+     "type": "gear",
+     "pos": [
+      0,
+      20,
+      28
+     ],
+     "r": 16,
+     "h": 8,
+     "teeth": 14,
+     "hole": 6,
+     "rot": [
+      90,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "gear",
+     "pos": [
+      -8,
+      28,
+      28
+     ],
+     "r": 5,
+     "h": 8,
+     "teeth": 10,
+     "rot": [
+      90,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "gear",
+     "pos": [
+      8,
+      28,
+      28
+     ],
+     "r": 5,
+     "h": 8,
+     "teeth": 10,
+     "rot": [
+      90,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "gear",
+     "pos": [
+      0,
+      12,
+      28
+     ],
+     "r": 5,
+     "h": 8,
+     "teeth": 10,
+     "rot": [
+      90,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "planetary_gears_stage2",
+   "name": "Second Stage Planetary Gear Set",
+   "does": "Secondary gear reduction set delivering high torque transfer to the output spindle shaft.",
+   "source": null,
+   "quote": null,
+   "material": "steel",
+   "color": "#b0b0b0",
+   "step": 19,
+   "explode": [
+    0,
+    20,
+    20
+   ],
+   "shapes": [
+    {
+     "type": "gear",
+     "pos": [
+      0,
+      20,
+      10
+     ],
+     "r": 16,
+     "h": 8,
+     "teeth": 14,
+     "hole": 6,
+     "rot": [
+      90,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "gear",
+     "pos": [
+      -8,
+      28,
+      10
+     ],
+     "r": 5,
+     "h": 8,
+     "teeth": 10,
+     "rot": [
+      90,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "gear",
+     "pos": [
+      8,
+      28,
+      10
+     ],
+     "r": 5,
+     "h": 8,
+     "teeth": 10,
+     "rot": [
+      90,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "gear",
+     "pos": [
+      0,
+      12,
+      10
+     ],
+     "r": 5,
+     "h": 8,
+     "teeth": 10,
+     "rot": [
+      90,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "output_spindle",
+   "name": "Output Drive Spindle & Bearings",
+   "does": "Heavy-duty steel shaft supported by ball bearings that turns the chuck assembly.",
+   "source": 3,
+   "quote": "The motor shaft extends outside of the motor",
+   "material": "steel",
+   "color": "#e0e0e0",
+   "step": 20,
+   "explode": [
+    0,
+    20,
+    65
+   ],
+   "shapes": [
+    {
+     "type": "cylinder",
+     "pos": [
+      0,
+      20,
+      45
+     ],
+     "r": 6,
+     "h": 52,
+     "rot": [
+      90,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      0,
+      20,
+      35
+     ],
+     "r": 13,
+     "h": 8,
+     "hole": 6,
+     "rot": [
+      90,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "motor_stator",
+   "name": "DC Motor Stator Steel Can",
+   "does": "Stationary steel motor housing containing permanent magnets that provide magnetic flux field.",
+   "source": 3,
+   "quote": "The stator surrounds the rotor, and usually holds field magnets",
+   "material": "steel",
+   "color": "#333333",
+   "step": 21,
+   "explode": [
+    0,
+    20,
+    -35
+   ],
+   "shapes": [
+    {
+     "type": "cylinder",
+     "pos": [
+      0,
+      20,
+      -45
+     ],
+     "r": 20,
+     "h": 40,
+     "hole": 17,
+     "rot": [
+      90,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "motor_rotor",
+   "name": "DC Motor Armature & Fan Assembly",
+   "does": "Rotating copper-wound rotor shaft with integrated cooling fan that drives the transmission.",
+   "source": 3,
+   "quote": "The rotor is the moving part that delivers the mechanical power",
+   "material": "copper",
+   "color": "#b87333",
+   "step": 22,
+   "explode": [
+    0,
+    20,
+    -65
+   ],
+   "shapes": [
+    {
+     "type": "cylinder",
+     "pos": [
+      0,
+      20,
+      -45
+     ],
+     "r": 4.5,
+     "h": 76,
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "material": "steel",
+     "color": "#d0d0d0"
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      0,
+      20,
+      -45
+     ],
+     "r": 15.5,
+     "h": 26,
+     "rot": [
+      90,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "lathe",
+     "pos": [
+      0,
+      20,
+      -28
+     ],
+     "profile": [
+      [
+       18,
+       0
+      ],
+      [
+       20,
+       8
+      ],
+      [
+       18,
+       12
+      ]
+     ],
+     "hole": 5,
+     "rot": [
+      -90,
+      0,
+      0
+     ],
+     "material": "matte_plastic",
+     "color": "#e0e0e0"
+    }
+   ]
+  },
+  {
+   "id": "carbon_brushes",
+   "name": "Carbon Brush Assemblies",
+   "does": "Spring-loaded carbon blocks making sliding electrical contact with the spinning motor commutator.",
+   "source": 3,
+   "quote": "electrical contacts called brushes made of a soft conductive material",
+   "material": "brass",
+   "color": "#cd7f32",
+   "step": 23,
+   "explode": [
+    50,
+    20,
+    -75
+   ],
+   "shapes": [
+    {
+     "type": "box",
+     "pos": [
+      14,
+      20,
+      -68
+     ],
+     "size": [
+      10,
+      8,
+      8
+     ],
+     "material": "brass",
+     "color": "#cd7f32"
+    },
+    {
+     "type": "box",
+     "pos": [
+      -14,
+      20,
+      -68
+     ],
+     "size": [
+      10,
+      8,
+      8
+     ],
+     "material": "brass",
+     "color": "#cd7f32"
+    },
+    {
+     "type": "box",
+     "pos": [
+      8,
+      20,
+      -68
+     ],
+     "size": [
+      6,
+      5,
+      5
+     ],
+     "material": "matte_plastic",
+     "color": "#222222"
+    },
+    {
+     "type": "box",
+     "pos": [
+      -8,
+      20,
+      -68
+     ],
+     "size": [
+      6,
+      5,
+      5
+     ],
+     "material": "matte_plastic",
+     "color": "#222222"
+    }
+   ]
+  },
+  {
+   "id": "rear_motor_cap",
+   "name": "Rear Motor Mount & End Cap",
+   "does": "Rear end bell supporting the back motor bearing and brush card assembly alignment.",
+   "source": 3,
+   "quote": "rotor is supported by bearings",
+   "material": "matte_plastic",
+   "color": "#1a1a1a",
+   "step": 24,
+   "explode": [
+    0,
+    20,
+    -95
+   ],
+   "shapes": [
+    {
+     "type": "lathe",
+     "pos": [
+      0,
+      20,
+      -82
+     ],
+     "profile": [
+      [
+       20,
+       0
+      ],
+      [
+       20,
+       12
+      ],
+      [
+       12,
+       18
+      ]
+     ],
+     "hole": 4,
+     "rot": [
+      90,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      0,
+      20,
+      -82
+     ],
+     "r": 8,
+     "h": 6,
+     "hole": 4,
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "material": "steel",
+     "color": "#c0c0c0"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "iFixit: DeWalt DCD771C2 Chuck Replacement",
+   "url": "https://www.ifixit.com/Guide/DeWalt+DCD771C2+Chuck+Replacement/62795"
+  },
+  {
+   "title": "iFixit: DeWalt DCD771C2 Battery Replacement",
+   "url": "https://www.ifixit.com/Guide/DeWalt+DCD771C2+Battery+Replacement/62711"
+  },
+  {
+   "title": "Wikipedia: Drill",
+   "url": "https://en.wikipedia.org/wiki/Drill"
+  },
+  {
+   "title": "Wikipedia: Electric motor",
+   "url": "https://en.wikipedia.org/wiki/Electric_motor"
+  },
+  {
+   "title": "Wikipedia: Lithium-ion battery",
+   "url": "https://en.wikipedia.org/wiki/Lithium-ion_battery"
+  }
+ ],
+ "ai": "gemini-3.6-flash"
+}

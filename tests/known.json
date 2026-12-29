@@ -1,0 +1,6 @@
+{"title":"Known","summary":"x","sources":[],"parts":[
+{"id":"shell","name":"Shell","does":"a","material":"matte_plastic","color":"#cc3333","step":2,"explode":[0,0,60],"shapes":[{"type":"extrude","outline":[[-40,-25],[40,-25],[40,25],[-40,25]],"depth":20,"hollow":2,"open":"-z","dome":6,"dome_width":20}]},
+{"id":"inner_ok","name":"Fits","does":"a","material":"brass","step":3,"explode":[0,0,0],"shapes":[{"type":"box","size":[20,20,10],"pos":[-20,0,2.5]}]},
+{"id":"clash","name":"Clash","does":"a","material":"steel","step":3,"explode":[0,0,30],"shapes":[{"type":"box","size":[20,20,10],"pos":[-14,0,2.5]}]},
+{"id":"far","name":"Far away","does":"a","material":"steel","step":1,"explode":[20,0,0],"shapes":[{"type":"box","size":[5,5,5],"pos":[80,0,0]}]},
+{"id":"stuck","name":"Stuck","does":"a","material":"copper","step":1,"explode":[0,0,60],"shapes":[{"type":"box","size":[8,8,4],"pos":[25,0,-3]}]}]}

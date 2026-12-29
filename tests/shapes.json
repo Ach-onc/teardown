@@ -1,0 +1,9 @@
+{"title":"Shape check","summary":"Every shape once.","sources":[],"parts":[
+{"id":"box","name":"Box","does":"a","material":"matte_plastic","color":"#333333","step":1,"explode":[0,20,0],"shapes":[{"type":"box","size":[20,10,10],"r":2,"pos":[-60,0,0]}]},
+{"id":"cyl","name":"Cylinder","does":"a","material":"aluminium","step":1,"explode":[0,20,0],"shapes":[{"type":"cylinder","r":8,"h":14,"hole":4,"pos":[-35,0,0]}]},
+{"id":"shell","name":"Shell","does":"a","material":"gloss_plastic","color":"#c03020","step":2,"explode":[0,20,0],"shapes":[{"type":"extrude","outline":[[-10,-8],[10,-8],[12,4],[0,10],[-12,4]],"smooth":true,"depth":10,"hollow":1.5,"open":"+z","holes":[{"x":0,"y":0,"r":3}],"pos":[-8,0,0]}]},
+{"id":"gear","name":"Gear","does":"a","material":"brass","step":2,"explode":[0,20,0],"shapes":[{"type":"gear","r":9,"h":4,"teeth":20,"hole":2,"rot":[90,0,0],"pos":[18,0,0]}]},
+{"id":"spring","name":"Spring","does":"a","material":"steel","step":3,"explode":[0,20,0],"shapes":[{"type":"spring","r":4,"h":16,"wire":1,"turns":6,"pos":[36,0,0]}]},
+{"id":"screw","name":"Screws","does":"a","material":"steel","step":3,"explode":[0,20,0],"copies":[[0,0,0],[10,0,0]],"shapes":[{"type":"screw","r":1.5,"h":14,"pos":[48,0,0]}]},
+{"id":"misc","name":"Tube, lathe, ellipsoid","does":"a","material":"copper","step":3,"explode":[0,20,0],"shapes":[{"type":"tube","path":[[68,-8,0],[72,4,4],[78,8,0]],"r":1},{"type":"lathe","profile":[[0,-6],[6,-6],[4,2],[0,6]],"pos":[88,0,0]},{"type":"ellipsoid","size":[8,12,8],"pos":[100,0,0]}]},
+{"id":"bad","name":"Broken on purpose","does":"a","material":"steel","step":3,"shapes":[{"type":"nope"},{"type":"extrude","outline":[[0,0]]}]}]}

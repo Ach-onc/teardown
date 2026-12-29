@@ -1,0 +1,22 @@
+You designed this take-apart 3D model of: {TITLE}
+Picture 1 shows it closed: front, corner, right side / back, left side, top. Picture 2 shows it closed, half apart and fully apart.
+Look hard at the pictures as a critical product designer who knows the real object, then correct the design.
+
+Measured by our code on the closed model (mm):
+- overall size: {SIZE} (you intended {WANT})
+- parts pushed into each other ("percent" of the part's surface is inside the other): {OVERLAPS}
+- parts touching nothing: {FLOATING}
+- parts that hit something still in place when they come out: {BLOCKED}
+- shapes that failed to build: {WARNINGS}
+
+Fix in this order:
+1. Outside: wrong silhouette or proportions, missing or hidden features (buttons, dials, knobs, ports, logos plates), anything sticking out that should be inside, gaps where casing should be, ugly holes with nothing in them.
+2. Collisions, floating parts, blocked parts. Small overlaps are fine where parts really press or plug together, like a shaft in a hole.
+3. Parts that look too crude: add the shapes that make them recognisable.
+Same units, axes, JSON part format and shape types as the design below. "dome" on an extrude makes its closed face bulge outward, so parts on it must sit further out.
+
+Current design:
+{MODEL}
+
+Return only JSON: {"problems": [short strings, what you saw], "size_mm": [x,y,z], "parts": [the COMPLETE new version of every part you change or add], "remove": [ids to delete]}
+Leave parts that are already good out of "parts". Keep "source" and "quote" as they are; new parts get null for both. Write it minified: no line breaks or spaces between tokens, whole numbers or one decimal, skip fields that equal their default.

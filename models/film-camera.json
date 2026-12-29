@@ -1,0 +1,1210 @@
+{
+ "title": "Canon AE-1 Take-Apart Model",
+ "summary": "A landmark 35mm film SLR camera that introduced microprocessors and modular electronic construction to amateur photography in 1976.",
+ "size_mm": [
+  141,
+  87,
+  110
+ ],
+ "parts": [
+  {
+   "id": "lens_casing_screws",
+   "name": "Lens Casing Screws",
+   "does": "Four small phillips screws that secure the outer decorative ring of the lens mount.",
+   "source": 0,
+   "quote": "Remove the first set of two screws from the lens outer casing",
+   "material": "steel",
+   "color": "#717171",
+   "step": 1,
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "shapes": [
+    {
+     "type": "screw",
+     "pos": [
+      0,
+      -20,
+      54
+     ],
+     "r": 1.2,
+     "h": 4
+    },
+    {
+     "type": "screw",
+     "pos": [
+      0,
+      20,
+      54
+     ],
+     "r": 1.2,
+     "h": 4
+    },
+    {
+     "type": "screw",
+     "pos": [
+      -35,
+      0,
+      54
+     ],
+     "r": 1.2,
+     "h": 4
+    },
+    {
+     "type": "screw",
+     "pos": [
+      35,
+      0,
+      54
+     ],
+     "r": 1.2,
+     "h": 4
+    }
+   ],
+   "copies": [
+    [
+     0,
+     -20,
+     54
+    ],
+    [
+     0,
+     20,
+     54
+    ],
+    [
+     -35,
+     0,
+     54
+    ],
+    [
+     35,
+     0,
+     54
+    ]
+   ]
+  },
+  {
+   "id": "lens_casing",
+   "name": "Lens Outer Casing",
+   "does": "The decorative and protective outer barrel housing surrounding the lens mount mechanism.",
+   "source": 0,
+   "quote": "Remove the lens casing by pulling it away",
+   "material": "matte_plastic",
+   "color": "#181818",
+   "step": 2,
+   "explode": [
+    0,
+    0,
+    50
+   ],
+   "shapes": [
+    {
+     "type": "lathe",
+     "pos": [
+      0,
+      0,
+      50
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "profile": [
+      [
+       32,
+       0
+      ],
+      [
+       35,
+       2
+      ],
+      [
+       35,
+       15
+      ],
+      [
+       32,
+       18
+      ]
+     ],
+     "hole": 28
+    }
+   ]
+  },
+  {
+   "id": "mount_screws",
+   "name": "Lens Mount Screws",
+   "does": "Precision screws that anchor the steel lens mount plate to the camera chassis.",
+   "source": 0,
+   "quote": "Remove the four #00 screws from the SLR lens mount",
+   "material": "steel",
+   "color": "#717171",
+   "step": 3,
+   "explode": [
+    0,
+    0,
+    30
+   ],
+   "shapes": [
+    {
+     "type": "screw",
+     "pos": [
+      18,
+      18,
+      24
+     ],
+     "r": 1,
+     "h": 5
+    },
+    {
+     "type": "screw",
+     "pos": [
+      -18,
+      18,
+      24
+     ],
+     "r": 1,
+     "h": 5
+    },
+    {
+     "type": "screw",
+     "pos": [
+      18,
+      -18,
+      24
+     ],
+     "r": 1,
+     "h": 5
+    },
+    {
+     "type": "screw",
+     "pos": [
+      -18,
+      -18,
+      24
+     ],
+     "r": 1,
+     "h": 5
+    }
+   ],
+   "copies": [
+    [
+     18,
+     18,
+     24
+    ],
+    [
+     -18,
+     18,
+     24
+    ],
+    [
+     18,
+     -18,
+     24
+    ],
+    [
+     -18,
+     -18,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "lens_mount",
+   "name": "SLR Lens Mount",
+   "does": "A breech-lock ring that connects interchangeable FD lenses to the camera body.",
+   "source": 0,
+   "quote": "Pull the SLR lens mount away from the body",
+   "material": "brushed_steel",
+   "color": "#C0C0C0",
+   "step": 4,
+   "explode": [
+    0,
+    0,
+    35
+   ],
+   "shapes": [
+    {
+     "type": "cylinder",
+     "pos": [
+      0,
+      0,
+      24
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "r": 32,
+     "h": 4,
+     "hole": 24
+    }
+   ]
+  },
+  {
+   "id": "alignment_pin",
+   "name": "Lens Mount Pin",
+   "does": "A small indexing pin that ensures correct orientation of the lens when attached.",
+   "source": 0,
+   "quote": "pin will fall out when the SLR lens mount is removed",
+   "material": "steel",
+   "color": "#A0A0A0",
+   "step": 5,
+   "explode": [
+    20,
+    20,
+    35
+   ],
+   "shapes": [
+    {
+     "type": "cylinder",
+     "pos": [
+      22,
+      12,
+      23
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "r": 0.8,
+     "h": 4
+    }
+   ]
+  },
+  {
+   "id": "rewind_crank",
+   "name": "Film Rewind Crank",
+   "does": "A folding handle used to manually reel exposed film back into its canister.",
+   "source": 1,
+   "quote": "replace a broken film rewind crank on the Canon AE-1",
+   "material": "brushed_steel",
+   "color": "#C0C0C0",
+   "step": 6,
+   "explode": [
+    -80,
+    60,
+    0
+   ],
+   "shapes": [
+    {
+     "type": "lathe",
+     "pos": [
+      -52,
+      43,
+      0
+     ],
+     "profile": [
+      [
+       12,
+       0
+      ],
+      [
+       12,
+       4
+      ],
+      [
+       10,
+       6
+      ]
+     ],
+     "hole": 2
+    },
+    {
+     "type": "box",
+     "pos": [
+      -58,
+      48,
+      0
+     ],
+     "size": [
+      14,
+      2,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rewind_plate_screws",
+   "name": "Silver Plate Screws",
+   "does": "Secures the decorative silver plate underneath the rewind assembly.",
+   "source": 1,
+   "quote": "With the screws removed, the silver plate can now be removed",
+   "material": "steel",
+   "color": "#717171",
+   "step": 7,
+   "explode": [
+    -80,
+    75,
+    0
+   ],
+   "shapes": [
+    {
+     "type": "screw",
+     "pos": [
+      -52,
+      43,
+      8
+     ],
+     "r": 1,
+     "h": 3
+    },
+    {
+     "type": "screw",
+     "pos": [
+      -52,
+      43,
+      -8
+     ],
+     "r": 1,
+     "h": 3
+    }
+   ]
+  },
+  {
+   "id": "rewind_plate",
+   "name": "Rewind Silver Plate",
+   "does": "A protective plate sitting atop the film rewind shaft.",
+   "source": 1,
+   "quote": "the silver plate can now be removed as well",
+   "material": "brushed_steel",
+   "color": "#C0C0C0",
+   "step": 8,
+   "explode": [
+    -80,
+    70,
+    0
+   ],
+   "shapes": [
+    {
+     "type": "cylinder",
+     "pos": [
+      -52,
+      43,
+      0
+     ],
+     "r": 14,
+     "h": 1
+    }
+   ]
+  },
+  {
+   "id": "bottom_screws",
+   "name": "Bottom Cover Screws",
+   "does": "Two phillips screws holding the brass bottom plate in place.",
+   "source": 2,
+   "quote": "Remove the two Phillips screws from the bottom cover",
+   "material": "steel",
+   "color": "#717171",
+   "step": 9,
+   "explode": [
+    0,
+    -60,
+    0
+   ],
+   "shapes": [
+    {
+     "type": "screw",
+     "pos": [
+      -65,
+      -43,
+      0
+     ],
+     "r": 1.2,
+     "h": 6
+    },
+    {
+     "type": "screw",
+     "pos": [
+      65,
+      -43,
+      0
+     ],
+     "r": 1.2,
+     "h": 6
+    }
+   ]
+  },
+  {
+   "id": "bottom_cover",
+   "name": "Bottom Plate",
+   "does": "A heavy brass plate that protects the internal gears and battery chamber.",
+   "source": 2,
+   "quote": "Lift and remove the bottom cover from the camera",
+   "material": "brass",
+   "color": "#8A7F41",
+   "step": 10,
+   "explode": [
+    0,
+    -50,
+    0
+   ],
+   "shapes": [
+    {
+     "type": "extrude",
+     "pos": [
+      0,
+      -43,
+      0
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "outline": [
+      [
+       -70,
+       -24
+      ],
+      [
+       70,
+       -24
+      ],
+      [
+       70,
+       24
+      ],
+      [
+       -70,
+       24
+      ]
+     ],
+     "depth": 4,
+     "smooth": true,
+     "hollow": 1
+    }
+   ]
+  },
+  {
+   "id": "tripod_mount_screws",
+   "name": "Tripod Mount Screws",
+   "does": "Three screws that anchor the tripod socket to the internal chassis.",
+   "source": 2,
+   "quote": "Remove the three screws securing the tripod mount",
+   "material": "steel",
+   "color": "#717171",
+   "step": 11,
+   "explode": [
+    0,
+    -80,
+    0
+   ],
+   "shapes": [
+    {
+     "type": "screw",
+     "pos": [
+      0,
+      -40,
+      10
+     ],
+     "r": 1,
+     "h": 8
+    },
+    {
+     "type": "screw",
+     "pos": [
+      -5,
+      -40,
+      -10
+     ],
+     "r": 1,
+     "h": 8
+    },
+    {
+     "type": "screw",
+     "pos": [
+      5,
+      -40,
+      -10
+     ],
+     "r": 1,
+     "h": 8
+    }
+   ]
+  },
+  {
+   "id": "tripod_mount",
+   "name": "Tripod Mount Block",
+   "does": "A threaded socket for attaching the camera to a tripod or mount.",
+   "source": 2,
+   "quote": "Lift and remove the tripod mount from the camera",
+   "material": "brushed_steel",
+   "color": "#808080",
+   "step": 12,
+   "explode": [
+    0,
+    -70,
+    0
+   ],
+   "shapes": [
+    {
+     "type": "box",
+     "pos": [
+      0,
+      -40,
+      0
+     ],
+     "size": [
+      15,
+      6,
+      25
+     ],
+     "r": 1
+    }
+   ]
+  },
+  {
+   "id": "battery_door",
+   "name": "Battery Compartment Door",
+   "does": "A hinged plastic flap on the front of the grip that protects the battery.",
+   "source": 4,
+   "quote": "The battery door design was subject to frequent breakage",
+   "material": "matte_plastic",
+   "color": "#181818",
+   "step": 13,
+   "explode": [
+    50,
+    0,
+    30
+   ],
+   "shapes": [
+    {
+     "type": "extrude",
+     "pos": [
+      55,
+      -10,
+      24
+     ],
+     "outline": [
+      [
+       -10,
+       -15
+      ],
+      [
+       10,
+       -15
+      ],
+      [
+       10,
+       15
+      ],
+      [
+       -10,
+       15
+      ]
+     ],
+     "depth": 2,
+     "smooth": true
+    }
+   ]
+  },
+  {
+   "id": "battery",
+   "name": "4LR44 Battery",
+   "does": "The 6-volt battery required to power the camera's shutter and light meter.",
+   "source": 4,
+   "quote": "The camera will not function without a battery",
+   "material": "battery",
+   "color": "#D4AF37",
+   "step": 14,
+   "explode": [
+    55,
+    0,
+    60
+   ],
+   "shapes": [
+    {
+     "type": "cylinder",
+     "pos": [
+      55,
+      -10,
+      12
+     ],
+     "r": 6,
+     "h": 25
+    }
+   ]
+  },
+  {
+   "id": "light_foam",
+   "name": "Light Filter Foam",
+   "does": "Small strips of foam that seal the film chamber against light leaks.",
+   "source": 3,
+   "quote": "removing the old light filter foam and replacing it",
+   "material": "rubber",
+   "color": "#101010",
+   "step": 15,
+   "explode": [
+    0,
+    0,
+    -40
+   ],
+   "shapes": [
+    {
+     "type": "box",
+     "pos": [
+      68,
+      0,
+      -22
+     ],
+     "size": [
+      2,
+      80,
+      2
+     ]
+    },
+    {
+     "type": "box",
+     "pos": [
+      -68,
+      0,
+      -22
+     ],
+     "size": [
+      2,
+      80,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "back_door",
+   "name": "Film Compartment Door",
+   "does": "The main rear hatch that seals the film against light while shooting.",
+   "source": 1,
+   "quote": "Open the film compartment",
+   "material": "matte_plastic",
+   "color": "#181818",
+   "step": 16,
+   "explode": [
+    0,
+    0,
+    -70
+   ],
+   "shapes": [
+    {
+     "type": "extrude",
+     "pos": [
+      0,
+      -4,
+      -24
+     ],
+     "outline": [
+      [
+       -68,
+       -38
+      ],
+      [
+       68,
+       -38
+      ],
+      [
+       68,
+       38
+      ],
+      [
+       -68,
+       38
+      ]
+     ],
+     "depth": 3,
+     "smooth": true,
+     "dome": 2
+    }
+   ]
+  },
+  {
+   "id": "top_cover",
+   "name": "ABS Top Plate",
+   "does": "The upper casing made of ABS plastic finished to look like satin chrome metal.",
+   "source": 4,
+   "quote": "injection\u2013molded acrylonitrile-butadiene-styrene (ABS) for the top panel",
+   "material": "matte_plastic",
+   "color": "#C0C0C0",
+   "step": 17,
+   "explode": [
+    0,
+    70,
+    0
+   ],
+   "shapes": [
+    {
+     "type": "extrude",
+     "pos": [
+      0,
+      38,
+      0
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "outline": [
+      [
+       -70.5,
+       -24
+      ],
+      [
+       70.5,
+       -24
+      ],
+      [
+       70.5,
+       24
+      ],
+      [
+       -70.5,
+       24
+      ]
+     ],
+     "depth": 10,
+     "smooth": true,
+     "hollow": 1.5
+    },
+    {
+     "type": "extrude",
+     "pos": [
+      0,
+      48,
+      0
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "outline": [
+      [
+       -25,
+       -24
+      ],
+      [
+       25,
+       -24
+      ],
+      [
+       20,
+       24
+      ],
+      [
+       -20,
+       24
+      ]
+     ],
+     "depth": 12,
+     "smooth": true
+    }
+   ]
+  },
+  {
+   "id": "advance_lever",
+   "name": "Film Advance Lever",
+   "does": "A lever that advances the film to the next frame and cocks the shutter.",
+   "source": 4,
+   "quote": "motorized single frame film advance",
+   "material": "matte_plastic",
+   "color": "#181818",
+   "step": 18,
+   "explode": [
+    50,
+    90,
+    0
+   ],
+   "shapes": [
+    {
+     "type": "lathe",
+     "pos": [
+      52,
+      43,
+      0
+     ],
+     "profile": [
+      [
+       10,
+       0
+      ],
+      [
+       12,
+       4
+      ]
+     ],
+     "hole": 4
+    },
+    {
+     "type": "box",
+     "pos": [
+      64,
+      45,
+      2
+     ],
+     "size": [
+      25,
+      2,
+      8
+     ],
+     "rot": [
+      0,
+      20,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shutter_button",
+   "name": "Shutter Release Button",
+   "does": "Triggers the electromagnetic shutter to capture a photograph.",
+   "source": null,
+   "quote": null,
+   "material": "brushed_steel",
+   "color": "#C0C0C0",
+   "step": 19,
+   "explode": [
+    45,
+    100,
+    10
+   ],
+   "shapes": [
+    {
+     "type": "cylinder",
+     "pos": [
+      45,
+      44,
+      10
+     ],
+     "r": 5,
+     "h": 4
+    }
+   ]
+  },
+  {
+   "id": "shutter_dial",
+   "name": "Shutter Speed Dial",
+   "does": "Adjusts the speed of the shutter curtain, from 1/1000s to 2 seconds.",
+   "source": 4,
+   "quote": "horizontal cloth focal plane shutter, with a speed range",
+   "material": "matte_plastic",
+   "color": "#181818",
+   "step": 20,
+   "explode": [
+    45,
+    85,
+    -5
+   ],
+   "shapes": [
+    {
+     "type": "cylinder",
+     "pos": [
+      45,
+      44,
+      -5
+     ],
+     "r": 12,
+     "h": 6
+    }
+   ]
+  },
+  {
+   "id": "viewfinder_eyepiece",
+   "name": "Viewfinder Eyepiece",
+   "does": "The window through which the photographer views the through-the-lens image.",
+   "source": 5,
+   "quote": "image appears in the eyepiece",
+   "material": "glass",
+   "color": "#AADDFF",
+   "step": 21,
+   "explode": [
+    0,
+    30,
+    -60
+   ],
+   "shapes": [
+    {
+     "type": "box",
+     "pos": [
+      0,
+      32,
+      -24
+     ],
+     "size": [
+      18,
+      14,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ic_board",
+   "name": "Main Digital IC Board",
+   "does": "The central electronic brain that controls the automatic exposure settings.",
+   "source": 4,
+   "quote": "first SLR containing a digital integrated circuit",
+   "material": "pcb",
+   "color": "#125512",
+   "step": 22,
+   "explode": [
+    0,
+    40,
+    0
+   ],
+   "shapes": [
+    {
+     "type": "extrude",
+     "pos": [
+      0,
+      25,
+      0
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "outline": [
+      [
+       -60,
+       -15
+      ],
+      [
+       60,
+       -15
+      ],
+      [
+       60,
+       15
+      ],
+      [
+       -60,
+       15
+      ]
+     ],
+     "depth": 1.5
+    },
+    {
+     "type": "box",
+     "pos": [
+      -20,
+      26,
+      5
+     ],
+     "size": [
+      10,
+      2,
+      10
+     ],
+     "color": "#000000",
+     "material": "matte_plastic"
+    }
+   ]
+  },
+  {
+   "id": "pentaprism",
+   "name": "Roof Pentaprism",
+   "does": "A glass block that corrects the orientation of the image for the viewfinder.",
+   "source": 5,
+   "quote": "internal reflections in the roof pentaprism",
+   "material": "glass",
+   "color": "#AADDFF",
+   "step": 23,
+   "explode": [
+    0,
+    60,
+    0
+   ],
+   "shapes": [
+    {
+     "type": "extrude",
+     "pos": [
+      0,
+      25,
+      0
+     ],
+     "outline": [
+      [
+       -20,
+       -10
+      ],
+      [
+       20,
+       -10
+      ],
+      [
+       0,
+       25
+      ]
+     ],
+     "depth": 30
+    }
+   ]
+  },
+  {
+   "id": "reflex_mirror",
+   "name": "Reflex Mirror",
+   "does": "Flips up during exposure to allow light to strike the film instead of the viewfinder.",
+   "source": 5,
+   "quote": "light, which comes both horizontally and vertically inverted",
+   "material": "glass",
+   "color": "#AADDFF",
+   "step": 24,
+   "explode": [
+    0,
+    0,
+    20
+   ],
+   "shapes": [
+    {
+     "type": "box",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      34,
+      34,
+      1
+     ],
+     "rot": [
+      -45,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shutter_curtain",
+   "name": "Shutter Curtain",
+   "does": "A black cloth screen that moves horizontally to expose the film to light.",
+   "source": 4,
+   "quote": "horizontal cloth focal plane shutter",
+   "material": "matte_plastic",
+   "color": "#101010",
+   "step": 25,
+   "explode": [
+    0,
+    0,
+    -15
+   ],
+   "shapes": [
+    {
+     "type": "box",
+     "pos": [
+      0,
+      0,
+      -18
+     ],
+     "size": [
+      38,
+      26,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fstop_needle",
+   "name": "Light Meter Needle",
+   "does": "Indicates the recommended aperture setting in the viewfinder display.",
+   "source": 4,
+   "quote": "needle pointing along a vertical f-stop scale",
+   "material": "steel",
+   "color": "#FF0000",
+   "step": 26,
+   "explode": [
+    25,
+    30,
+    0
+   ],
+   "shapes": [
+    {
+     "type": "tube",
+     "path": [
+      [
+       18,
+       22,
+       -18
+      ],
+      [
+       18,
+       35,
+       -18
+      ]
+     ],
+     "r": 0.2
+    }
+   ]
+  },
+  {
+   "id": "aluminum_chassis",
+   "name": "Aluminum Chassis",
+   "does": "The rigid internal skeleton that holds all mechanical and optical parts together.",
+   "source": 4,
+   "quote": "all used the same compact aluminum alloy chassis",
+   "material": "aluminium",
+   "color": "#E0E0E0",
+   "step": 27,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "type": "box",
+     "pos": [
+      0,
+      -5,
+      0
+     ],
+     "size": [
+      135,
+      70,
+      38
+     ],
+     "r": 5,
+     "hollow": 2
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "iFixit: Canon AE-1 SLR Lens Mount Replacement",
+   "url": "https://www.ifixit.com/Guide/Canon+AE-1+SLR+Lens+Mount+Replacement/6858"
+  },
+  {
+   "title": "iFixit: Canon AE-1 Film Rewind Crank Replacement",
+   "url": "https://www.ifixit.com/Guide/Canon+AE-1+Film+Rewind+Crank+Replacement/6876"
+  },
+  {
+   "title": "iFixit: Canon AE-1 Tripod Mount Replacement",
+   "url": "https://www.ifixit.com/Guide/Canon+AE-1+Tripod+Mount+Replacement/6856"
+  },
+  {
+   "title": "iFixit: Canon AE-1 Light Filter Foam Replacement",
+   "url": "https://www.ifixit.com/Guide/Canon+AE-1+Light+Filter+Foam+Replacement/6859"
+  },
+  {
+   "title": "Wikipedia: Canon AE-1",
+   "url": "https://en.wikipedia.org/wiki/Canon_AE-1"
+  },
+  {
+   "title": "Wikipedia: Single-lens reflex camera",
+   "url": "https://en.wikipedia.org/wiki/Single-lens_reflex_camera"
+  }
+ ],
+ "ai": "gemini-3-flash-preview"
+}
