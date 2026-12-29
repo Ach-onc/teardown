@@ -1,0 +1,100 @@
+{
+ "file": "victorinox",
+ "title": "Victorinox multitool",
+ "summary": "Each tool, and the springs and plates between them.",
+ "explode": {
+  "from": "Closed",
+  "to": "Explode"
+ },
+ "author": "Halil Kantarci",
+ "authorUrl": "https://sketchfab.com/halilkantarci",
+ "source": "https://sketchfab.com/3d-models/victorinox-multitool-knife-a3f1fa2a50134e549532914adba2cf0a",
+ "licence": "CC BY 4.0",
+ "parts": [
+  {
+   "match": "^shell",
+   "name": "Handle scales",
+   "does": "The red outer covers. They clip on over the ends of the pins."
+  },
+  {
+   "match": "^knifeL",
+   "name": "Large blade",
+   "does": "The main knife."
+  },
+  {
+   "match": "^knifeS|^halfMoon",
+   "name": "Small blades",
+   "does": "For finer cutting."
+  },
+  {
+   "match": "^saw",
+   "name": "Wood saw",
+   "does": "Its teeth cut on the pull stroke."
+  },
+  {
+   "match": "^scissor",
+   "name": "Scissors",
+   "does": "Spring open again after each cut."
+  },
+  {
+   "match": "^opener",
+   "name": "Can opener",
+   "does": "Opens tins."
+  },
+  {
+   "match": "^screwdriver",
+   "name": "Screwdrivers",
+   "does": "Flat tips; the large one is also a bottle opener."
+  },
+  {
+   "match": "^hooker",
+   "name": "Hook",
+   "does": "For carrying parcels by their string."
+  },
+  {
+   "match": "^auger|^Leather",
+   "name": "Reamer and needle",
+   "does": "Make holes in leather, cloth or wood."
+  },
+  {
+   "match": "^magnifier|^glass",
+   "name": "Magnifying glass",
+   "does": "A small lens in a frame."
+  },
+  {
+   "match": "^tweezer",
+   "name": "Tweezers",
+   "does": "Slide into the handle."
+  },
+  {
+   "match": "^toothpick",
+   "name": "Toothpick",
+   "does": "Slides into the handle."
+  },
+  {
+   "match": "^spring",
+   "name": "Back springs",
+   "does": "Push on the end of each tool, so it snaps open and shut and stays there."
+  },
+  {
+   "match": "^seper",
+   "name": "Separator plates",
+   "does": "Thin plates that keep the tools from rubbing on each other."
+  },
+  {
+   "match": "^pin",
+   "name": "Pins",
+   "does": "The rods that everything turns on. They hold the whole stack together."
+  },
+  {
+   "match": "^ferule",
+   "name": "Bushings",
+   "does": "Small collars at the pin ends that lock the stack."
+  },
+  {
+   "match": "^ring",
+   "name": "Key ring",
+   "does": "For your keys or a cord."
+  }
+ ]
+}

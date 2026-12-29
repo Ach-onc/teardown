@@ -1,0 +1,168 @@
+{
+ "title": "iPhone 12",
+ "summary": "Every layer of the phone, down to the screws.",
+ "explode": "animation",
+ "name": "_mat_.*$",
+ "author": "Peter_D",
+ "authorUrl": "https://sketchfab.com/better_peter",
+ "source": "https://sketchfab.com/3d-models/iphone-12-teardown-708eaa5d195544918e5f70b69eedcdfa",
+ "licence": "CC BY 4.0",
+ "parts": [
+  {
+   "match": "^front_panel$|^cover$",
+   "name": "Screen",
+   "does": "The display and its glass. Repairs start here: it swings open like a book."
+  },
+  {
+   "match": "^cover_flex_cables",
+   "name": "Screen cables",
+   "does": "Flat, bendy cables that carry the picture and your touches between the screen and the main board."
+  },
+  {
+   "match": "^glue_sticker",
+   "name": "Glue seal",
+   "does": "A thin sticky gasket round the edge. It holds the screen down and keeps water out."
+  },
+  {
+   "match": "^front_cam_bracket",
+   "name": "Front camera bracket",
+   "does": "Holds the front camera and face sensors exactly in line with the screen."
+  },
+  {
+   "match": "^front_cam",
+   "name": "Front camera",
+   "does": "Takes selfies and works with the face sensors."
+  },
+  {
+   "match": "^front_sensor",
+   "name": "Face sensors",
+   "does": "Project and read a pattern of invisible dots to recognise your face."
+  },
+  {
+   "match": "^earspeaker",
+   "name": "Earpiece speaker",
+   "does": "The speaker you hold to your ear. It also plays sound in stereo with the one at the bottom."
+  },
+  {
+   "match": "^battery",
+   "name": "Battery",
+   "does": "Stores the power. It is held in with stretchy glue strips."
+  },
+  {
+   "match": "^motherboard_cover|^motherboard_cables_cover",
+   "name": "Board shields",
+   "does": "Metal plates that press the cable plugs down and block interference."
+  },
+  {
+   "match": "^motherboard",
+   "name": "Main board",
+   "does": "The computer itself: processor, memory and radio chips."
+  },
+  {
+   "match": "^back_cam_cover",
+   "name": "Rear camera cover",
+   "does": "Holds the rear cameras firmly in place."
+  },
+  {
+   "match": "^back_cam_(glass|hole|flash)",
+   "name": "Rear camera glass",
+   "does": "Protects the lenses and the flash from outside."
+  },
+  {
+   "match": "^back_cam|^inside_cam",
+   "name": "Rear cameras",
+   "does": "The wide and ultra-wide cameras in one block."
+  },
+  {
+   "match": "^flashlight",
+   "name": "Flash",
+   "does": "The bright light for photos and the torch."
+  },
+  {
+   "match": "^taptick",
+   "name": "Taptic Engine",
+   "does": "A weight on a spring, moved by magnets. It makes the taps and buzzes you feel."
+  },
+  {
+   "match": "^speaker_cover",
+   "name": "Speaker cover",
+   "does": "Seals the space behind the loudspeaker."
+  },
+  {
+   "match": "^speaker",
+   "name": "Loudspeaker",
+   "does": "The main speaker at the bottom."
+  },
+  {
+   "match": "^wireless_charge",
+   "name": "Wireless charging coil",
+   "does": "A flat coil that turns the magnetic field of a charger into electricity."
+  },
+  {
+   "match": "^magnets",
+   "name": "MagSafe magnets",
+   "does": "A ring of magnets that snaps chargers and cases into the right spot."
+  },
+  {
+   "match": "^charging_port|^inside_power_port",
+   "name": "Charging port",
+   "does": "The Lightning socket for charging and data."
+  },
+  {
+   "match": "^charging_cable",
+   "name": "Charging port cable",
+   "does": "Connects the port and the bottom microphones to the main board."
+  },
+  {
+   "match": "^simholder",
+   "name": "SIM tray",
+   "does": "Holds the SIM card."
+  },
+  {
+   "match": "^mic",
+   "name": "Microphone",
+   "does": "Picks up your voice."
+  },
+  {
+   "match": "antenn",
+   "name": "Antennas",
+   "does": "Send and receive mobile, Wi-Fi and Bluetooth signals."
+  },
+  {
+   "match": "^btn_volume",
+   "name": "Volume buttons and mute switch",
+   "does": "The buttons on the left side and the small parts that press the contacts."
+  },
+  {
+   "match": "^btn_off",
+   "name": "Side button",
+   "does": "Turns the screen on and off."
+  },
+  {
+   "match": "^grid_wires|^inside_body|^backplate",
+   "name": "Inner frame",
+   "does": "The metal tray everything is screwed to."
+  },
+  {
+   "match": "^profile_housing",
+   "name": "Aluminium frame",
+   "does": "The flat band round the edge. It is cut into sections so the antennas can work."
+  },
+  {
+   "match": "^back_cover",
+   "name": "Back glass",
+   "does": "The coloured glass back. It is glass so that wireless charging can get through."
+  },
+  {
+   "match": "screw",
+   "name": "Screws",
+   "does": "Tiny screws of several lengths and head types. Each has to go back in its own hole."
+  }
+ ],
+ "open": 43,
+ "view": [
+  0.42,
+  0.22,
+  0.88
+ ]
+}

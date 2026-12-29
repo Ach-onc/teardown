@@ -1,9 +1,11 @@
-"""src + models/*.json -> dist/index.html"""
-import subprocess, pathlib, json, os, sys
-R = pathlib.Path(__file__).parent
+"""library/*.json + the downloaded models -> dist/ (open dist/index.html)"""
+import base64, json, os, pathlib, subprocess, sys
+R = pathlib.Path(__file__).parent; D = R/'dist'; SRC = R.parent/'downloads'/'teardown-models'; (D/'models').mkdir(parents=True, exist_ok=True)
 r = subprocess.run([str(R/'vendor/esbuild.exe'), 'src/main.js', '--bundle', '--minify', '--alias:postprocessing=./src/stubs/postprocessing.js', '--format=iife', '--log-level=warning'], cwd=R, capture_output=True, text=True, encoding='utf-8', env={**os.environ, 'NODE_PATH': str(R/'vendor/node_modules')})
 if r.returncode: sys.exit(r.stderr)
-M = {p.stem: json.loads(p.read_text('utf-8')) for p in sorted((R/('tests' if '--tests' in sys.argv else 'models')).glob('*.json'))}
-(R/'dist').mkdir(exist_ok=True)
-h = (R/'src/index.html').read_text('utf-8').replace('/*MODELS*/', json.dumps(M).replace('<', '\\u003c')).replace('/*JS*/', r.stdout.replace('</script', '<\\/script'))
-(R/'dist'/('tests.html' if '--tests' in sys.argv else 'index.html')).write_text(h, 'utf-8'); print('built', list(M))
+L = {p.stem: json.loads(p.read_text('utf-8')) for p in sorted((R/'library').glob('*.json'))}
+for k, c in L.items():
+    g, o = SRC/c.get('file', k)/'model.glb', D/'models'/f'{k}.js'
+    if not o.exists() or o.stat().st_mtime < g.stat().st_mtime: o.write_text(f'window.GLB[{json.dumps(k)}]="{base64.b64encode(g.read_bytes()).decode()}";', 'ascii')
+h = (R/'src/index.html').read_text('utf-8').replace('/*MODELS*/', json.dumps(L, ensure_ascii=False).replace('<', '\\u003c')).replace('/*JS*/', r.stdout.replace('</script', '<\\/script'))
+(D/'index.html').write_text(h, 'utf-8'); print('built', {k: f"{(D/'models'/f'{k}.js').stat().st_size/1e6:.0f} MB" for k in L})

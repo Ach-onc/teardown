@@ -1,0 +1,46 @@
+{
+ "title": "Radial air engine",
+ "summary": "A small engine you can 3D print. It runs on compressed air.",
+ "explode": "auto",
+ "author": "Slava Z.",
+ "authorUrl": "https://sketchfab.com/slava",
+ "source": "https://sketchfab.com/3d-models/3d-printable-radial-pneumatic-engine-3cbddbecd6c5462391e9936a3ccd7d32",
+ "licence": "CC BY 4.0",
+ "parts": [
+  {
+   "match": "^Piston",
+   "name": "Pistons",
+   "does": "Air pushes them out one after another, and that turns the shaft."
+  },
+  {
+   "match": "^Lid",
+   "name": "Cylinder lids",
+   "does": "Close the ends of the cylinders."
+  },
+  {
+   "match": "^GloveFinger",
+   "name": "Rubber seals",
+   "does": "Fingers cut from a rubber glove, used to keep the air in."
+  },
+  {
+   "match": "^Ring",
+   "name": "Rings",
+   "does": "Clamp the rubber seals in place."
+  },
+  {
+   "match": "^Washer",
+   "name": "Washers",
+   "does": "Spread the pressure of the bolts."
+  },
+  {
+   "match": "^Bolt|^Nut",
+   "name": "Bolts and nuts",
+   "does": "Hold the engine together. These are the metal parts you buy, the rest is printed."
+  },
+  {
+   "match": "^polySurface|^Plate",
+   "name": "Body and gears",
+   "does": "The printed body that holds the cylinders, and the gears that carry the motion out."
+  }
+ ]
+}
