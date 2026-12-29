@@ -5,7 +5,7 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
-import { FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
+import { FullScreenQuad, Pass } from 'three/examples/jsm/postprocessing/Pass.js';
 import { N8AOPass } from 'n8ao';
 const { sin, cos, hypot, PI } = Math;
 
@@ -27,6 +27,20 @@ varying vec2 u;uniform sampler2D tDiffuse,m;uniform vec2 px;uniform float w,k;un
 void main(){vec3 c=texture2D(tDiffuse,u).rgb;float in0=texture2D(m,u).r,line=0.,glow=0.;
  for(int i=0;i<24;i++){float a=float(i)*.2618;vec2 d=vec2(cos(a),sin(a))*px;line=max(line,max(texture2D(m,u+d*w).r,texture2D(m,u+d*w*.5).r));glow+=texture2D(m,u+d*w*2.2).r+texture2D(m,u+d*w*3.6).r+texture2D(m,u+d*w*5.2).r;}
  float o=1.-in0;c=mix(c,col,o*k*min(.55,glow/72.*1.1));c=mix(c,col,o*k*line);gl_FragColor=vec4(c,1.);}` };
+// the lamp's beam in thin haze: walk along each line of sight and add up the light, skipping the places where a part is in the way.
+// It also lights the patch of floor that the beam lands on.
+// A strong lamp in flat polished metal is a blinding white patch. Cap the lamp's mirror image, so metal glints and still shows its shape.
+{ const k = 'lights_physical_pars_fragment'; THREE.ShaderChunk[k] = THREE.ShaderChunk[k].replace(/(reflectedLight\.directSpecular|clearcoatSpecularDirect) \+= ([^;]+);/g, (_, a, b) => `${a} += min( ${b}, vec3( .5 ) );`); }
+const HAZE = { D: { value: null }, S: { value: null }, SM: { value: new THREE.Matrix4() }, inv: { value: new THREE.Matrix4() }, eye: { value: new THREE.Vector3() }, c: { value: new THREE.Vector3() }, L: { value: new THREE.Vector3(0, 1, 0) }, rad: { value: 24 }, fy: { value: 0 }, col: { value: new THREE.Color('#ffd9a3') }, paper: { value: new THREE.Color() }, amt: { value: .15 }, pool: { value: 1.05 }, j: { value: 0 }, steps: { value: 20 } };
+const HAZE_FS = `varying vec2 u;uniform sampler2D D;uniform highp sampler2DShadow S;uniform mat4 SM,inv;uniform vec3 eye,c,L,col,paper;uniform float rad,fy,amt,pool,j;uniform int steps;
+float lit(vec3 p){vec3 q=(SM*vec4(p,1.)).xyz;if(any(lessThan(q,vec3(0.)))||any(greaterThan(q,vec3(1.))))return 1.;return textureLod(S,vec3(q.xy,q.z-.0008),0.);}
+float beam(vec3 p){vec3 q=p-c;float h=dot(q,L),r=length(q-L*h),w=rad*(.98-.16*h/rad);return smoothstep(w,w*.3,r)*clamp(.75+.22*h/rad,.2,1.6);}
+void main(){vec4 p=inv*vec4(vec3(u,texture2D(D,u).x)*2.-1.,1.);vec3 e=p.xyz/p.w,d=e-eye;float len=length(d);d/=len;vec3 o=eye-c;float b=dot(o,d),k=b*b-dot(o,o)+rad*rad*12.;vec3 sum=vec3(0.);bool floorHit=abs(e.y-fy)<rad*.004;
+ if(k>0.){k=sqrt(k);float a=max(0.,-b-k),z=min(len,-b+k),g=fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584)))+j);if(z>a){float st=(z-a)/float(steps),s=0.;for(int i=0;i<steps;i++){vec3 q=eye+d*(a+(float(i)+g)*st);float m=beam(q);if(m>.004)s+=m*lit(q);}sum+=col*s*st/rad*amt*(floorHit||distance(e,c)>rad*1.1?1.:.2);}}
+ if(floorHit)sum+=paper*col*pool*beam(e)*lit(e+L*rad*.01);
+ gl_FragColor=vec4(sum,1.);}`;
+// how much darker the backdrop is than its card says, in the middle and at the edges: the lamp has to look like the brightest thing in the room
+const DIM = [.46, .16];
 export const APERTURE = .7;                                       // lens opening in millimetres
 
 export function makeView(canvas) {
@@ -35,18 +49,25 @@ export function makeView(canvas) {
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(24, 1, 5, 1200);
   const pm = new THREE.PMREMGenerator(r), envDay = pm.fromEquirectangular(studio()).texture;
   scene.environment = envDay; scene.environmentIntensity = 1;
-  const key = new THREE.DirectionalLight('#fff1df', 1.5); key.position.set(-48, 62, 72); key.castShadow = true; key.shadow.mapSize.set(4096, 4096); key.shadow.radius = 5; key.shadow.normalBias = .035; key.shadow.bias = -.0002;
-  Object.assign(key.shadow.camera, { left: -34, right: 34, top: 34, bottom: -34, near: 10, far: 320 }); scene.add(key, key.target);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(1200, 1200), new THREE.ShadowMaterial({ opacity: .42, color: '#241a12' })); floor.rotation.x = -PI / 2; floor.receiveShadow = true; scene.add(floor);
-  const back = new THREE.Mesh(new THREE.SphereGeometry(400, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, depthTest: true, uniforms: { a: { value: new THREE.Color('#cfc4b6') }, b: { value: new THREE.Color('#85776a') }, res: { value: new THREE.Vector2(1, 1) }, c: { value: new THREE.Vector2(.5, .56) } }, vertexShader: 'void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: `uniform vec3 a,b;uniform vec2 res,c;float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}void main(){vec2 u=gl_FragCoord.xy/res;u-=c;u.x*=res.x/res.y;float d=smoothstep(.05,1.05,length(u*vec2(.85,1.)));gl_FragColor=vec4(mix(a,b,d)+(h(gl_FragCoord.xy)-.5)/200.,1.);}` }));
+  // three lights, like a film set: a strong warm lamp from the side, a cool one behind that draws the edges, and very little fill
+  const key = new THREE.DirectionalLight('#ffdcae', 6), rim = new THREE.DirectionalLight('#a9ccff', 3.2); key.position.set(-48, 62, 72); key.castShadow = true; key.shadow.mapSize.set(4096, 4096); key.shadow.radius = 5; key.shadow.normalBias = .035; key.shadow.bias = -.0002;
+  Object.assign(key.shadow.camera, { left: -34, right: 34, top: 34, bottom: -34, near: 10, far: 320 }); scene.add(key, key.target, rim, rim.target);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(1200, 1200), new THREE.ShadowMaterial({ opacity: .7, color: '#140d08' })); floor.rotation.x = -PI / 2; floor.receiveShadow = true; scene.add(floor);
+  const back = new THREE.Mesh(new THREE.SphereGeometry(400, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, depthTest: true, uniforms: { dim: { value: new THREE.Vector2(...DIM) }, a: { value: new THREE.Color('#cfc4b6') }, b: { value: new THREE.Color('#85776a') }, res: { value: new THREE.Vector2(1, 1) }, c: { value: new THREE.Vector2(.5, .56) } }, vertexShader: 'void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: `uniform vec3 a,b;uniform vec2 res,c,dim;float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}void main(){vec2 u=gl_FragCoord.xy/res;u-=c;u.x*=res.x/res.y;float d=smoothstep(.05,1.05,length(u*vec2(.85,1.)));gl_FragColor=vec4(mix(a*dim.x,b*dim.y,d)+(h(gl_FragCoord.xy)-.5)/200.,1.);}` }));
   back.renderOrder = -10; back.frustumCulled = false; scene.add(back);
   const comp = new EffectComposer(r, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 0 })), ao = new N8AOPass(scene, cam, 4, 4);
   Object.assign(ao.configuration, { aoRadius: 2.2, distanceFalloff: 1, intensity: 3.2, gammaCorrection: false, halfRes: true, transparencyAware: false, color: new THREE.Color('#1a0d08') }); ao.setQualityMode('Medium'); ao.beautyRenderTarget.samples = 4;
-  const bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), .07, .35, 2.4);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), .12, .5, 2);
   const lens = new ShaderPass(LENS); lens.uniforms.near.value = cam.near; lens.uniforms.far.value = cam.far;
-  const plain = new RenderPass(scene, cam); plain.enabled = false; comp.addPass(plain); comp.addPass(ao); comp.addPass(lens); comp.addPass(bloom); const outPass = new OutputPass(), mark = new ShaderPass(MARK), mask = new THREE.WebGLRenderTarget(4, 4, { samples: 4 }), white = new THREE.MeshBasicMaterial({ color: '#fff', side: THREE.DoubleSide }); mark.enabled = false; comp.addPass(outPass); comp.addPass(mark);
-  const v = { lens, focus: 100, blur: true, r, scene, cam, key, floor, back, comp, ao, bloom, envDay, scale: 1, w: 0, h: 0 };
+  const plain = new RenderPass(scene, cam); plain.enabled = false; comp.addPass(plain); comp.addPass(ao); comp.addPass(lens);
+  const hazeQuad = new FullScreenQuad(new THREE.ShaderMaterial({ uniforms: HAZE, vertexShader: VS, fragmentShader: HAZE_FS, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, depthTest: false, depthWrite: false, toneMapped: false }));
+  const haze = (into, n) => { if (!key.shadow.map || v.level > 2) return; HAZE.D.value = ao.beautyRenderTarget.depthTexture; HAZE.S.value = key.shadow.map.depthTexture; HAZE.SM.value.copy(key.shadow.matrix); HAZE.inv.value.multiplyMatrices(cam.matrixWorld, cam.projectionMatrixInverse); HAZE.eye.value.setFromMatrixPosition(cam.matrixWorld); HAZE.fy.value = floor.position.y; HAZE.paper.value.copy(back.material.uniforms.a.value).multiplyScalar(DIM[0]); HAZE.j.value = n * .618 % 1; HAZE.steps.value = n ? 14 : v.level > 1 ? 12 : 24; const c = r.autoClear; r.autoClear = false; r.setRenderTarget(into); hazeQuad.render(r); r.setRenderTarget(null); r.autoClear = c; };
+  const hazePass = new Pass(); hazePass.needsSwap = false; hazePass.render = (_, write, read) => haze(read, 0); comp.addPass(hazePass); comp.addPass(bloom); const outPass = new OutputPass(), mark = new ShaderPass(MARK), mask = new THREE.WebGLRenderTarget(4, 4, { samples: 4 }), white = new THREE.MeshBasicMaterial({ color: '#fff', side: THREE.DoubleSide }); mark.enabled = false; comp.addPass(outPass); comp.addPass(mark);
+  const v = { lens, focus: 100, blur: true, r, scene, cam, key, floor, back, comp, ao, bloom, envDay, rim, haze: HAZE, dim: back.material.uniforms.dim.value, scale: 1, w: 0, h: 0 };
   v.resize = () => { const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight, pr = Math.min(devicePixelRatio || 1, 2) * v.scale; v.w = w; v.h = h; r.setPixelRatio(pr); r.setSize(w, h, false); comp.setPixelRatio(pr); comp.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); back.material.uniforms.res.value.set(w * pr, h * pr); };
+  // The lights hang off the camera's heading, so it feels like turning the object under a fixed lamp, and it is well lit from every side.
+  const KEY = new THREE.Vector3(-.74, .62, .36).normalize(), RIM = new THREE.Vector3(.62, .42, -.72).normalize(), UP = new THREE.Vector3(0, 1, 0);
+  v.light = (heading, c, radius) => { const k = Math.max(1, radius / 24) * 103; HAZE.L.value.copy(KEY).applyAxisAngle(UP, heading); HAZE.c.value.copy(c); HAZE.rad.value = radius; key.position.copy(HAZE.L.value).multiplyScalar(k).add(c); key.target.position.copy(c); rim.position.copy(RIM).applyAxisAngle(UP, heading).multiplyScalar(k).add(c); rim.target.position.copy(c); key.target.updateMatrixWorld(); rim.target.updateMatrixWorld(); scene.environmentRotation.set(0, heading, 0); };
   // choose what gets the line around it (nothing = no line)
   let marked = []; v.mark = (ms, col) => { for (const m of marked) m.layers.disable(1); marked = ms || []; for (const m of marked) m.layers.enable(1); mark.enabled = marked.length > 0; if (col) mark.uniforms.col.value.set(col).convertLinearToSRGB(); };
   const cut = new THREE.Color(), drawMask = () => { if (!mark.enabled) return; const w = comp.renderTarget1.width, h = comp.renderTarget1.height; if (mask.width !== w || mask.height !== h) mask.setSize(w, h); mark.uniforms.m.value = mask.texture; mark.uniforms.px.value.set(1 / w, 1 / h); mark.uniforms.w.value = Math.max(2, h / 400); const a = r.getClearAlpha(), l = cam.layers.mask; r.getClearColor(cut); scene.overrideMaterial = white; cam.layers.set(1); r.setRenderTarget(mask); r.setClearColor(0, 1); r.clear(); r.render(scene, cam); r.setRenderTarget(null); r.setClearColor(cut, a); cam.layers.mask = l; scene.overrideMaterial = null; };
@@ -54,7 +75,7 @@ export function makeView(canvas) {
   const TS = 128, tiny = new THREE.WebGLRenderTarget(TS, TS), px = new Uint8Array(TS * TS * 4), lab = (R, G, B) => { const t = x => { x *= .57; return Math.min(1, (x * (2.51 * x + .03)) / (x * (2.43 * x + .59) + .14)); }; R = t(R); G = t(G); B = t(B); const f = x => x > .008856 ? Math.cbrt(x) : 7.787 * x + .138, X = f((.4124 * R + .3576 * G + .1805 * B) / .9505), Y = f(.2126 * R + .7152 * G + .0722 * B), Z = f((.0193 * R + .1192 * G + .9505 * B) / 1.089); return [116 * Y - 16, 500 * (X - Y), 200 * (Y - Z)]; };
   v.clash = (ms, drops) => {
     const all = [], a = r.getClearAlpha(), as = cam.aspect; r.getClearColor(cut); scene.traverse(o => { if (o.isMesh) { all.push([o, o.visible]); o.visible = false; } }); for (const m of ms) m.visible = true; r.setRenderTarget(tiny); r.setClearColor(0, 0); r.clear(); r.render(scene, cam); r.readRenderTargetPixels(tiny, 0, 0, TS, TS, px); r.setRenderTarget(null); r.setClearColor(cut, a); for (const [o, s] of all) o.visible = s;
-    const n = drops.map(() => 0), B = drops.map(d => { const p = new THREE.Color(d[0]), q = new THREE.Color(d[1]); p.lerp(q, .35); return lab(p.r, p.g, p.b); }); let e = 0; for (let y = 1; y < TS - 1; y++) for (let x = 1; x < TS - 1; x++) { const i = (y * TS + x) * 4; if (px[i + 3] < 90 || (px[i - 1] > 90 && px[i + 7] > 90 && px[i + 3 - TS * 4] > 90 && px[i + 3 + TS * 4] > 90)) continue; e++; const c = lab(px[i] / 255, px[i + 1] / 255, px[i + 2] / 255); B.forEach((b, j) => { if (Math.hypot(c[0] - b[0], c[1] - b[1], c[2] - b[2]) < 17) n[j]++; }); } return n.map(k => e ? k / e : 1);
+    const n = drops.map(() => 0), B = drops.map(d => { const p = new THREE.Color(d[0]), q = new THREE.Color(d[1]); p.multiplyScalar(DIM[0]).lerp(q.multiplyScalar(DIM[1]), .35).add(q.copy(HAZE.col.value).multiplyScalar(HAZE.amt.value * 1.1)); return lab(p.r, p.g, p.b); }); let e = 0; for (let y = 1; y < TS - 1; y++) for (let x = 1; x < TS - 1; x++) { const i = (y * TS + x) * 4; if (px[i + 3] < 90 || (px[i - 1] > 90 && px[i + 7] > 90 && px[i + 3 - TS * 4] > 90 && px[i + 3 + TS * 4] > 90)) continue; e++; const c = lab(px[i] / 255, px[i + 1] / 255, px[i + 2] / 255); B.forEach((b, j) => { if (Math.hypot(c[0] - b[0], c[1] - b[1], c[2] - b[2]) < 17) n[j]++; }); } return n.map(k => e ? k / e : 1);
   };
   // the backdrop fades from one colour pair to the next
   let want = null; v.drop = (a, b, now) => { want = [new THREE.Color(a), new THREE.Color(b)]; if (now) { back.material.uniforms.a.value.copy(want[0]); back.material.uniforms.b.value.copy(want[1]); want = null; } };
@@ -86,7 +107,7 @@ export function makeView(canvas) {
         n++; const a = ha(n, 2) * Math.PI * 2, q = Math.sqrt(ha(n, 3)) * aperture * .5, dx = Math.cos(a) * q, dy = Math.sin(a) * q; cam.position.copy(keep.pos); cam.updateMatrixWorld(); cam.matrixWorld.extractBasis(right, up, z); cam.position.addScaledVector(right, dx).addScaledVector(up, dy); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
         const e = cam.projectionMatrix.elements; e[8] += -e[0] * dx / v.focus + (ha(n, 5) - .5) * 2 / w; e[9] += -e[5] * dy / v.focus + (ha(n, 7) - .5) * 2 / h; cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
         const b = ha(n, 11) * Math.PI * 2, s = Math.sqrt(ha(n, 13)) * lamp; key.position.copy(keep.key).add(z.set(Math.cos(b) * s, Math.sin(b) * s * .7, -Math.sin(b) * s * .6));
-        ao.render(r, one, one, 0, false); add.material.uniforms.t.value = one.texture; const ac = r.autoClear; r.autoClear = false; r.setRenderTarget(sum); add.render(r); r.setRenderTarget(null); r.autoClear = ac; return n;
+        ao.render(r, one, one, 0, false); haze(one, n); add.material.uniforms.t.value = one.texture; const ac = r.autoClear; r.autoClear = false; r.setRenderTarget(sum); add.render(r); r.setRenderTarget(null); r.autoClear = ac; return n;
       },
       develop() { avg.uniforms.k.value = 1 / n; avg.uniforms.t.value = sum.texture; const p = comp.passes; drawMask(); comp.passes = [avg, bloom, outPass, mark]; comp.render(); comp.passes = p; },
       clear() { n = 0; r.setRenderTarget(sum); r.clear(); r.setRenderTarget(null); },
@@ -97,17 +118,18 @@ export function makeView(canvas) {
 }
 
 // The studio: a few big soft lights around the watch, as a picture the metal reflects.
-export function studio(bg = [.24, .20, .18], lights = 1) {
+export function studio(bg = [.12, .115, .12], lights = 1) {
   const W = 1024, H = 512, d = new Float32Array(W * H * 4), norm = v => { const l = hypot(...v); return v.map(x => x / l); };
   const box = (dir, up, w, h, soft, col) => { const n = norm(dir), u0 = norm(up), r = norm([u0[1] * n[2] - u0[2] * n[1], u0[2] * n[0] - u0[0] * n[2], u0[0] * n[1] - u0[1] * n[0]]), u = [n[1] * r[2] - n[2] * r[1], n[2] * r[0] - n[0] * r[2], n[0] * r[1] - n[1] * r[0]]; return { n, r, u, w, h, soft, col }; };
   const L = [
-    box([-.75, .95, .85], [0, 0, 1], .62, .5, .10, [3.4, 3.15, 2.85]),      // key, up and to the left
-    box([1.3, .15, .62], [0, 1, 0], .16, .95, .05, [2.6, 2.8, 3.1]),      // tall strip on the right
-    box([-1.25, -.55, .5], [0, 1, 0], .12, .6, .06, [1.4, 1.4, 1.55]),
-    box([.25, -1.2, .75], [0, 0, 1], .6, .16, .08, [1.1, 1.0, .9]),      // low bounce
-    box([-.34, .42, 1], [0, 1, 0], .30, .26, .26, [1.5, 1.45, 1.38]),      // soft card in front: gives flat faces a gradient
-    box([-.7, .6, -1], [0, 1, 0], .5, .5, .3, [1.7, 1.6, 1.5]),
-    box([.5, -.42, 1], [.3, 1, 0], .05, .5, .05, [.55, .6, .7]),
+    box([-.75, .72, .5], [0, 0, 1], .55, .45, .34, [4.4, 3.8, 3.0]),       // the strong lamp, up and to the left
+    box([.75, 1.0, -1], [0, 1, 0], .3, .45, .2, [1.7, 2.1, 2.7]),          // cool strip behind on the right, for the edges. Kept high, or glass mirrors it
+    box([-.42, -.34, 1], [0, 1, 0], .2, .3, .5, [2.1, 1.9, 1.65]),         // soft low cards in front: upright flat faces mirror these, which gives steel its sheen
+    box([.85, -.3, 1], [.2, 1, 0], .06, .5, .22, [1.3, 1.4, 1.5]),
+    box([1.3, .1, .6], [0, 1, 0], .05, .9, .05, [.9, 1.0, 1.1]),          // thin strip on the right, so dark parts keep a shape
+    box([.2, -1.2, .6], [0, 0, 1], .6, .2, .1, [.6, .5, .4]),              // low bounce
+    box([-.5, .5, 1], [0, 1, 0], .36, .32, .5, [2.3, 2.05, 1.7]),           // soft card in front: gives flat faces a gradient
+    box([-.6, .6, -1], [0, 1, 0], .5, .4, .3, [1.0, .92, .8]),
   ];
   const ss = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {

@@ -14,7 +14,7 @@ No AI makes the models. The short part descriptions were written with an AI's he
 
 Changes made to them: new lighting, new surfaces on the guitar and the engine, rounder curves on everything except the iPhone, leftover objects hidden, and a new take-apart for everything except the iPhone, whose author animated it.
 
-Scroll to take the model apart, drag to turn it, and use the bar to zoom. Click a part to outline it and look around it. Click it again to see it on its own. Esc goes back.
+Use the bar to take the model apart, drag to turn it, and scroll to zoom. Click a part to outline it and look around it. Click it again to see it on its own. Esc goes back.
 
 ## How it fits together
 | File | Job |
@@ -23,7 +23,7 @@ Scroll to take the model apart, drag to turn it, and use the bar to zoom. Click 
 | `src/real.js` | loads a model and splits it into parts |
 | `src/apart.js` | takes a model apart in layers, one piece after another |
 | `src/finish.js` | realistic plastic, metal, rubber and lacquer for models that came with plain colours |
-| `src/view.js` | studio lights, lens blur, soft shadows (from One of one) |
+| `src/view.js` | film lights with a visible beam, backdrop, lens blur, soft shadows (started from One of one) |
 | `src/main.js`, `src/index.html` | the page |
 | `prepare.py`, `src/prepare.js`, `src/smooth.js` | run once per new model: rounds off blocky curves and saves `smooth.glb` next to the original |
 | `build.py` | puts it all in `dist/` |
