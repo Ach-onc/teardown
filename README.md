@@ -14,7 +14,7 @@ No AI makes the models. The short part descriptions were written with an AI's he
 
 Changes made to them: new lighting, new surfaces on the guitar and the engine, rounder curves on everything except the iPhone, leftover objects hidden, and a new take-apart for everything except the iPhone, whose author animated it.
 
-Use the bar to take the model apart, drag to turn it, and scroll to zoom. Click a part to outline it and look around it. Click it again to see it on its own. Esc goes back.
+Use the bar to take the model apart: the camera always pulls back so everything fits. Drag to turn it, and scroll to zoom in on whatever the cursor points at. Click a part to outline it and look around it. Click it again to see it on its own. Esc goes back.
 
 ## How it fits together
 | File | Job |
@@ -29,6 +29,7 @@ Use the bar to take the model apart, drag to turn it, and scroll to zoom. Click 
 | `build.py` | puts it all in `dist/` |
 | `tests/use.py` | uses the page like a person |
 | `tests/parts.py` | clicks every part of every model |
+| `tests/zoom.py` | zooms at the cursor and checks that everything always fits |
 
 The model files are not in git. `build.py` looks for them in `../downloads/teardown-models/<name>/model.glb`.
 On Windows, `Open teardown.bat` opens the page on the faster graphics card.
