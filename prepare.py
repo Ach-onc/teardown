@@ -90,6 +90,14 @@ def bits_of(glb):
             order = np.argsort(l, kind='stable'); st = np.r_[0, np.where(np.diff(l[order]))[0]+1, len(l)]
             for a, b in zip(st[:-1], st[1:]): f = order[a:b]; v = P[F[f].ravel()]; bits.append((len(geo)-1, f, name, col, v.min(0), v.max(0)))
     return geo, bits
+def gild(glb, match):
+    """Turn lemon yellow into the colour of real gold, inside the pictures of the materials that match."""
+    import io; from PIL import Image
+    g = glb.g; ims = {g['textures'][m['pbrMetallicRoughness']['baseColorTexture']['index']]['source'] for m in g['materials'] if re.search(match, m.get('name', '')) and 'baseColorTexture' in m.get('pbrMetallicRoughness', {})}
+    for i in ims:
+        v = g['bufferViews'][g['images'][i]['bufferView']]; a = np.asarray(Image.open(io.BytesIO(glb.b[v.get('byteOffset', 0):v.get('byteOffset', 0)+v['byteLength']])).convert('RGB')).astype(float)
+        r, y, b = a.T; k = np.clip((np.minimum(r, y)-b)/np.maximum(r, 40)*1.8-.45, 0, 1).T[..., None]; gold = np.array([214, 160, 78])*(.25+.75*a.max(2, keepdims=True)/255)          # how yellow is this dot
+        f = io.BytesIO(); Image.fromarray((a*(1-k)+gold*k).clip(0, 255).astype('u1')).save(f, 'JPEG', quality=93); g['bufferViews'].append({'buffer': 0, 'byteLength': len(f.getvalue())}); glb.new[len(g['bufferViews'])-1] = f.getvalue(); g['images'][i] = {'bufferView': len(g['bufferViews'])-1, 'mimeType': 'image/jpeg'}
 def pads(glb, out, geo, rules):
     """Chips are often painted on their board as well. Where one gets lifted off, paint the rows of solder pads you would really find under it.
     A rule: on = the board, under = the chips, rows = how many pads along the short side, color = the board's own colour there.
@@ -118,7 +126,7 @@ def pads(glb, out, geo, rules):
                     if r.get('gap') and abs(i-c[0]/2) < r['gap'] and abs(j-c[1]/2) < c[1]*.5+1: continue
                     x, y = at(m[0]+(i-c[0]/2)*step, m[1]+(j-c[1]/2)*step); d.ellipse([x-w, y-w, x+w, y+w], fill=r.get('pad', '#c9b27c'))
         f = io.BytesIO(); big.save(f, 'JPEG', quality=93); g['bufferViews'].append({'buffer': 0, 'byteLength': len(f.getvalue())}); glb.new[len(g['bufferViews'])-1] = f.getvalue(); g['images'].append({'bufferView': len(g['bufferViews'])-1, 'mimeType': 'image/jpeg'}); tx['source'] = len(g['images'])-1; g['textures'].append(tx); M['pbrMetallicRoughness']['baseColorTexture']['index'] = len(g['textures'])-1; g['materials'].append(M); geo.append((P, N, uv, F, len(g['materials'])-1)); out[on][len(geo)-1] = out[on].pop(gi)
-def cut(src, dst, rules, under=[], paint=False):
+def cut(src, dst, rules, under=[], paint=False, gold=None):
     """Many models are glued together by colour instead of by part. This takes them to bits and sorts the bits into parts.
     A rule: to = the part's name, of = what the piece or its colour is called, at = [x0, x1, y0, y1, z0, z1] where the middle of the bit is and big = [least, most] its longest side
     (both in % of the longest side of the model, measured from its middle; size = [x0, x1, y0, y1, z0, z1] when each direction matters), each = number them, so that every bit is a piece of its own, round = it should be a perfect circle (1, or a bit less to make it fit), drop = leave it out,
@@ -146,6 +154,7 @@ def cut(src, dst, rules, under=[], paint=False):
             to += f'_{k+1}'
         if r.get('round') and len(f) > 60: P, N, uv, F, mat = geo[gi]; use, ix = np.unique(F[f].ravel(), return_inverse=True); P2, N2, uv2, F2, n = true_circle(P[use], N[use], {k: v[use] for k, v in uv.items()}, ix.reshape(-1, 3), float(r['round'])); geo.append((P2, N2, uv2, F2, mat)); gi = len(geo)-1; f = np.arange(len(F2))
         out.setdefault(to, {}).setdefault(gi, []).append(f)
+    if gold: gild(glb, gold)
     pads(glb, out, geo, [{**r, 'above': mid['xyz'.index(r['axis'])]+r['above']*S/100} if 'bare' in r else r for r in under]); g['meshes'] = []; g['nodes'] = []; [g.pop(k, 0) for k in ('animations', 'skins', 'cameras')]
     for to, by in out.items():
         prims = []; same = {}
@@ -224,7 +233,7 @@ def main(names):
         b = p.chromium.launch(channel='chrome', headless=True); pg = b.new_page(); pg.goto(url + '/'); pg.add_script_tag(content=r.stdout)
         for k in names:
             c = json.loads((R/'library'/f'{k}.json').read_text('utf-8')); opt = c.get('smooth', {}); d = SRC/c.get('file', k); f = 'model.glb'
-            if 'cut' in c: f = 'cut.glb'; got = cut(d/'model.glb', d/f, c['cut'], c.get('pads', []), c.get('paint')); print(k, 'cut into', len(got), 'pieces:', ', '.join(f'{a} {b}' for a, b in got.items()))
+            if 'cut' in c: f = 'cut.glb'; got = cut(d/'model.glb', d/f, c['cut'], c.get('pads', []), c.get('paint'), c.get('gild')); print(k, 'cut into', len(got), 'pieces:', ', '.join(f'{a} {b}' for a, b in got.items()))
             if opt is False: (d/'smooth.glb').write_bytes((d/f).read_bytes()); continue
             glb = Glb(d/f); log = []; out = pg.evaluate('([u,o])=>prepare(u,o)', [f"{url}/{c.get('file', k)}/{f}", opt]); D = lambda s, t, n: np.frombuffer(base64.b64decode(s), t).reshape(-1, n)
             for m in out:

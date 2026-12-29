@@ -1,0 +1,63 @@
+{
+ "file": "laptop-fan",
+ "title": "Laptop fan",
+ "summary": "The thing you hear when a game starts. It sucks air in through the middle and throws it out of the side.",
+ "author": "Guy in a Poncho",
+ "authorUrl": "https://sketchfab.com/3d-models/none-0796a914f76944f8bb443dce83dc0c8a",
+ "source": "https://sketchfab.com/3d-models/none-0796a914f76944f8bb443dce83dc0c8a",
+ "licence": "CC BY 4.0",
+ "order": 23,
+ "mm": 100,
+ "cut": [
+  {"to": "x", "of": "005", "drop": 1},
+  {"to": "impeller", "of": "^Fan", "big": [15, 30]},
+  {"to": "plug", "of": "^Fan"},
+  {"to": "wires", "of": "frame and wires", "big": [25, 31]},
+  {"to": "frame", "of": "frame and wires"},
+  {"to": "cover", "of": "metal frame", "at": [-60, 60, -5.5, 0, -60, 60]},
+  {"to": "base", "of": "metal frame"},
+  {"to": "circuit", "of": "circuit", "big": [7.2, 9]},
+  {"to": "stator", "of": "circuit", "big": [5, 7.1]},
+  {"to": "coils", "of": "circuit", "at": [-60, 60, -7.3, -7.15, -60, 60]},
+  {"to": "coils", "of": "circuit", "big": [1.95, 2.1]},
+  {"to": "bearing", "of": "circuit"}
+ ],
+ "parts": [
+  {"match": "^cover", "name": "Cover", "does": "Thin steel. Air comes in through the round hole."},
+  {"match": "^impeller", "name": "Impeller", "does": "It spins up to 5,000 times a minute. The blades throw air outwards, like water off a spinning umbrella."},
+  {"match": "^stator", "name": "Stator", "does": "Iron in the shape of a star. It turns the current in the coils into a magnetic pull."},
+  {"match": "^coils", "name": "Coils", "does": "Switched on and off in turn, so the magnet in the impeller keeps chasing them."},
+  {"match": "^bearing", "name": "Bearing", "does": "A little sleeve with a drop of oil. When the oil dries out, the fan starts to rattle."},
+  {"match": "^circuit", "name": "Motor circuit", "does": "Measures where the impeller is and switches the coils at the right moment."},
+  {"match": "^wires", "name": "Wires", "does": "Power, ground, speed control and a signal that reports how fast it really turns."},
+  {"match": "^plug", "name": "Plug", "does": "Goes into the mainboard."},
+  {"match": "^frame", "name": "Frame", "does": "Shaped like a snail shell. It gets wider towards the exit, so the air speeds up smoothly."},
+  {"match": "^base", "name": "Base plate", "does": "Carries the motor. More air comes in from below."}
+ ],
+ "back": ["#b3a08c", "#3a3532"],
+ "view": [0.5, 0.6, 0.8],
+ "apart": {
+  "axis": "up",
+  "stay": "^base",
+  "gap": 3,
+  "rules": [
+   {"match": "^cover", "dir": "up"},
+   {"match": "^impeller", "dir": "up"},
+   {"match": "^stator", "dir": "up"},
+   {"match": "^coils", "dir": "up"},
+   {"match": "^bearing", "dir": "up"},
+   {"match": "^circuit", "dir": "up"},
+   {"match": "^wires|^plug", "dir": "up", "together": true},
+   {"match": "^frame", "dir": "up"}
+  ]
+ },
+ "look": [],
+ "matter": [
+  {"piece": "^coils|^stator|^circuit", "if": "warm", "kind": "copper"},
+  {"piece": "^circuit", "kind": "board"},
+  {"piece": "^cover|^base|^bearing|^stator", "kind": "steel"},
+  {"piece": "^plug", "if": "warm", "kind": "gold"},
+  {"piece": "^wires", "kind": "rubber"},
+  {"kind": "abs"}
+ ]
+}
