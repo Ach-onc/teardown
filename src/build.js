@@ -51,7 +51,7 @@ function hole(h) {
 // Bulge a face outward: each point moves by how far it is from the outline, so shells keep their thickness.
 function dome(g, edge, height, width, dir) {
   const size = new THREE.Box3().setFromPoints(edge.map(p => new THREE.Vector3(p.x, p.y, 0))).getSize(new THREE.Vector3()), step = max(1.2, max(size.x, size.y) / 45);
-  g = new TessellateModifier(step, 7).modify(g.index ? g.toNonIndexed() : g); const P = g.attributes.position, n = edge.length;
+  g = new TessellateModifier(step, 16).modify(g.index ? g.toNonIndexed() : g); const P = g.attributes.position, n = edge.length;
   for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i); let d = 1e9;
     for (let k = 0; k < n; k++) { const a = edge[k], b = edge[(k + 1) % n], ux = b.x - a.x, uy = b.y - a.y, t = max(0, min(1, ((x - a.x) * ux + (y - a.y) * uy) / (ux * ux + uy * uy || 1))); d = min(d, Math.hypot(x - a.x - t * ux, y - a.y - t * uy)); }
     const q = 1 - min(1, d / width); P.setZ(i, P.getZ(i) + dir * height * Math.sqrt(1 - q * q)); }
