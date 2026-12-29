@@ -1,0 +1,12 @@
+@echo off
+rem Opens the models in its own window, on the good graphics card.
+setlocal
+set "URL=file:///%~dp0dist\index.html"
+set "URL=%URL:\=/%"
+for %%B in ("%ProgramFiles%\BraveSoftware\Brave-Browser\Application\brave.exe" "%ProgramFiles%\Google\Chrome\Application\chrome.exe" "%ProgramFiles(x86)%\Microsoft\Edge\Application\msedge.exe") do (
+  if exist %%B (
+    start "" %%B --app="%URL%" --user-data-dir="%LOCALAPPDATA%\teardown" --force_high_performance_gpu --no-first-run --no-default-browser-check --start-maximized %*
+    exit /b
+  )
+)
+start "" "%~dp0dist\index.html"
