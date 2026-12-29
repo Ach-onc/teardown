@@ -1,0 +1,62 @@
+{
+ "file": "ssd-anim",
+ "title": "SSD",
+ "summary": "Storage without moving parts. Your files are electrons, stuck in towers of silicon.",
+ "author": "isnainul",
+ "authorUrl": "https://sketchfab.com/3d-models/none-ad215e54c381456895e21db5062f8714",
+ "source": "https://sketchfab.com/3d-models/none-ad215e54c381456895e21db5062f8714",
+ "licence": "CC BY 4.0",
+ "order": 33,
+ "mm": 100,
+ "cut": [
+  {"to": "screws", "of": "^SSD_Screws"},
+  {"to": "cover", "of": "^SSD_Case_2"},
+  {"to": "case", "of": "^SSD_Case_1"},
+  {"to": "connector", "of": "^SSD_Board", "at": [-50, -40, -5, 5, -50, 50]},
+  {"to": "dram", "of": "^SSD_Board", "at": [-16.5, -15.2, 1, 3, 10, 12]},
+  {"to": "controller", "of": "^SSD_Board", "at": [-15, -13.5, 1, 3, -11, -8]},
+  {"to": "nand", "of": "^SSD_Board", "big": [11, 18], "each": 1},
+  {"to": "board", "of": "^SSD_Board"}
+ ],
+ "pads": [
+  {"on": "^board", "under": "^nand", "rows": 8, "gap": 1.6, "color": "#1c86c4"},
+  {"on": "^board", "under": "^dram", "rows": 6, "gap": 1.1, "color": "#1c86c4"},
+  {"on": "^board", "under": "^controller", "rows": 13, "color": "#1c86c4"}
+ ],
+ "parts": [
+  {"match": "^cover", "name": "Cover", "does": "Just a box. It is this big so that it fits where hard drives used to go."},
+  {"match": "^screws", "name": "Screws", "does": "Four of them, into brass threads in the case."},
+  {"match": "^nand", "name": "Storage chips", "does": "Your files live in these eight. Each one is a stack of several thinner chips. Zoom in on one."},
+  {"match": "^controller", "name": "Controller", "does": "A small computer of its own. It decides what goes where, so no spot wears out before the others."},
+  {"match": "^dram", "name": "Memory chip", "does": "Remembers where everything is, so the controller finds it at once."},
+  {"match": "^connector", "name": "Connector", "does": "The short row carries data, the long one power."},
+  {"match": "^board", "name": "Circuit board", "does": "Connects the controller to every storage chip at the same time. That is a big part of the speed."},
+  {"match": "^case", "name": "Case", "does": "The other half of the box."}
+ ],
+ "back": ["#7fa7b5", "#2b4552"],
+ "view": [-0.6, 0.45, 0.75],
+ "apart": {
+  "axis": "up",
+  "stay": "^case",
+  "gap": 5,
+  "rules": [
+   {"match": "^screws", "dir": "up"},
+   {"match": "^cover", "dir": "up", "gap": 9},
+   {"match": "^nand", "dir": "up", "together": true, "wave": 10},
+   {"match": "^controller|^dram", "dir": "up"},
+   {"match": "^connector", "dir": "up"},
+   {"match": "^board", "dir": "up"}
+  ]
+ },
+ "look": [],
+ "matter": [
+  {"piece": "^nand", "kind": "nand"},
+  {"piece": "^dram", "kind": "dram"},
+  {"piece": "^controller", "kind": "soc"},
+  {"piece": "connector|board", "if": "warm metal", "kind": "gold"},
+  {"piece": "^board", "if": "dark !green", "kind": "soc"},
+  {"piece": "^board", "kind": "board"},
+  {"piece": "^screws", "kind": "steel"},
+  {"kind": "abs"}
+ ]
+}

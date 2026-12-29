@@ -6,7 +6,7 @@ const ease = t => t <= 0 ? 0 : t >= 1 ? 1 : t < .5 ? 4 * t * t * t : 1 - (2 - 2 
 
 // Card settings (card.apart): stay = pieces that never move, rules = who goes where, in order.
 // A rule: match, dir ('front', 'back', 'up', 'down', 'spoke', 'side'), on (rides on another piece first), by (fixed distance), gap,
-// together (pieces of the same kind leave as one flat layer).
+// together (pieces of the same kind leave as one flat layer), wave (they start one after another from left to right, this many in one go).
 export function layers(meshes, card, nameOf) {
   const how = card.apart, all = boxOf(meshes), unit = all.getBoundingSphere(new THREE.Sphere()).radius / 24, by = new Map();
   for (const m of meshes) { const n = m.userData.raw; if (!by.has(n)) by.set(n, { n, part: nameOf(m), meshes: [] }); by.get(n).meshes.push(m); }
@@ -27,8 +27,8 @@ export function layers(meshes, card, nameOf) {
     const row = [...blocks.values()].sort((a, b) => b.rule.i - a.rule.i || a.hi - b.hi);
     for (const p of row) { const f = flat(p), gap = (p.rule.gap ?? how.gap ?? 4) * unit * Math.min(1, Math.max(.4, p.r / (4 * unit))); let o = gap; for (const [q, hi] of put) if (f[0] < q[1] && f[1] > q[0] && f[2] < q[3] && f[3] > q[2]) o = Math.max(o, hi + gap - p.lo); o = p.rule.by ? p.rule.by * unit : o; for (const q of p.list) { q.by = o; q.top = p.hi; } put.push([f, p.hi + o]); } }
   // who goes when: by rule, outermost first; the same kind of piece at the same depth leaves together, a beat apart
-  const go = pieces.filter(p => !p.stay).sort((a, b) => a.rule.i - b.rule.i || (a.rule.dir === 'spoke' ? 0 : b.top - a.top) || b.by - a.by), steps = [];
-  for (const p of go) { const key = p.rule.i + p.part + (p.rule.together ? p.kind : p.rule.dir === 'spoke' ? '' : Math.round(p.hi / unit / 1.5)), s = steps.find(s => s.key === key && s.list.length < 14); if (s) s.list.push(p); else steps.push({ key, list: [p] }); }
+  const go = pieces.filter(p => !p.stay).sort((a, b) => a.rule.i - b.rule.i || (a.rule.wave ? a.c.x - b.c.x : 0) || (a.rule.dir === 'spoke' ? 0 : b.top - a.top) || b.by - a.by), steps = [];
+  for (const p of go) { const key = p.rule.i + p.part + (p.rule.together ? p.kind : p.rule.dir === 'spoke' ? '' : Math.round(p.hi / unit / 1.5)), s = steps.find(s => s.key === key && s.list.length < (p.rule.wave || 14)); if (s) s.list.push(p); else steps.push({ key, list: [p] }); }
   const T = steps.length + 1.1; steps.forEach((s, i) => s.list.forEach((p, j) => { p.t0 = (i + .5 * j / s.list.length) / T; p.len = 1.6 / T; }));
   const q = new THREE.Quaternion(), k = V(), P0 = V(), local = (m, v) => v.clone().applyMatrix3(new THREE.Matrix3().setFromMatrix4(new THREE.Matrix4().copy(m.parent.matrixWorld).invert()));
   const moves = go.flatMap(p => p.meshes.map(m => ({ m, p, at: m.position.clone(), own: local(m, p.dir.clone().multiplyScalar(p.by)), ride: p.on && local(m, p.on.dir.clone().multiplyScalar(p.on.by)) })));

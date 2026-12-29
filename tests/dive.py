@@ -10,7 +10,7 @@ CLEAR = '''()=>{const c=T.v.cam.position,t=T.dive.P,V=c.constructor;let ok=true;
 with sync_playwright() as p:
     b = p.chromium.launch(channel='chrome', headless=True, args=['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--force_high_performance_gpu']); pg = b.new_page(viewport={'width': 1700, 'height': 960}); err = []
     pg.on('pageerror', lambda e: err.append(str(e)[:200])); pg.on('console', lambda m: err.append(m.text[:200]) if m.type == 'error' else None)
-    pg.goto((R/'dist/index.html').as_uri(), timeout=60000); pg.wait_for_function("window.T&&document.querySelector('#wait').hidden"); check('button hidden on other models', pg.evaluate("document.querySelector('#go').hidden"))
+    pg.goto((R/'dist/index.html').as_uri(), timeout=60000); pg.wait_for_function("window.T&&document.querySelector('#wait').hidden"); pg.select_option('#pick', 'keyboard'); pg.wait_for_function("document.querySelector('h1').textContent=='Keyboard'"); check('button hidden on other models', pg.evaluate("document.querySelector('#go').hidden"))
     pg.select_option('#pick', 'iphone-12'); pg.wait_for_function("document.querySelector('h1').textContent.includes('iPhone')&&!document.querySelector('#go').hidden"); pg.wait_for_timeout(1200)
     def start(): pg.click('#go'); pg.wait_for_function('T.dive.on', timeout=60000)
     def settle(u): pg.wait_for_function(f'Math.abs(T.dive.u-{u})<.002', timeout=9000)
@@ -39,6 +39,6 @@ with sync_playwright() as p:
         pg.set_viewport_size({'width': 900, 'height': 700}); pg.wait_for_timeout(500); check('window can change size', pg.evaluate('T.dive.on&&Math.abs(T.v.cam.aspect-900/700)<.01')); pg.set_viewport_size({'width': 1700, 'height': 960})
         pg.keyboard.press('Escape'); pg.wait_for_timeout(700); now = pg.evaluate(PLACE); check('Escape leaves, every part back in its place', not pg.evaluate('T.dive.on') and len(now) == len(home) and max(abs(x - y) for x, y in zip(home, now)) < .01, f'{len(now)//4} pieces')
         check('the phone fits the picture again', pg.evaluate('T.edge()') < .95); check('lamp and colours back to normal', pg.evaluate('T.v.key.intensity===6&&!T.v.film.enabled&&T.v.haze.even.value===0'))
-        pg.select_option('#pick', 'electric-guitar'); pg.wait_for_function("document.querySelector('h1').textContent.includes('uitar')", timeout=30000); pg.wait_for_timeout(500); pg.select_option('#pick', 'iphone-12'); pg.wait_for_function("document.querySelector('h1').textContent.includes('iPhone')", timeout=30000); pg.wait_for_timeout(500); start(); pg.wait_for_timeout(3500); check('works again after switching models', pg.evaluate('T.dive.u') > .05); pg.click('#out')
+        pg.select_option('#pick', 'keyboard'); pg.wait_for_function("document.querySelector('h1').textContent.includes('Keyboard')", timeout=30000); pg.wait_for_timeout(500); pg.select_option('#pick', 'iphone-12'); pg.wait_for_function("document.querySelector('h1').textContent.includes('iPhone')", timeout=30000); pg.wait_for_timeout(500); start(); pg.wait_for_timeout(3500); check('works again after switching models', pg.evaluate('T.dive.u') > .05); pg.click('#out')
     check('no errors', not err, err[:3]); b.close()
 sys.exit(bad > 0)

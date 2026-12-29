@@ -47,7 +47,7 @@ with sync_playwright() as p:
         if d: pg.evaluate('T.go(4)'); calm(); home() if deep() else None; ok('and comes back to that part', state()['alone'] is not None)
         pg.evaluate("T.back()"); pg.wait_for_timeout(900); pg.evaluate("T.set(1)"); pg.evaluate("T.look('left')"); pg.wait_for_timeout(300)
         # another model while zoomed in
-        enter(300, 320); ok('gets in when taken apart', deep() is not None); pg.evaluate("T.load('swiss-army-knife')"); pg.wait_for_function(ready + "&&document.querySelector('#pick').value=='swiss-army-knife'", timeout=60000); pg.wait_for_timeout(400); ok('changing the model gets out cleanly', deep() is None and max(state()['box']) < 1.05)
+        enter(300, 320); ok('gets in when taken apart', deep() is not None); pg.evaluate("T.load('hard-drive')"); pg.wait_for_function(ready + "&&document.querySelector('#pick').value=='hard-drive'", timeout=60000); pg.wait_for_timeout(400); ok('changing the model gets out cleanly', deep() is None and max(state()['box']) < 1.05)
         pg.evaluate("T.load('iphone-12')"); pg.wait_for_function(ready + "&&document.querySelector('#pick').value=='iphone-12'", timeout=60000); pg.evaluate('T.set(1)'); pg.wait_for_timeout(300)
         # scrolling into the processor leads to the dive
         pg.evaluate("T.look('left')"); pg.wait_for_timeout(200); pg.evaluate("()=>{const v=T.v,c=[11.92,24.498,37.39]}"); s = pg.evaluate("(()=>{T.look([1,.05,.01]);return 0})()"); found = None

@@ -1,4 +1,4 @@
-"""Rounds off the blocky curves of a downloaded model, once: model.glb -> smooth.glb next to it. python prepare.py [model ...]   (the original file is never changed)"""
+"""Gets a downloaded model ready, once: splits it into real parts (card.cut), rounds off blocky curves (card.smooth), and writes smooth.glb next to model.glb. python prepare.py [model ...]   (the original file is never changed)"""
 import base64, http.server, json, os, pathlib, re, struct, subprocess, sys, threading
 import numpy as np
 from playwright.sync_api import sync_playwright
@@ -35,6 +35,91 @@ class Glb:
             if 'bufferView' in x: x['bufferView'] = vm[x['bufferView']]
         out += b'\0' * (-len(out) % 4); g['bufferViews'] = views; g['buffers'] = [{'byteLength': len(out)}]; j = json.dumps(g, separators=(',', ':')).encode(); j += b' ' * (-len(j) % 4)
         f.write_bytes(struct.pack('<4sII', b'glTF', 2, 28+len(j)+len(out)) + struct.pack('<I4s', len(j), b'JSON') + j + struct.pack('<I4s', len(out), b'BIN\0') + out)
+
+def turn(q): x, y, z, w = q; return np.array([[1-2*(y*y+z*z), 2*(x*y-z*w), 2*(x*z+y*w)], [2*(x*y+z*w), 1-2*(x*x+z*z), 2*(y*z-x*w)], [2*(x*z-y*w), 2*(y*z+x*w), 1-2*(x*x+y*y)]])
+def pieces(glb):
+    """Every mesh in the file: its name, where it stands in the world, which mesh it is, and the bones that hold it if it has any."""
+    g, out, at = glb.g, [], {}
+    def go(i, m, names):
+        n = g['nodes'][i]; l = np.eye(4)
+        if 'matrix' in n: l = np.array(n['matrix'], float).reshape(4, 4).T
+        else: l[:3, :3] = turn(n.get('rotation', [0, 0, 0, 1]))*np.array(n.get('scale', [1, 1, 1])); l[:3, 3] = n.get('translation', [0, 0, 0])
+        w = at[i] = m@l; names = names+[n.get('name', '')]
+        if 'mesh' in n: out.append(([x for x in names if x and not x.startswith('Object_')][-1:] or ['piece'], w, n['mesh'], n.get('skin')))
+        for c in n.get('children', []): go(c, w, names)
+    for r in g['scenes'][g.get('scene', 0)]['nodes']: go(r, np.eye(4), [])
+    bones = [np.array([at[j]@b.reshape(4, 4).T for j, b in zip(k['joints'], glb.read(k['inverseBindMatrices']).astype(float))]) for k in g.get('skins', [])]
+    return [(n[0], w, m, None if k is None else bones[k]) for n, w, m, k in out]
+def loose(P, F):
+    """Which bit each triangle belongs to: triangles that share a corner are the same bit."""
+    from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components
+    _, inv = np.unique(np.round((P-P.min(0))/max(1e-9, np.ptp(P, 0).max())*2e5), axis=0, return_inverse=True); e = inv.ravel()[F]; n = e.max()+1; return connected_components(coo_matrix((np.ones(len(e)*2), (np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 2]])), (n, n)), False)[1][e[:, 0]]
+def true_circle(P, N, uv, F, scale=1):
+    """A disk drawn with too few corners: split its triangles, then push the points between the corners out onto the real circle."""
+    for _ in range(2):
+        E = np.sort(np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), axis=1); U, ix = np.unique(E, axis=0, return_inverse=True); ix = ix.ravel(); n = len(P); a, b, c = (ix[k*len(F):(k+1)*len(F)]+n for k in range(3)); P = np.vstack([P, (P[U[:, 0]]+P[U[:, 1]])/2]); N = np.vstack([N, N[U[:, 0]]+N[U[:, 1]]]); uv = {k: np.vstack([v, (v[U[:, 0]]+v[U[:, 1]])/2]) for k, v in uv.items()}; F = np.vstack([np.c_[F[:, 0], a, c], np.c_[a, F[:, 1], b], np.c_[c, b, F[:, 2]], np.c_[a, b, c]])
+    ax = int(np.argmin(np.ptp(P, 0))); o = [i for i in range(3) if i != ax]; m = (P[:, o].min(0)+P[:, o].max(0))/2; q = P[:, o]-m; r = np.hypot(*q.T); t = np.arctan2(q[:, 1], q[:, 0]); k = np.sort(np.unique(np.round(t[r > r.max()*.9985], 3))); k = k[np.r_[True, np.diff(k) > .03]]; k = np.r_[k, k[0]+2*np.pi]
+    i = np.searchsorted(k, np.where(t < k[0]-1e-3, t+2*np.pi, t)+1e-4)-1; i = np.clip(i, 0, len(k)-2); h = (k[i+1]-k[i])/2; tt = np.where(t < k[0]-1e-3, t+2*np.pi, t); f = np.cos(h)/np.cos(np.clip(tt-(k[i]+h), -h, h)); P = P.copy(); P[:, o] = m+q/f[:, None]*scale
+    N = N/(np.linalg.norm(N, axis=1)[:, None]+1e-30); side = np.abs(N[:, ax]) < .9; flat = np.linalg.norm(N[:, o], axis=1); u = q/(r[:, None]+1e-30); s = np.sign((N[:, o]*u).sum(1)); N = N.copy(); N[np.ix_(side, o)] = (u*(s*flat)[:, None])[side]; return P, N, uv, F, len(k)-1
+def bits_of(glb):
+    """Takes every mesh to bits. geo = the points, bits = (which geo, its triangles, piece, colour, lowest corner, highest corner)."""
+    g = glb.g; bits = []; geo = []
+    for name, w, m, bones in pieces(glb):
+        for q in g['meshes'][m]['primitives']:
+            if q.get('mode', 4) != 4: continue
+            A = q['attributes']; P = glb.read(A['POSITION']).astype(float); F = glb.read(q['indices']).reshape(-1, 3).astype(int) if 'indices' in q else np.arange(len(P)//3*3).reshape(-1, 3); N = glb.read(A['NORMAL']).astype(float)@np.linalg.inv(w[:3, :3]) if 'NORMAL' in A else np.zeros_like(P)
+            if bones is not None and 'JOINTS_0' in A: W = glb.read(A['WEIGHTS_0']).astype(float); W /= W.sum(1)[:, None]; M = (bones[glb.read(A['JOINTS_0']).astype(int)]*W[:, :, None, None]).sum(1); P = np.einsum('nij,nj->ni', M[:, :3, :3], P)+M[:, :3, 3]; N = np.einsum('nij,nj->ni', M[:, :3, :3], glb.read(A['NORMAL']).astype(float))
+            else: P = P@w[:3, :3].T+w[:3, 3]
+            N /= np.linalg.norm(N, axis=1)[:, None]+1e-30
+            if np.linalg.det(w[:3, :3]) < 0: F = F[:, ::-1]
+            uv = {k: glb.read(v).astype('<f4') for k, v in A.items() if k.startswith('TEXCOORD') and g['accessors'][v]['componentType'] == 5126}; col = g['materials'][q['material']].get('name', '') if 'material' in q else ''; l = loose(P, F); geo.append((P, N, uv, F, q.get('material')))
+            order = np.argsort(l, kind='stable'); st = np.r_[0, np.where(np.diff(l[order]))[0]+1, len(l)]
+            for a, b in zip(st[:-1], st[1:]): f = order[a:b]; v = P[F[f].ravel()]; bits.append((len(geo)-1, f, name, col, v.min(0), v.max(0)))
+    return geo, bits
+def pads(glb, out, geo, rules):
+    """Chips are often painted on their board as well. Where one gets lifted off, paint the rows of solder pads you would really find under it.
+    A rule: on = the board, under = the chips, rows = how many pads along the short side, color = the board's own colour there."""
+    import io; from PIL import Image, ImageDraw
+    g = glb.g; todo = {}
+    for r in rules:
+        on = next(k for k in out if re.search(r['on'], k)); gi = max(out[on], key=lambda k: sum(map(len, out[on][k]))); P, N, uv, F, mat = geo[gi]; F = F[np.concatenate(out[on][gi])]; ax = int(np.argmin(np.ptp(P[np.unique(F)], 0))); o = [i for i in range(3) if i != ax]
+        for k in out:
+            if not re.search(r['under'], k): continue
+            Q = np.vstack([geo[i][0][geo[i][3][np.concatenate(f)].ravel()] for i, f in out[k].items()]); lo, hi = Q.min(0), Q.max(0); side = np.sign(((lo+hi)/2-P[np.unique(F)].mean(0))[ax]); face = F[(N[F][:, :, ax]*side > .9).all(1)]; T3 = P[face]; big = np.argmax(np.linalg.norm(np.cross(T3[:, 1]-T3[:, 0], T3[:, 2]-T3[:, 0]), axis=1)); v = face[big]; A = np.linalg.solve(np.c_[P[v][:, o], np.ones(3)], uv['TEXCOORD_0'][v].astype(float)); todo.setdefault((on, gi), []).append((A, lo[o], hi[o], r))
+    for (on, gi), jobs in todo.items():                                # the board gets a picture of its own, the chips keep the old one
+        P, N, uv, F, mat = geo[gi]; M = json.loads(json.dumps(g['materials'][mat])); tx = dict(g['textures'][M['pbrMetallicRoughness']['baseColorTexture']['index']]); im = tx['source']; v = g['bufferViews'][g['images'][im]['bufferView']]; I = Image.open(io.BytesIO(glb.b[v.get('byteOffset', 0):v.get('byteOffset', 0)+v['byteLength']])).convert('RGB'); big = I.resize((I.width*2, I.height*2), Image.LANCZOS); d = ImageDraw.Draw(big); sz = np.array(big.size)
+        for A, lo, hi, r in jobs:
+            at = lambda x, y: tuple((np.array([x, y, 1])@A)*sz); m = (lo+hi)/2; h = (hi-lo)/2*1.03; d.polygon([at(m[0]+a*h[0], m[1]+b*h[1]) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], fill=r['color']); n = r.get('rows', 8); step = min(hi-lo)*.8/(n-1); c = [int(round(x)) for x in (hi-lo)*.8/step]; w = np.linalg.norm(np.array(at(m[0]+step, m[1]))-at(*m))*.27
+            for i in range(c[0]+1):
+                for j in range(c[1]+1):
+                    if r.get('gap') and abs(i-c[0]/2) < r['gap'] and abs(j-c[1]/2) < c[1]*.5+1: continue
+                    x, y = at(m[0]+(i-c[0]/2)*step, m[1]+(j-c[1]/2)*step); d.ellipse([x-w, y-w, x+w, y+w], fill=r.get('pad', '#c9b27c'))
+        f = io.BytesIO(); big.save(f, 'JPEG', quality=93); g['bufferViews'].append({'buffer': 0, 'byteLength': len(f.getvalue())}); glb.new[len(g['bufferViews'])-1] = f.getvalue(); g['images'].append({'bufferView': len(g['bufferViews'])-1, 'mimeType': 'image/jpeg'}); tx['source'] = len(g['images'])-1; g['textures'].append(tx); M['pbrMetallicRoughness']['baseColorTexture']['index'] = len(g['textures'])-1; g['materials'].append(M); geo.append((P, N, uv, F, len(g['materials'])-1)); out[on][len(geo)-1] = out[on].pop(gi)
+def cut(src, dst, rules, under=[]):
+    """Many models are glued together by colour instead of by part. This takes them to bits and sorts the bits into parts.
+    A rule: to = the part's name, of = what the piece or its colour is called, at = [x0, x1, y0, y1, z0, z1] where the middle of the bit is and big = [least, most] its longest side
+    (both in % of the longest side of the model, measured from its middle; size = [x0, x1, y0, y1, z0, z1] when each direction matters), each = number them, so that every bit is a piece of its own, round = it should be a perfect circle (1, or a bit less to make it fit), drop = leave it out."""
+    glb = Glb(src); g = glb.g; geo, bits = bits_of(glb)
+    lo = np.array([b[4] for b in bits]).min(0); hi = np.array([b[5] for b in bits]).max(0); S = (hi-lo).max(); mid = (lo+hi)/2; out = {}; tally = {}
+    for gi, f, name, col, a, b in bits:
+        c, big = ((a+b)/2-mid)/S*100, (b-a).max()/S*100; r = next((r for r in rules if re.search(r['of'], name+' '+col) and ('at' not in r or all(r['at'][2*i] <= c[i] <= r['at'][2*i+1] for i in range(3))) and ('big' not in r or r['big'][0] <= big <= r['big'][1]) and ('size' not in r or all(r['size'][2*i] <= ((b-a)/S*100)[i] <= r['size'][2*i+1] for i in range(3)))), {})
+        if r.get('drop'): continue
+        to = r.get('to') or re.sub(r'\W+', '_', name+'__'+col)
+        if r.get('each'):                                              # the same place counts as the same one, so a bit in two colours stays together
+            seen = tally.setdefault(to, []); k = next((i for i, x in enumerate(seen) if np.abs(x-c).max() < r['each']), None)
+            if k is None: seen.append(c); k = len(seen)-1
+            to += f'_{k+1}'
+        if r.get('round') and len(f) > 60: P, N, uv, F, mat = geo[gi]; use, ix = np.unique(F[f].ravel(), return_inverse=True); P2, N2, uv2, F2, n = true_circle(P[use], N[use], {k: v[use] for k, v in uv.items()}, ix.reshape(-1, 3), float(r['round'])); geo.append((P2, N2, uv2, F2, mat)); gi = len(geo)-1; f = np.arange(len(F2))
+        out.setdefault(to, {}).setdefault(gi, []).append(f)
+    pads(glb, out, geo, under); g['meshes'] = []; g['nodes'] = []; [g.pop(k, 0) for k in ('animations', 'skins', 'cameras')]
+    for to, by in out.items():
+        prims = []
+        for gi, fs in by.items():
+            P, N, uv, F, mat = geo[gi]; use, ix = np.unique(F[np.concatenate(fs)].ravel(), return_inverse=True); q = {'attributes': {'POSITION': glb.add((P[use]-mid).astype('<f4'), 'VEC3', 34962), 'NORMAL': glb.add(N[use].astype('<f4'), 'VEC3', 34962), **{k: glb.add(v[use].astype('<f4'), 'VEC2', 34962) for k, v in uv.items()}}, 'indices': glb.add(ix.ravel().astype('<u4').reshape(-1, 1), 'SCALAR', 34963)}
+            if mat is not None: q['material'] = mat
+            prims.append(q)
+        g['nodes'].append({'name': to, 'mesh': len(g['meshes'])}); g['meshes'].append({'name': to, 'primitives': prims})
+    g['scenes'] = [{'nodes': list(range(len(g['nodes'])))}]; g['scene'] = 0; glb.save(dst); return {k: sum(len(f) for fs in v.values() for f in fs) for k, v in out.items()}
 
 def curve(C, sharp=48):
     """A smooth closed curve through the corners C. Real corners stay corners, long straight sides stay straight."""
@@ -101,7 +186,10 @@ def main(names):
     with sync_playwright() as p:
         b = p.chromium.launch(channel='chrome', headless=True); pg = b.new_page(); pg.goto(url + '/'); pg.add_script_tag(content=r.stdout)
         for k in names:
-            c = json.loads((R/'library'/f'{k}.json').read_text('utf-8')); opt = c.get('smooth', {}); d = SRC/c.get('file', k); glb = Glb(d/'model.glb'); log = []; out = pg.evaluate('([u,o])=>prepare(u,o)', [f"{url}/{c.get('file', k)}/model.glb", opt]); D = lambda s, t, n: np.frombuffer(base64.b64decode(s), t).reshape(-1, n)
+            c = json.loads((R/'library'/f'{k}.json').read_text('utf-8')); opt = c.get('smooth', {}); d = SRC/c.get('file', k); f = 'model.glb'
+            if 'cut' in c: f = 'cut.glb'; got = cut(d/'model.glb', d/f, c['cut'], c.get('pads', [])); print(k, 'cut into', len(got), 'pieces:', ', '.join(f'{a} {b}' for a, b in got.items()))
+            if opt is False: (d/'smooth.glb').write_bytes((d/f).read_bytes()); continue
+            glb = Glb(d/f); log = []; out = pg.evaluate('([u,o])=>prepare(u,o)', [f"{url}/{c.get('file', k)}/{f}", opt]); D = lambda s, t, n: np.frombuffer(base64.b64decode(s), t).reshape(-1, n)
             for m in out:
                 if m['levels']: glb.put(m['mesh'], m['prim'], D(m['p'], '<f4', 3), D(m['n'], '<f4', 3), D(m['u'], '<f4', 2) if m['u'] else None, D(m['i'], '<u4', 1).ravel())
             if 'outline' in opt:
@@ -111,4 +199,4 @@ def main(names):
             glb.save(d/'smooth.glb'); print(k, f"{sum(bool(m['levels']) for m in out)} of {len(out)} pieces rounded, {sum(m['old'] for m in out)/1e3:.0f}k -> {sum(m.get('tris', m['old']) for m in out)/1e3:.0f}k triangles, {(d/'smooth.glb').stat().st_size/1e6:.0f} MB", *log); print('   most bent:', [(m['name'][:20], round(m['bend'], 3), m['levels']) for m in sorted(out, key=lambda m: -m['bend'])[:7]])
         b.close()
     srv.shutdown()
-if __name__ == '__main__': main(sys.argv[1:] or sorted(p.stem for p in (R/'library').glob('*.json') if json.loads(p.read_text('utf-8')).get('smooth') is not False))
+if __name__ == '__main__': main(sys.argv[1:] or sorted(p.stem for p in (R/'library').glob('*.json') if (lambda c: 'cut' in c or c.get('smooth') is not False)(json.loads(p.read_text('utf-8')))))

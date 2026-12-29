@@ -1,0 +1,59 @@
+{
+ "file": "rtx3080",
+ "title": "Graphics card",
+ "summary": "An RTX 3080. One chip with 28 billion switches, and a very large machine for keeping it cool.",
+ "author": "_surovic_",
+ "authorUrl": "https://sketchfab.com/3d-models/none-8b947ee1bf7a4e3d8ffa1c24893ac160",
+ "source": "https://sketchfab.com/3d-models/none-8b947ee1bf7a4e3d8ffa1c24893ac160",
+ "licence": "CC BY 4.0",
+ "order": 20,
+ "mm": 302,
+ "stand": {"front": [-1, 0, 0], "up": [0, 0, 1]},
+ "parts": [
+  {"match": "^fan_2|^fan_holder_2|^fan_ring_2001", "name": "Front fan", "does": "Pushes air through the fins and out of the back of the computer."},
+  {"match": "^fan", "name": "Back fan", "does": "Pulls air straight through the card, because the circuit board stops halfway."},
+  {"match": "^heatsink", "name": "Heatsink", "does": "Hundreds of thin aluminium fins. More surface means more heat goes into the air."},
+  {"match": "^heatpipes", "name": "Heat pipes", "does": "Hollow copper with a little water inside. It boils at the chip and turns back into water at the fins."},
+  {"match": "^coldplate", "name": "Cold plate", "does": "Pressed right on the chip to soak up its heat, over 300 watts of it."},
+  {"match": "^cover|^body001", "name": "Backplate", "does": "Keeps the card stiff and hides the board."},
+  {"match": "^12_pin", "name": "Power socket", "does": "Twelve pins bring most of the power in from the power supply."},
+  {"match": "^ports", "name": "Ports", "does": "HDMI and DisplayPort, for the screens."},
+  {"match": "^back_shield", "name": "Bracket", "does": "Holds the card in the case. The holes let hot air out."},
+  {"match": "^screw", "name": "Screws", "does": "They hold the metal parts together."},
+  {"match": "^motherboard", "name": "Circuit board", "does": "The chip sits in the middle with its memory around it."},
+  {"match": "^body", "name": "Frame", "does": "Cast aluminium. It is also part of the cooling."}
+ ],
+ "back": ["#9aa7a0", "#3c4a45"],
+ "view": [0.45, 0.4, 0.9],
+ "apart": {
+  "axis": "front",
+  "stay": "^motherboard",
+  "gap": 3.2,
+  "rules": [
+   {"match": "^fan_holder_2", "dir": "front"},
+   {"match": "^fan_2", "dir": "front"},
+   {"match": "^fan_ring_2001", "dir": "front"},
+   {"match": "^screw", "dir": "front"},
+   {"match": "^back_shield", "dir": "front", "gap": 2},
+   {"match": "^body_", "dir": "front"},
+   {"match": "^12_pin", "dir": "front"},
+   {"match": "^heatsink", "dir": "front", "together": true},
+   {"match": "^heatpipes", "dir": "front"},
+   {"match": "^coldplate", "dir": "front"},
+   {"match": "^ports", "dir": "front"},
+   {"match": "^cover|^body001", "dir": "back", "together": true},
+   {"match": "^fan_holder", "dir": "back"},
+   {"match": "^fan_RTX|^fan_r|^fan", "dir": "back"}
+  ]
+ },
+ "look": [],
+ "matter": [
+  {"piece": "ports|motherboard", "if": "warm", "kind": "gold"},
+  {"piece": "coldplate|heatpipes", "if": "warm", "kind": "copper"},
+  {"piece": "coldplate|heatpipes", "kind": "nickel"},
+  {"piece": "motherboard", "kind": "board"},
+  {"piece": "fan|12_pin", "kind": "abs"},
+  {"piece": "screw|ports|back_shield", "kind": "steel"},
+  {"kind": "cast"}
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "file": "core-memory",
+ "title": "Core memory",
+ "summary": "Memory from the 1960s. One iron ring holds one bit, and people threaded the wires by hand.",
+ "author": "Хлюпич",
+ "authorUrl": "https://sketchfab.com/3d-models/none-b1fa28e5cfb14a9985ee592fc59ce443",
+ "source": "https://sketchfab.com/3d-models/none-b1fa28e5cfb14a9985ee592fc59ce443",
+ "licence": "CC BY 4.0",
+ "order": 60,
+ "mm": 96,
+ "cut": [
+  {"to": "frame", "of": "None_memory"},
+  {"to": "rings", "of": "None.001", "big": [1, 1.95]},
+  {"to": "sense", "of": "None.001", "big": [69, 70]},
+  {"to": "inhibit", "of": "None.001", "big": [64.9, 65.3]},
+  {"to": "wires_x", "of": "None.001", "big": [66, 68], "size": [60, 70, 0, 2, 0, 2]},
+  {"to": "wires_y", "of": "None.001", "big": [66, 68]},
+  {"to": "pins", "of": "None.001"}
+ ],
+ "parts": [
+  {"match": "^rings", "name": "Rings", "does": "1156 of them. Magnetised one way is a 1, the other way is a 0, and it stays like that without power."},
+  {"match": "^wires_x", "name": "Row wires", "does": "Each wire carries only half the current that is needed to flip a ring."},
+  {"match": "^wires_y", "name": "Column wires", "does": "Where a row and a column cross, two halves make a whole, and only that one ring flips."},
+  {"match": "^sense", "name": "Sense wire", "does": "One long wire through every ring. When a ring flips it gives a tiny kick, and that is how a bit is read."},
+  {"match": "^inhibit", "name": "Inhibit wire", "does": "To write a 0, this one pushes back so the ring does not flip."},
+  {"match": "^pins", "name": "Pins", "does": "Soldered to the next layer. Many of these were stacked up in one computer."},
+  {"match": "^frame", "name": "Frame", "does": "Holds the wires tight so the rings float in the middle."}
+ ],
+ "back": ["#7fa39a", "#2c4540"],
+ "view": [-0.4, 0.8, 0.7],
+ "apart": {
+  "axis": "up",
+  "stay": "^frame",
+  "gap": 3.4,
+  "rules": [
+   {"match": "^sense", "dir": "up"},
+   {"match": "^wires_x", "dir": "up"},
+   {"match": "^rings", "dir": "up"},
+   {"match": "^wires_y", "dir": "up"},
+   {"match": "^inhibit", "dir": "up"},
+   {"match": "^pins", "dir": "up"}
+  ]
+ },
+ "look": [
+  {"piece": "^pins", "finish": "own", "color": "#d8d3c8", "metalness": 0.4, "roughness": 0.35},
+  {"piece": "wires|sense|inhibit", "finish": "lacquer"},
+  {"piece": "rings", "finish": "own", "roughness": 0.45},
+  {"piece": "frame", "finish": "satin", "roughness": 0.5}
+ ],
+ "matter": [{"piece": "rings", "kind": "ferrite"}, {"piece": "wires|sense", "kind": "enamel"}, {"piece": "pins", "kind": "solder"}, {"kind": "plastic"}]
+}

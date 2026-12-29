@@ -1,0 +1,53 @@
+{
+ "file": "cpu-i9",
+ "title": "Processor",
+ "summary": "An Intel Core i9. Under the metal lid sits one sliver of silicon with billions of switches.",
+ "author": "Ivan Vakulko",
+ "authorUrl": "https://sketchfab.com/3d-models/none-cdfe2dfc7b884f25964ada8b11dc535b",
+ "source": "https://sketchfab.com/3d-models/none-cdfe2dfc7b884f25964ada8b11dc535b",
+ "licence": "CC BY 4.0",
+ "order": 15,
+ "mm": 37.5,
+ "stand": {"front": [0, -1, 0], "up": [0, 0, 1]},
+ "cut": [
+  {"to": "lid", "of": "^Cube.047"},
+  {"to": "die", "of": "Crystal"},
+  {"to": "substrate", "of": "^General"},
+  {"to": "substrate", "of": "^Gold1", "at": [-50, 50, -50, 50, -2, 0]},
+  {"to": "pads", "of": "Gold"},
+  {"to": "caps", "of": "^Cube"}
+ ],
+ "parts": [
+  {"match": "^lid", "name": "Lid", "does": "Copper with a thin coat of nickel. It protects the chip and spreads its heat to the cooler."},
+  {"match": "^die", "name": "The chip", "does": "This is the actual processor. The mirror is polished silicon, and all the switches are underneath. Zoom in on it."},
+  {"match": "^substrate", "name": "Carrier", "does": "A tiny circuit board. It fans the crowded contacts of the chip out to the pads underneath."},
+  {"match": "^caps", "name": "Capacitors", "does": "Little power tanks. The chip can go from idle to full power in a billionth of a second, faster than any power supply can react."},
+  {"match": "^pads", "name": "Contacts", "does": "1151 gold pads. Springs in the socket press against them."}
+ ],
+ "back": ["#7f9cc0", "#27384f"],
+ "view": [0.45, 0.42, 0.8],
+ "apart": {
+  "axis": "up",
+  "stay": "^substrate",
+  "gap": 9,
+  "rules": [{"match": "^lid", "dir": "up"}, {"match": "^die", "dir": "up"}, {"match": "^caps", "dir": "down"}, {"match": "^pads", "dir": "down"}]
+ },
+ "look": [
+  {"piece": "^lid", "material": "Alum", "finish": "own", "color": "#b4b8bf", "metalness": 1, "roughness": 0.34},
+  {"piece": "^lid", "material": "Intel", "finish": "own", "color": "#a9adb4", "metalness": 1, "roughness": 0.36},
+  {"piece": "^caps", "material": "Detail1", "finish": "own", "color": "#8d6c50", "metalness": 0, "roughness": 0.5},
+  {"piece": "^die", "finish": "chrome", "color": "#6f7885", "roughness": 0.05, "bump": 0, "wear": 0.1},
+  {"piece": "^substrate", "material": "General", "finish": "own", "color": "#0a2a20", "roughness": 0.4},
+  {"piece": "^pads|^substrate", "finish": "own", "color": "#e2b04a", "roughness": 0.26}
+ ],
+ "warm": ["cpu"],
+ "matter": [
+  {"piece": "^lid", "kind": "nickel"},
+  {"piece": "^die", "material": "Crystal$", "kind": "cpu"},
+  {"piece": "^die", "kind": "mould"},
+  {"material": "Gold", "kind": "gold"},
+  {"piece": "^substrate", "kind": "board"},
+  {"piece": "^caps", "if": "metal", "kind": "solder"},
+  {"piece": "^caps", "kind": "ceramic"}
+ ]
+}
