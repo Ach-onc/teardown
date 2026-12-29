@@ -1,0 +1,36 @@
+// Takes any model apart the way the iPhone comes apart: outermost piece first, one after another,
+// each lifting straight out of its own layer until every layer floats free of the next.
+import * as THREE from 'three';
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), boxOf = ms => { const b = new THREE.Box3(); for (const m of ms) b.expandByObject(m); return b; };
+const ease = t => t <= 0 ? 0 : t >= 1 ? 1 : t < .5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2;
+
+// Card settings (card.apart): stay = pieces that never move, rules = who goes where, in order.
+// A rule: match, dir ('front', 'back', 'up', 'down', 'spoke', 'side'), on (rides on another piece first), by (fixed distance), gap,
+// together (pieces of the same kind leave as one flat layer).
+export function layers(meshes, card, nameOf) {
+  const how = card.apart, all = boxOf(meshes), unit = all.getBoundingSphere(new THREE.Sphere()).radius / 24, by = new Map();
+  for (const m of meshes) { const n = m.userData.raw; if (!by.has(n)) by.set(n, { n, part: nameOf(m), meshes: [] }); by.get(n).meshes.push(m); }
+  const pieces = [...by.values()], stay = new RegExp(how.stay), mid = V(); for (const p of pieces) { p.box = boxOf(p.meshes); p.c = p.box.getCenter(V()); p.r = p.box.getSize(V()).length() / 2; p.stay = stay.test(p.n); }
+  const still = pieces.filter(p => p.stay); boxOf(still.flatMap(p => p.meshes)).getCenter(mid);
+  const SIDE = { front: V(0, 0, 1), back: V(0, 0, -1), up: V(0, 1, 0), down: V(0, -1, 0) }, spokes = (how.spokes || []).map(a => V(Math.cos(a * Math.PI / 180), 0, Math.sin(a * Math.PI / 180)));
+  const main = how.axis === 'up' ? ['up', 'down'] : ['front', 'back'], rules = how.rules.map((r, i) => ({ ...r, i, re: new RegExp(r.match) }));
+  for (const p of pieces) { if (p.stay) continue; const r = p.rule = rules.find(r => r.re.test(p.n) && (!r.where || p.c.clone().sub(mid).dot(SIDE[r.where]) > 0)) || { i: 99 }, off = p.c.clone().sub(mid);
+    p.dir = r.dir === 'spoke' ? spokes.reduce((a, b) => b.dot(off) > a.dot(off) ? b : a) : r.dir === 'side' ? off.setZ(0).normalize() : SIDE[r.dir] || SIDE[off.dot(SIDE[main[0]]) >= 0 ? main[0] : main[1]];
+    p.on = r.on && pieces.find(q => new RegExp(r.on).test(q.n)); }
+  // how far out each piece goes: past everything already standing in its way, plus a gap
+  const span = (b, d) => { let lo = 1e9, hi = -1e9; for (let i = 0; i < 8; i++) { const v = V(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).dot(d); lo = Math.min(lo, v); hi = Math.max(hi, v); } return [lo, hi]; }, lanes = new Map();
+  for (const p of pieces) if (!p.stay) { const k = p.dir.toArray().map(x => x.toFixed(2)) + (p.on?.n || ''); if (!lanes.has(k)) lanes.set(k, []); lanes.get(k).push(p); }
+  for (const lane of lanes.values()) { const d = lane[0].dir, a = Math.abs(d.y) > .9 ? V(1) : V(0, 1), u = V().crossVectors(a, d).normalize(), w = V().crossVectors(d, u), flat = p => [...span(p.box, u), ...span(p.box, w)], put = (lane[0].on ? [lane[0].on] : still).map(p => [flat(p), span(p.box, d)[1]]);
+    // pieces that leave as one layer count as a single block
+    const blocks = new Map(); for (const p of lane) { [p.lo, p.hi] = span(p.box, d); p.kind = p.n.replace(/_Metal.*$|[\d_.]+$/g, ''); const k = p.rule.together ? p.rule.i + p.kind : p.n, b = blocks.get(k); if (b) { b.list.push(p); b.box.union(p.box); b.r = Math.max(b.r, p.r); [b.lo, b.hi] = span(b.box, d); } else blocks.set(k, { list: [p], box: p.box.clone(), r: p.r, rule: p.rule, lo: p.lo, hi: p.hi }); }
+    // removal order decides what lies outside what: later rules sit further in
+    const row = [...blocks.values()].sort((a, b) => b.rule.i - a.rule.i || a.hi - b.hi);
+    for (const p of row) { const f = flat(p), gap = (p.rule.gap ?? how.gap ?? 4) * unit * Math.min(1, Math.max(.4, p.r / (4 * unit))); let o = gap; for (const [q, hi] of put) if (f[0] < q[1] && f[1] > q[0] && f[2] < q[3] && f[3] > q[2]) o = Math.max(o, hi + gap - p.lo); o = p.rule.by ? p.rule.by * unit : o; for (const q of p.list) { q.by = o; q.top = p.hi; } put.push([f, p.hi + o]); } }
+  // who goes when: by rule, outermost first; the same kind of piece at the same depth leaves together, a beat apart
+  const go = pieces.filter(p => !p.stay).sort((a, b) => a.rule.i - b.rule.i || (a.rule.dir === 'spoke' ? 0 : b.top - a.top) || b.by - a.by), steps = [];
+  for (const p of go) { const key = p.rule.i + p.part + (p.rule.together ? p.kind : p.rule.dir === 'spoke' ? '' : Math.round(p.hi / unit / 1.5)), s = steps.find(s => s.key === key && s.list.length < 14); if (s) s.list.push(p); else steps.push({ key, list: [p] }); }
+  const T = steps.length + 1.1; steps.forEach((s, i) => s.list.forEach((p, j) => { p.t0 = (i + .5 * j / s.list.length) / T; p.len = 1.6 / T; }));
+  const q = new THREE.Quaternion(), k = V(), P0 = V(), local = (m, v) => v.clone().applyMatrix3(new THREE.Matrix3().setFromMatrix4(new THREE.Matrix4().copy(m.parent.matrixWorld).invert()));
+  const moves = go.flatMap(p => p.meshes.map(m => ({ m, p, at: m.position.clone(), own: local(m, p.dir.clone().multiplyScalar(p.by)), ride: p.on && local(m, p.on.dir.clone().multiplyScalar(p.on.by)) })));
+  return t => { for (const { m, p, at, own, ride } of moves) { m.position.copy(at).addScaledVector(own, ease((t - p.t0) / p.len)); if (ride) m.position.addScaledVector(ride, ease((t - p.on.t0) / p.on.len)); } };
+}

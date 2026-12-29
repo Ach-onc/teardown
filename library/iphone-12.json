@@ -1,7 +1,6 @@
 {
  "title": "iPhone 12",
  "summary": "Every layer of the phone, down to the screws. Rebuilt from repair photos, so small details can differ.",
- "explode": "animation",
  "name": "_mat_.*$",
  "author": "Peter_D",
  "authorUrl": "https://sketchfab.com/better_peter",
@@ -156,7 +155,8 @@
   {
    "match": "screw",
    "name": "Screws",
-   "does": "Tiny screws of several lengths and head types. Each has to go back in its own hole."
+   "does": "Tiny screws of several lengths and head types. Each has to go back in its own hole.",
+   "one": true
   }
  ],
  "open": 43,
@@ -164,5 +164,6 @@
   0.42,
   0.22,
   0.88
- ]
+ ],
+ "animated": true
 }

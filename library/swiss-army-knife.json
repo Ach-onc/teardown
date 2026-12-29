@@ -2,10 +2,6 @@
  "file": "victorinox",
  "title": "Victorinox multitool",
  "summary": "Each tool, and the springs and plates between them.",
- "explode": {
-  "from": "Closed",
-  "to": "Explode"
- },
  "author": "Halil Kantarci",
  "authorUrl": "https://sketchfab.com/halilkantarci",
  "source": "https://sketchfab.com/3d-models/victorinox-multitool-knife-a3f1fa2a50134e549532914adba2cf0a",
@@ -94,17 +90,57 @@
   {
    "match": "^pin",
    "name": "Pins",
-   "does": "The rods that everything turns on. They hold the whole stack together."
+   "does": "The rods that everything turns on. They hold the whole stack together.",
+   "one": true
   },
   {
    "match": "^ferule",
    "name": "Bushings",
-   "does": "Small collars at the pin ends that lock the stack."
+   "does": "Small collars at the pin ends that lock the stack.",
+   "one": true
   },
   {
    "match": "^ring",
    "name": "Key ring",
    "does": "For your keys or a cord."
   }
- ]
+ ],
+ "pose": "Closed",
+ "stand": {
+  "front": [
+   0,
+   0.993,
+   0.115
+  ],
+  "up": [
+   1,
+   0,
+   0
+  ]
+ },
+ "view": [
+  -0.8,
+  0.2,
+  0.58
+ ],
+ "apart": {
+  "stay": "^seperator4$|^pin",
+  "gap": 5,
+  "rules": [
+   {
+    "match": "^ring|^tweezer|^toothpick",
+    "dir": "up",
+    "by": 17
+   },
+   {
+    "match": ".",
+    "where": "front",
+    "dir": "front"
+   },
+   {
+    "match": ".",
+    "dir": "back"
+   }
+  ]
+ }
 }

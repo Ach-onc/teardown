@@ -1,7 +1,6 @@
 {
  "title": "Electric guitar",
  "summary": "Body, neck, pickups and tuners.",
- "explode": "animation",
  "author": "Addison Moyer",
  "authorUrl": "https://sketchfab.com/Addison.Moyer",
  "source": "https://sketchfab.com/3d-models/electric-guitar-animated-exploded-view-36592d5c6f084d46b0b3daaa643c07e7",
@@ -35,7 +34,8 @@
   {
    "match": "^pCylinder",
    "name": "Fret markers",
-   "does": "Small dots that show you where you are on the neck."
+   "does": "Small dots that show you where you are on the neck.",
+   "one": true
   },
   {
    "match": "^Tuning|^Nutt",
@@ -43,9 +43,14 @@
    "does": "Turn to tighten or loosen each string."
   },
   {
-   "match": "^Tensioner|^pCube",
+   "match": "^Tensioner|^pCube30",
    "name": "Bridge",
    "does": "Holds the strings at the body end and sets their height and length."
+  },
+  {
+   "match": "^pCube31",
+   "name": "Jack plate",
+   "does": "On the edge of the body, where the amp cable plugs in."
   },
   {
    "match": "^Knob",
@@ -70,10 +75,150 @@
   {
    "match": "^Screw",
    "name": "Screws",
-   "does": "Hold the covers, pickups and neck in place."
+   "does": "Hold the covers, pickups and neck in place.",
+   "one": true
   }
  ],
  "hide": "^pSphere",
- "open": 5.6,
- "tidy": true
+ "tidy": true,
+ "pose": "start",
+ "stand": {
+  "front": [
+   0.07,
+   0.35,
+   0.93
+  ],
+  "up": [
+   0.82,
+   0.51,
+   -0.25
+  ]
+ },
+ "view": [
+  -0.66,
+  0.16,
+  0.74
+ ],
+ "apart": {
+  "stay": "^Base$",
+  "gap": 5,
+  "rules": [
+   {
+    "match": "_String$",
+    "dir": "front",
+    "together": true
+   },
+   {
+    "match": "^Wammy",
+    "dir": "front",
+    "gap": 12
+   },
+   {
+    "match": "^Knob",
+    "dir": "front",
+    "together": true
+   },
+   {
+    "match": "^Tuning|^Nutt",
+    "dir": "back",
+    "on": "^Neck3$",
+    "together": true,
+    "gap": 9
+   },
+   {
+    "match": "^Fret|^pCylinder|^Name",
+    "dir": "front",
+    "on": "^Neck3$",
+    "together": true,
+    "gap": 8
+   },
+   {
+    "match": "^Neck3$",
+    "dir": "front",
+    "gap": 16
+   },
+   {
+    "match": "^pCube31",
+    "dir": "side"
+   },
+   {
+    "match": "^Screw",
+    "dir": "front",
+    "where": "front",
+    "together": true,
+    "gap": 16
+   },
+   {
+    "match": "^Tensioner_Ref",
+    "dir": "front",
+    "together": true,
+    "gap": 18
+   },
+   {
+    "match": "^Tensioner|^pCube30",
+    "dir": "front",
+    "gap": 12
+   },
+   {
+    "match": "^Plastics",
+    "dir": "front",
+    "together": true,
+    "gap": 13
+   },
+   {
+    "match": "^Pickup",
+    "dir": "front",
+    "together": true,
+    "gap": 13
+   },
+   {
+    "match": "^Screw",
+    "dir": "back",
+    "together": true,
+    "gap": 16
+   },
+   {
+    "match": ".",
+    "dir": "back",
+    "together": true,
+    "gap": 14
+   }
+  ]
+ },
+ "look": [
+  {
+   "material": "Guitar_Base",
+   "finish": "lacquer",
+   "color": "#4fb5ae"
+  },
+  {
+   "material": "Wood",
+   "finish": "satin"
+  },
+  {
+   "material": "Plastics",
+   "finish": "plastic",
+   "color": "#0d0d0f"
+  },
+  {
+   "material": "Metal_Screws",
+   "finish": "chrome",
+   "color": "#8f9194"
+  },
+  {
+   "material": "Metal_01",
+   "finish": "chrome",
+   "color": "#c9cacc"
+  },
+  {
+   "material": "String_Silver",
+   "finish": "chrome",
+   "color": "#d5d6d8"
+  },
+  {
+   "material": "String_Gold",
+   "finish": "chrome",
+   "color": "#d9a066"
+  }
+ ]
 }

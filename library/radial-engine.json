@@ -1,7 +1,6 @@
 {
  "title": "Radial air engine",
  "summary": "A small 3D-printed engine. It runs on a balloon, or just by blowing into it.",
- "explode": "auto",
  "author": "Slava Z.",
  "authorUrl": "https://sketchfab.com/slava",
  "source": "https://sketchfab.com/3d-models/3d-printable-radial-pneumatic-engine-3cbddbecd6c5462391e9936a3ccd7d32",
@@ -55,7 +54,8 @@
   {
    "match": "^Bolt|^Nut",
    "name": "Bolts and nuts",
-   "does": "Small M3 bolts. With the glove fingers, these are the only parts that are not printed."
+   "does": "Small M3 bolts. With the glove fingers, these are the only parts that are not printed.",
+   "one": true
   },
   {
    "match": "^polySurface(2|9)$|^Plate",
@@ -65,7 +65,59 @@
   {
    "match": "^polySurface1[45]$",
    "name": "Metal washers",
-   "does": "Sit under the bolts and gears so they turn smoothly."
+   "does": "Sit under the bolts and gears so they turn smoothly.",
+   "one": true
+  }
+ ],
+ "apart": {
+  "stay": "^polySurface2$",
+  "axis": "up",
+  "gap": 2.8,
+  "spokes": [
+   180,
+   60,
+   -60
+  ],
+  "rules": [
+   {
+    "match": "^Bolt[1-4]",
+    "dir": "spoke"
+   },
+   {
+    "match": "^Nut[1-4]|^Lid|^Glove|^Ring|^Plate|^Piston|^Washer_|^polySurface4",
+    "dir": "spoke"
+   },
+   {
+    "match": ".",
+    "where": "up",
+    "dir": "up"
+   },
+   {
+    "match": ".",
+    "dir": "down"
+   }
+  ]
+ },
+ "look": [
+  {
+   "material": "Oran",
+   "finish": "print",
+   "color": "#d9480f"
+  },
+  {
+   "material": "Grey",
+   "finish": "gloss",
+   "color": "#26272b"
+  },
+  {
+   "material": "Bolt",
+   "finish": "steel",
+   "color": "#b4b8bd"
+  },
+  {
+   "material": "Glov",
+   "finish": "rubber",
+   "color": "#0b5f78"
   }
  ]
 }
