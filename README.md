@@ -16,6 +16,15 @@ Changes made to them: new lighting, new surfaces on the guitar and the engine, r
 
 Use the bar to take the model apart: the camera always pulls back so everything fits. Drag to turn it, and scroll to zoom in on whatever the cursor points at. Click a part to outline it and look around it. Click it again to see it on its own. Esc goes back.
 
+## Go inside the chip
+On the iPhone, press **Go inside the chip**. It opens the phone, flies to the processor and keeps going until you can count
+atoms. Scroll to take over, drag to look around, Esc to leave.
+
+- **True to size:** the chip (88 mm², 11.8 billion transistors), the distance between gates (about 51 nm) and between fins and the
+  finest wires (28 nm), and the silicon crystal, where every atom is in its real place.
+- **Made up:** Apple keeps its layout secret, so where each block sits, the exact wires and the small parts around the chip are a
+  typical chip, not this one. The hole is there so you can see in. Sizes of the upper wiring layers are typical figures.
+
 ## How it fits together
 | File | Job |
 |---|---|
@@ -24,11 +33,14 @@ Use the bar to take the model apart: the camera always pulls back so everything 
 | `src/apart.js` | takes a model apart in layers, one piece after another |
 | `src/finish.js` | realistic plastic, metal, rubber and lacquer for models that came with plain colours |
 | `src/view.js` | film lights with a visible beam, backdrop, lens blur, soft shadows (started from One of one) |
+| `src/dive.js` | the dive into the iPhone's chip: board, chip, wiring, switches and atoms, all built to scale, and the timeline that runs it |
+| `src/chipface.js`, `src/faceworker.js` | draws the face of the chip, in the background |
 | `src/main.js`, `src/index.html` | the page |
 | `prepare.py`, `src/prepare.js`, `src/smooth.js` | run once per new model: rounds off blocky curves and saves `smooth.glb` next to the original |
 | `build.py` | puts it all in `dist/` |
 | `tests/use.py` | uses the page like a person |
 | `tests/parts.py` | clicks every part of every model |
+| `tests/dive.py` | plays the dive, jumps around in it, turns into every corner and leaves again |
 | `tests/zoom.py` | zooms at the cursor and checks that everything always fits |
 
 The model files are not in git. `build.py` looks for them in `../downloads/teardown-models/<name>/model.glb`.
