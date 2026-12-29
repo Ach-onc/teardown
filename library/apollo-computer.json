@@ -1,0 +1,60 @@
+{
+ "file": "apollo-computer",
+ "title": "Apollo computer",
+ "summary": "It flew people to the Moon in 1969, with less memory than a single photo takes up today.",
+ "author": "billybobcorncob",
+ "authorUrl": "https://sketchfab.com/3d-models/none-17dd8ff638da4b18b607d2a6184f2a69",
+ "source": "https://sketchfab.com/3d-models/none-17dd8ff638da4b18b607d2a6184f2a69",
+ "licence": "CC BY 4.0",
+ "order": 55,
+ "mm": 746,
+ "smooth": false,
+ "cut": [
+  {"to": "x", "of": "Ground|Patch|Marker", "drop": 1},
+  {"to": "lid", "of": "ComputerTop$", "turn": ["x", 45.77], "put": [0, 1.95, 0]},
+  {"to": "keypad", "of": "DSKEY_Main"},
+  {"to": "keypad", "of": "Screw.016"},
+  {"to": "sample", "of": "LogicBoardShowCaseLow$", "at": [-20, -6, -10, 10, 6, 20]},
+  {"to": "frame", "of": "ComputerLow", "at": [-20, 20, -0.5, 3, -10, 10]},
+  {"to": "rack", "of": "ComputerLow", "at": [-20, 20, -1.4, -0.6, -10, 10]},
+  {"to": "tray", "of": "ComputerLow"},
+  {"to": "frame", "of": "Screws$", "at": [-20, 20, -0.9, 5, -6, 6]},
+  {"to": "tray", "of": "Screws$", "at": [-20, 20, -10, -0.9, -6, 6]},
+  {"to": "pins", "of": "PinBoard"},
+  {"to": "module", "of": "LogicBoard", "each": 0.45},
+  {"to": "sample", "of": ".", "at": [-20, -6, -10, 10, 6, 20]},
+  {"to": "tray", "of": "."}
+ ],
+ "parts": [
+  {"match": "^lid", "name": "Lid", "does": "Sealed with a rubber ring, because there is no air on the way."},
+  {"match": "^frame", "name": "Upper frame", "does": "Cut out of one block of metal. The heat goes through the walls into a cold plate under the computer."},
+  {"match": "^module", "name": "Modules", "does": "Some of them think, others remember. The program was woven by hand: a wire through a ring is a 1, a wire past it is a 0."},
+  {"match": "^rack", "name": "Rack", "does": "Keeps every module in its slot while the rocket shakes."},
+  {"match": "^pins", "name": "Pin board", "does": "This is where the modules plug in. The wires underneath were wound around the pins by a machine."},
+  {"match": "^tray", "name": "Tray", "does": "The lower half, with a shelf for the big plugs of the spacecraft."},
+  {"match": "^keypad", "name": "Keypad and display", "does": "The astronauts typed a verb and a noun. Verb 06, noun 62 meant: show me the speed and the height."},
+  {"match": "^sample", "name": "One module", "does": "Taken out and laid in front, so you can see the chips. There are about 2,800 in the whole computer, and nearly all of them do the same tiny job: a NOR gate."}
+ ],
+ "back": ["#7f8fa6", "#1c2431"],
+ "view": [0.45, 0.5, 0.8],
+ "apart": {
+  "axis": "up",
+  "stay": "^tray|^keypad|^sample",
+  "gap": 4,
+  "rules": [
+   {"match": "^lid", "dir": "up"},
+   {"match": "^frame", "dir": "up"},
+   {"match": "^module", "dir": "up", "stair": 1.6},
+   {"match": "^rack", "dir": "up"},
+   {"match": "^pins", "dir": "up"}
+  ]
+ },
+ "look": [],
+ "matter": [
+  {"piece": "^x", "kind": "steel"},
+  {"piece": "^lid|^frame|^tray", "kind": "alu"},
+  {"piece": "^pins|^sample|^module", "if": "warm metal", "kind": "gold"},
+  {"piece": "^keypad", "kind": "paint"},
+  {"kind": "abs"}
+ ]
+}

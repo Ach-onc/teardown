@@ -8,13 +8,24 @@ No AI makes the models. The short part descriptions were written with an AI's he
 | Device | 3D model | Author | Licence |
 |---|---|---|---|
 | iPhone 12 | [iPhone 12](https://sketchfab.com/3d-models/iphone-12-teardown-708eaa5d195544918e5f70b69eedcdfa) | Peter_D | CC BY 4.0 |
+| Gaming PC | [Custom Gaming PC](https://sketchfab.com/3d-models/none-1a24273417534f69afa0f7c62b643ffc) | Yolala3D | Y3D | CC BY 4.0 |
 | Processor | [Processor Intel Core i9](https://sketchfab.com/3d-models/none-cdfe2dfc7b884f25964ada8b11dc535b) | Ivan Vakulko | CC BY 4.0 |
 | Graphics card | [GeForce RTX 3080 Graphics Card](https://sketchfab.com/3d-models/none-8b947ee1bf7a4e3d8ffa1c24893ac160) | _surovic_ | CC BY 4.0 |
+| Raspberry Pi | [Raspberry Pi 4 Compute Module (CM4)](https://sketchfab.com/3d-models/none-272a7060c84a430ba494b325f56d80f1) | Vacui | CC BY 4.0 |
+| Resin printer | [Resin 3D Printer](https://sketchfab.com/3d-models/none-b77b9c1c4c1b4a35a867beebeac5de60) | YouniqueĪdeaStudio | CC BY 4.0 |
 | Mini PC | [ASROCK Industrial Motherboard 4X4-V1000M-02](https://sketchfab.com/3d-models/none-8f59d4a8e2fe43d292f5fc0e3ed2c2bc) | Joachim.Bornemann | CC BY 4.0 |
+| Humanoid robot | [HR-OS1 Humanoid Robot Kit - Endo v1.0](https://sketchfab.com/3d-models/none-28d2a6f8729d4d508820bcfd8f943bab) | Interbotix | CC BY-SA 4.0 |
+| Wi-Fi robot | [ESP32 WiFi Robot](https://sketchfab.com/3d-models/none-130dad6fa992467e808a5deb2a53d82f) | Max.K | CC BY 4.0 |
+| Drone | [Drone (UAV For 3D Printing)](https://sketchfab.com/3d-models/none-5a023c2f413445cbb255b6885b3998c3) | T-FLEX CAD ST (Free) | CC BY 4.0 |
 | Camera | [Raspberry Pi cam v2.1](https://sketchfab.com/3d-models/none-1bbd00ae9d334f52b1b8e5f11063f63c) | F2A | CC BY 4.0 |
 | SSD | [SSD Solid-State Drive](https://sketchfab.com/3d-models/none-ad215e54c381456895e21db5062f8714) | isnainul | CC BY 4.0 |
 | Hard drive | [HDD](https://sketchfab.com/3d-models/none-66abd679b8934298ba8af35db56d8106) | Nadya Sarieva | CC BY 4.0 |
 | Keyboard | [NZXT miniTKL - mechanical Keyboard](https://sketchfab.com/3d-models/none-bcc7172169ac49e7bb7921de405e7a4c) | BlackCube | CC BY 4.0 |
+| Battery pack | [Battery 2P3S 18650](https://sketchfab.com/3d-models/none-8da91806d89b4510aea52c28d402f359) | diygoodies | CC BY 4.0 |
+| Music player | [DIY Retro Audio Player](https://sketchfab.com/3d-models/none-e600978761b144e380f5e9d8b943befa) | Max.K | CC BY 4.0 |
+| Wrist computer | [Vintage Clock (Blender+KiCad)](https://sketchfab.com/3d-models/none-bdd5fcb2f7fb496a8fc46b289cfee24d) | Marcin.Kwiatkowski | CC BY 4.0 |
+| Satellite computer | [PyCubed Mainboardv05](https://sketchfab.com/3d-models/none-5bcdb43cd8fa4c3ba0ff12f5ae45a838) | maholli | CC BY 4.0 |
+| Apollo computer | [Project Colossus - Apollo Guidance Computer](https://sketchfab.com/3d-models/none-17dd8ff638da4b18b607d2a6184f2a69) | billybobcorncob | CC BY 4.0 |
 | Core memory | [Magnetic-core memory 144Bit (USSR)](https://sketchfab.com/3d-models/none-b1fa28e5cfb14a9985ee592fc59ce443) | Хлюпич | CC BY 4.0 |
 
 Changes made to them: models that were one solid lump are cut into their real parts, blocky curves are rounder, some surfaces and colours are new, lighting is new, and so is the take-apart (except the iPhone's, whose author animated it). Where a chip lifts off a board that had a picture of that chip on it, solder pads are painted underneath.

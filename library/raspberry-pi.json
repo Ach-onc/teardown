@@ -1,0 +1,80 @@
+{
+ "file": "pi-cm4",
+ "title": "Raspberry Pi",
+ "summary": "A whole computer on a card, the same one as in the Raspberry Pi 4. Factories build it into their machines.",
+ "author": "Vacui",
+ "authorUrl": "https://sketchfab.com/3d-models/none-272a7060c84a430ba494b325f56d80f1",
+ "source": "https://sketchfab.com/3d-models/none-272a7060c84a430ba494b325f56d80f1",
+ "licence": "CC BY 4.0",
+ "order": 22,
+ "mm": 55,
+ "smooth": false,
+ "stand": {"front": [0, -1, 0], "up": [0, 0, 1]},
+ "cut": [
+  {"to": "board", "of": "with_texture$"},
+  {"to": "x", "of": "text|sign|Plane| Text$", "drop": 1},
+  {"to": "processor", "of": "Mesh_69_", "turn": ["x", 90], "put": [6, -1.75, -9.0]},
+  {"to": "storage", "of": "Mesh_[012]_[67]", "turn": ["x", 90], "put": [1.8, 12.8, -9.7]},
+  {"to": "wifi", "of": "Mesh_7[34]_9", "turn": ["x", -90], "put": [-10.1, 8.2, -9.35]},
+  {"to": "board", "of": "Mesh_(10|6|7|8|9|15|16|34|35|49|50|51|52|53|54|62|63|76|77|75|3|4)_"},
+  {"to": "memory", "of": "Mesh_6[78]_"},
+  {"to": "network", "of": "Mesh_6[456]_"},
+  {"to": "power", "of": "Mesh_(5[5-9]|6[01])_"},
+  {"to": "antenna", "of": "Mesh_14_"},
+  {"to": "connector", "of": "Mesh_5_"},
+  {"to": "connector", "of": ".", "at": [-10.2, 10.2, 14.9, 18.3, -60, -11.2]},
+  {"to": "connector", "of": ".", "at": [-10.2, 10.2, -16.3, -12.9, -60, -11.2]},
+  {"to": "crystal", "of": "Mesh_3[12]_2"},
+  {"to": "small_top", "of": ".", "at": [-60, 60, -60, 60, -10.35, 60]},
+  {"to": "small_under", "of": "."}
+ ],
+ "pads": [{"on": "^board", "bare": "^Material$", "axis": "z", "above": -10.6, "color": "#0f5a44"}],
+ "parts": [
+  {"match": "^processor", "name": "Processor", "does": "Four cores and the graphics, under a metal lid. More than 400 balls of solder connect it to the board."},
+  {"match": "^memory", "name": "Memory", "does": "Holds whatever the processor is working on."},
+  {"match": "^storage", "name": "Storage", "does": "The system and your files. It takes the place of the memory card in a normal Raspberry Pi."},
+  {"match": "^wifi", "name": "Wi-Fi lid", "does": "A metal hat over the radio chip, so the noise of the computer stays out."},
+  {"match": "^network", "name": "Network chip", "does": "Turns the bits into the voltages that go down a network cable."},
+  {"match": "^power", "name": "Power chip", "does": "Makes all the different voltages from a single 5 volts. The four black blocks around it are coils."},
+  {"match": "^antenna", "name": "Antenna socket", "does": "For an antenna outside of a metal case."},
+  {"match": "^connector", "name": "Connectors", "does": "Two rows of a hundred pins each. Everything goes through here: screen, USB, network and power."},
+  {"match": "^crystal", "name": "Crystals", "does": "Slivers of quartz that swing millions of times a second. That is the beat the whole computer runs on."},
+  {"match": "^small", "name": "Small parts", "does": "Most are capacitors, sitting as close to the chips as they can get. They catch every dip in the power."},
+  {"match": "^board", "name": "Circuit board", "does": "Several layers of copper with glass fibre between them."}
+ ],
+ "back": ["#9fb0a4", "#2f4038"],
+ "view": [0.4, 0.6, 0.75],
+ "apart": {
+  "axis": "up",
+  "stay": "^board",
+  "gap": 5,
+  "rules": [
+   {"match": "^wifi", "dir": "up"},
+   {"match": "^processor|^storage|^memory", "dir": "up", "together": true},
+   {"match": "^network|^power|^antenna", "dir": "up"},
+   {"match": "^small_top", "dir": "up"},
+   {"match": "^connector", "dir": "down"},
+   {"match": "^crystal", "dir": "down"},
+   {"match": "^small_under", "dir": "down"}
+  ]
+ },
+ "look": [
+  {"piece": "^memory|^storage", "material": "^chip", "finish": "own", "color": "#1b1b1e", "roughness": 0.52},
+  {"piece": "^memory|^storage", "material": "mat_2", "finish": "own", "color": "#a9abaf", "metalness": 1, "roughness": 0.35},
+  {"piece": "^connector", "material": "mat_2|black", "finish": "own", "color": "#1d1d20", "roughness": 0.5},
+  {"piece": "^processor", "material": "mat_12", "finish": "own", "color": "#b9bcc1", "metalness": 1, "roughness": 0.3},
+  {"piece": "^wifi", "finish": "own", "color": "#b4b7bb", "metalness": 1, "roughness": 0.33}
+ ],
+ "matter": [
+  {"piece": "^processor", "if": "metal light", "kind": "nickel"},
+  {"piece": "^processor|^network|^power", "if": "dark", "kind": "soc"},
+  {"piece": "^memory", "kind": "dram"},
+  {"piece": "^storage", "kind": "nand"},
+  {"piece": "^wifi|^crystal|^antenna", "kind": "steel"},
+  {"piece": "^connector|^antenna", "if": "warm metal", "kind": "gold"},
+  {"piece": "^board", "if": "warm metal", "kind": "copper"},
+  {"piece": "^board", "kind": "board"},
+  {"piece": "^small", "kind": "ceramic"},
+  {"kind": "abs"}
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "file": "battery-pack",
+ "title": "Battery pack",
+ "summary": "Six round cells and a small board that watches over them. Laptops, scooters and power tools all have one of these inside.",
+ "author": "diygoodies",
+ "authorUrl": "https://sketchfab.com/3d-models/none-8da91806d89b4510aea52c28d402f359",
+ "source": "https://sketchfab.com/3d-models/none-8da91806d89b4510aea52c28d402f359",
+ "licence": "CC BY 4.0",
+ "order": 44,
+ "mm": 78.2,
+ "solid": "^frame",
+ "smooth": {"want": 1.2},
+ "cut": [
+  {"to": "cell_1", "of": "Violet$|Metal$|White$", "at": [-29.86, -23.86, -46, 42, 10.97, 16.97]},
+  {"to": "cell_2", "of": "Violet$|Metal$|White$", "at": [-3, 3, -46, 42, 10.97, 16.97]},
+  {"to": "cell_3", "of": "Violet$|Metal$|White$", "at": [23.86, 29.86, -46, 42, 10.97, 16.97]},
+  {"to": "cell_4", "of": "Violet$|Metal$|White$", "at": [-29.86, -23.86, -46, 42, -15.9, -9.9]},
+  {"to": "cell_5", "of": "Violet$|Metal$|White$", "at": [-3, 3, -46, 42, -15.9, -9.9]},
+  {"to": "cell_6", "of": "Violet$|Metal$|White$", "at": [23.86, 29.86, -46, 42, -15.9, -9.9]},
+  {"to": "lead_back", "of": "Copper$", "size": [5, 9, 90, 100, 14, 18]},
+  {"to": "lead_front", "of": "Copper$", "size": [5, 9, 90, 100, 5, 9]},
+  {"to": "strips_top", "of": "Copper$", "at": [-60, 60, 35, 46.5, -60, 60]},
+  {"to": "leads_board", "of": "Copper$", "at": [-60, 60, 46.5, 60, -60, 60]},
+  {"to": "strips_bottom", "of": "Copper$"},
+  {"to": "plate_top", "of": "White_gray$", "at": [-60, 60, 30, 60, -60, 60]},
+  {"to": "plate_bottom", "of": "White_gray$"},
+  {"to": "frame", "of": "White_gray_1$"},
+  {"to": "switches", "of": "Black$|Metal$", "at": [-36.6, -9.6, 47.2, 60, -10, 8.4]},
+  {"to": "chips", "of": "Black$|Metal$", "at": [-36, 31, 47.2, 60, -11, 13]},
+  {"to": "board", "of": "."}
+ ],
+ "parts": [
+  {"match": "^cell", "name": "Cells", "does": "The same size as an AA battery, only fatter. Two of them next to each other share the work, and three pairs in a row add up to 12 volts."},
+  {"match": "^board", "name": "Protection board", "does": "Measures every pair of cells, all the time. The numbers on it are the voltages of a full battery."},
+  {"match": "^switches", "name": "Main switches", "does": "Four strong transistors. They cut the power within a millisecond if something is wrong."},
+  {"match": "^chips", "name": "Guards", "does": "One group for each pair of cells. They raise the alarm when a pair gets too full or too empty."},
+  {"match": "^leads?_", "name": "Long strips", "does": "They bring the voltage from below up to the board."},
+  {"match": "^strips", "name": "Strips", "does": "Welded onto the cells with a short burst of current, because the heat of soldering would hurt them."},
+  {"match": "^plate", "name": "Insulation", "does": "Keeps the metal of one cell away from the next."},
+  {"match": "^frame", "name": "Frame", "does": "Holds the cells a little apart, so the heat can get out."}
+ ],
+ "back": ["#b7a58c", "#3b3229"],
+ "view": [0.6, 0.42, 0.8],
+ "apart": {
+  "axis": "up",
+  "stay": "^cell",
+  "gap": 5,
+  "rules": [
+   {"match": "^frame", "dir": "up"},
+   {"match": "^switches|^chips", "dir": "up", "together": true},
+   {"match": "^leads_board", "dir": "up"},
+   {"match": "^board", "dir": "up"},
+   {"match": "^plate_top", "dir": "up"},
+   {"match": "^strips_top", "dir": "up"},
+   {"match": "^plate_bottom", "dir": "down"},
+   {"match": "^strips_bottom", "dir": "down"},
+   {"match": "^lead_back", "dir": "back", "by": 14},
+   {"match": "^lead_front", "dir": "front", "by": 14}
+  ]
+ },
+ "look": [
+  {"piece": "^cell", "material": "Violet", "finish": "own", "color": "#2b2d78", "roughness": 0.3},
+  {"piece": "^cell", "material": "Metal", "finish": "own", "color": "#c3c5ca", "metalness": 1, "roughness": 0.28},
+  {"piece": "^frame", "finish": "own", "color": "#1e2023", "roughness": 0.45},
+  {"piece": "^plate", "finish": "own", "color": "#54705f", "roughness": 0.55},
+  {"piece": "^strips|^lead", "finish": "own", "color": "#b86d42", "metalness": 1, "roughness": 0.28},
+  {"piece": "^switches|^chips", "material": "Black", "finish": "own", "color": "#141416", "roughness": 0.45},
+  {"piece": "^switches|^chips|^board", "material": "Metal", "finish": "own", "color": "#c6c8cc", "metalness": 1, "roughness": 0.3},
+  {"piece": "^board", "material": "Green", "finish": "own", "color": "#0b4422", "roughness": 0.3}
+ ],
+ "matter": [
+  {"piece": "^cell", "material": "Violet", "kind": "battery"},
+  {"piece": "^cell", "if": "metal", "kind": "nickel"},
+  {"piece": "^cell", "kind": "paper"},
+  {"piece": "^strips|^lead", "kind": "copper"},
+  {"piece": "^switches|^chips", "if": "!metal", "kind": "soc"},
+  {"piece": "^switches|^chips|^board", "if": "metal", "kind": "solder"},
+  {"piece": "^board", "kind": "board"},
+  {"piece": "^plate", "kind": "plastic"},
+  {"kind": "abs"}
+ ]
+}
