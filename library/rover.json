@@ -158,6 +158,7 @@
  },
  "look": [
   {"piece": "^tyre", "finish": "own", "roughness": 1.6},
+  {"piece": "^camera_glass", "finish": "glass", "color": "#cfe0ea"},
   {"piece": "^board$", "material": "material_34", "finish": "own", "color": "#17365f", "roughness": 0.6},
   {"piece": "^board_chips", "material": "material_34", "finish": "own", "color": "#141518", "roughness": 0.6},
   {"piece": "^board_sockets", "material": "material_34", "finish": "own", "color": "#1b1c20", "roughness": 0.8},

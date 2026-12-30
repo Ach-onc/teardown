@@ -25,10 +25,24 @@ const KINDS = {
   gloss: [{ metalness: .25, roughness: .3, clearcoat: 1, clearcoatRoughness: .12, specularIntensity: 1 }, 1, .035, .6],
   print: [{ metalness: 0, roughness: .36, clearcoat: .45, clearcoatRoughness: .3, specularIntensity: 1 }, 1, .055, .5], steel: [{ metalness: 1, roughness: .24, clearcoat: 0 }, 2, .006, .7], rubber: [{ metalness: 0, roughness: .5, clearcoat: .12, clearcoatRoughness: .5, sheen: .5, sheenRoughness: .5, sheenColor: new THREE.Color('#9ad4e0') }, 3, .05, .4],
   lacquer: [{ metalness: 0, roughness: .42, clearcoat: .6, clearcoatRoughness: .035 }, 2, 0, .25], plastic: [{ metalness: 0, roughness: .34, clearcoat: .25, clearcoatRoughness: .25 }, 2, .008, .5], chrome: [{ metalness: 1, roughness: .1 }, 2, .002, .6], satin: [{ metalness: 0, roughness: .4, clearcoat: .5, clearcoatRoughness: .28 }, 2, .004, .4] };
-export function finish(old, look, k, axis) {
+export function finish(old, look, k, axis, long, wide) {
+  if (look.finish === 'wood') return wood(old, look, k, long, wide);
   if (look.finish === 'own') { const m = old.clone(); if (look.color) m.color.set(look.color); if (look.plain) m.map = m.normalMap = m.metalnessMap = m.roughnessMap = m.aoMap = null; for (const p of ['roughness', 'metalness', 'opacity', 'envMapIntensity']) if (look[p] != null) m[p] = look[p]; if (look.glow) { m.emissive.set(look.glow); m.emissiveIntensity = look.power ?? 1; } return m; }          // the model's own surface with a few values changed
   if (look.finish === 'glass') return new THREE.MeshPhysicalMaterial({ name: old.name, color: look.color || '#0a0d12', metalness: 0, roughness: look.roughness ?? .02, transparent: true, opacity: look.opacity ?? .4, depthWrite: false, specularIntensity: 1, ior: 1.7, iridescence: look.coat ?? .9, iridescenceIOR: 1.6, iridescenceThicknessMinimum: 220, iridescenceThicknessMaximum: 220, envMapIntensity: 1.6 });
   const [o, kind, amp, wear] = KINDS[look.finish], m = new THREE.MeshPhysicalMaterial({ ...o, name: old.name, color: look.color ? new THREE.Color(look.color) : old.color.clone(), map: look.plain ? null : old.map || null, normalMap: look.plain ? null : old.normalMap || null, side: old.side }); for (const p of ['roughness', 'metalness', 'clearcoat']) if (look[p] != null) m[p] = look[p]; return detail(m, kind, look.bump ?? amp, look.wear ?? wear, k, axis);
+}
+// polished wood: growth rings cut lengthwise, fine fibres, and planks of a given width (look.plank, 0 = one solid piece); look.grain = how close the rings are
+function wood(old, look, k, long, wide) {
+  const m = new THREE.MeshPhysicalMaterial({ name: old.name, color: look.color || '#6b3a1c', metalness: 0, roughness: look.roughness ?? .38, clearcoat: look.clearcoat ?? .7, clearcoatRoughness: .16, side: old.side });
+  m.onBeforeCompile = s => { Object.assign(s.uniforms, { uAx: { value: long }, uBx: { value: wide }, uK: { value: k }, uW: { value: new THREE.Vector2(look.plank ?? 0, look.grain ?? 1) } });
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vMm;uniform float uK;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvMm=position*uK;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n#define KIND 2\n${NOISE}\nuniform vec3 uBx;uniform vec2 uW;`).replace('#include <color_fragment>', `#include <color_fragment>
+      {vec3 p=vMm,up=cross(uAx,uBx);float W=uW.x>0.?uW.x:11.,l=dot(p,uAx),b=dot(p,uBx),id=uW.x>0.?floor(b/W):0.,h=dot(p,up),k1=fract(sin(id*12.99+1.)*437.5),k2=fract(sin(id*78.2+2.)*437.5),fw=length(fwidth(p));l+=id*17.3+k1*9.;vec3 q=vec3(b,h,0.)*uW.y;
+        vec2 z=vec2(uW.x>0.?(fract(b/W)-.35-.3*k1)*W:b-W*.2,h+W*(.12+.3*k2)+l*(.05+.06*k1)*(k2>.5?1.:-1.)+W*.35*(n3(vec3(l*.11,id*3.1,2.))-.5));      // every plank comes from its own place in the tree
+        float r=length(z)*uW.y*(1.1+.25*sin(length(z)*1.7))+.5*n3(vec3(z*.6,l*.08))+.16*n3(vec3(z*2.5,l*.3)),f=fract(r),ring=smoothstep(.1,.8,f)*(1.-smoothstep(.88,1.,f)),far=1.-smoothstep(.25,.9,fw*uW.y*1.3);ring=mix(.4,ring,far);
+        float fib=n3(vec3(q.xy*22.,l*.7))*.6+n3(vec3(q.xy*60.,l*1.7))*.4,near=1.-smoothstep(.02,.09,fw*uW.y);diffuseColor.rgb*=pow(mix(vec3(1.2,1.17,1.12),vec3(.6,.54,.5),ring),vec3(1.))*(1.+near*(fib-.5)*.7)*(.78+.44*k2);
+        if(uW.x>0.){float e=min(fract(b/uW.x),1.-fract(b/uW.x))*uW.x;diffuseColor.rgb*=1.-.85*(1.-smoothstep(.02,.02+max(.035,fw),e));}}`); };
+  m.customProgramCacheKey = () => 'wood'; return m;
 }
 // the directions a piece is thinnest and longest in, from its points
 export function shape(meshes) {

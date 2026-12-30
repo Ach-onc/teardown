@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { layers } from './apart.js';
 import { finish, shape } from './finish.js';
 import { quick } from './quick.js';
+import { lcd } from './lcd.js';
 // look.screen = [across, up]: lay the picture flat over the whole piece once and let it shine, for screens whose own picture is stretched
 function lay(m, [a, b]) {
   const g = m.geometry = m.geometry.clone(), P = g.attributes.position, get = { x: i => P.getX(i), y: i => P.getY(i), z: i => P.getZ(i) }, uv = new Float32Array(P.count * 2);
@@ -12,7 +13,7 @@ function lay(m, [a, b]) {
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 const loader = new GLTFLoader(), files = {};
 // each model sits in its own script file, so the page works straight from disk and only loads what you open
-const fetchModel = slug => files[slug] ??= new Promise((ok, no) => { const s = document.createElement('script'); s.src = `models/${slug}.js`; s.onload = () => { const t = window.GLB[slug], b = atob(t), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); delete window.GLB[slug]; ok(a.buffer); }; s.onerror = no; document.head.append(s); });
+const fetchModel = slug => files[slug] ??= new Promise((ok, no) => { const s = document.createElement('script'); s.src = `models/${slug}.js`; s.onload = () => { const t = window.GLB[slug], b = atob(t), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); delete window.GLB[slug]; new Response(new Blob([a]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer().then(ok, no); }; s.onerror = no; document.head.append(s); });
 // The iPhone's author animated it, so it plays that. Everything else is taken apart by apart.js in the same style.
 function played(root, clips, card) {
   const clip = clips.toSorted((a, b) => b.duration - a.duration)[0], mix = new THREE.AnimationMixer(root), act = mix.clipAction(clip); act.setLoop(THREE.LoopOnce); act.clampWhenFinished = true; act.play(); const a = card.closed ?? 0, b = card.open ?? clip.duration;
@@ -35,8 +36,8 @@ export async function loadReal(slug, card) {
   // leftovers the author forgot far away from the object would spoil the framing
   root.updateMatrixWorld(true); const at = meshes.map(m => new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3())), mid = k => at.map(c => c[k]).sort((x, y) => x - y)[at.length >> 1], C = new THREE.Vector3(mid('x'), mid('y'), mid('z')), far = at.map(c => c.distanceTo(C)), lim = far.toSorted((x, y) => x - y)[far.length * .9 | 0] * 1.5;
   if (card.tidy) meshes.slice().forEach((m, i) => { if (far[i] > lim) { m.removeFromParent(); meshes.splice(meshes.indexOf(m), 1); for (const [k, q] of parts) { q.meshes = q.meshes.filter(x => x !== m); q.raw = new Set(q.meshes.map(x => x.userData.raw)); if (!q.meshes.length) parts.delete(k); } } }); wrap.updateMatrixWorld(true); const list = [...parts.values()].sort((a, b) => a.order - b.order);
-  if (card.look) { const k = 24 / new THREE.Box3().setFromObject(wrap).getBoundingSphere(new THREE.Sphere()).radius; for (const m of meshes) { const look = card.look.find(l => (!l.material || new RegExp(l.material).test(m.material.name)) && (!l.piece || new RegExp(l.piece).test(m.userData.raw))); if (!look) continue; const w = new THREE.Matrix3().setFromMatrix4(m.matrixWorld), ax = shape([m]).thin.applyMatrix3(w.clone().transpose()).normalize(); m.material = finish(m.material, look, k * m.matrixWorld.getMaxScaleOnAxis(), ax);
-    if (look.screen && m.material.map) lay(m, look.screen); } }
+  if (card.look) { const k = 24 / new THREE.Box3().setFromObject(wrap).getBoundingSphere(new THREE.Sphere()).radius; for (const m of meshes) { const look = card.look.find(l => (!l.material || new RegExp(l.material).test(m.material.name)) && (!l.piece || new RegExp(l.piece).test(m.userData.raw))); if (!look) continue; const w = new THREE.Matrix3().setFromMatrix4(m.matrixWorld), s = shape([m]), own = d => d.clone().applyMatrix3(w.clone().transpose()).normalize(); m.material = finish(m.material, look, k * m.matrixWorld.getMaxScaleOnAxis(), own(s.thin), own(s.long), own(new THREE.Vector3().crossVectors(s.long, s.thin)));
+    if (look.lcd) m.material.map = lcd(look.lcd, look.paper, look.ink); if (look.screen && m.material.map) lay(m, look.screen); } }
   meshes.forEach(quick);
   return { wrap, parts: list, pose: card.animated ? played(root, g.animations, card) : layers(meshes, card, m => list.find(p => p.meshes.includes(m)).name) };
 }
