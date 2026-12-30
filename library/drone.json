@@ -1,6 +1,7 @@
 {
  "file": "drone-uav",
  "title": "Drone",
+ "group": "robots",
  "summary": "Four motors that would flip over in a second without a computer. It corrects them hundreds of times every second.",
  "author": "T-FLEX CAD ST (Free)",
  "authorUrl": "https://sketchfab.com/3d-models/none-5a023c2f413445cbb255b6885b3998c3",
@@ -95,7 +96,7 @@
   {"match": "^camera_mount", "name": "Camera frame", "does": "Hangs below the body, so no propeller gets in the picture."},
   {"match": "^camera$", "name": "Camera", "does": "Sees what you cannot see from down here."}
  ],
- "back": ["#a9b7c4", "#36424f"],
+ "back": ["#aed0ea", "#44779c"],
  "view": [0.55, 0.5, 0.8],
  "apart": {
   "axis": "up",

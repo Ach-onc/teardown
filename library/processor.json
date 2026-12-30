@@ -1,6 +1,7 @@
 {
  "file": "cpu-i9",
  "title": "Processor",
+ "group": "parts",
  "summary": "An Intel Core i9. Under the metal lid sits one sliver of silicon with billions of switches.",
  "author": "Ivan Vakulko",
  "authorUrl": "https://sketchfab.com/3d-models/none-cdfe2dfc7b884f25964ada8b11dc535b",
@@ -24,7 +25,7 @@
   {"match": "^caps", "name": "Capacitors", "does": "Little power tanks. The chip can go from idle to full power in a billionth of a second, faster than any power supply can react."},
   {"match": "^pads", "name": "Contacts", "does": "1151 gold pads. Springs in the socket press against them."}
  ],
- "back": ["#7f9cc0", "#27384f"],
+ "back": ["#6f9fe8", "#1f4687"],
  "view": [0.45, 0.42, 0.8],
  "apart": {
   "axis": "up",

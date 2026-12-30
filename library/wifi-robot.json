@@ -1,6 +1,7 @@
 {
  "file": "esp-robot",
  "title": "Wi-Fi robot",
+ "group": "robots",
  "summary": "It streams video, you steer it from a web page, and it fits in your hand. The parts cost less than a game.",
  "author": "Max.K",
  "authorUrl": "https://sketchfab.com/3d-models/none-130dad6fa992467e808a5deb2a53d82f",
@@ -64,7 +65,7 @@
   {"match": "^screws", "name": "Screws", "does": "Four of them hold the two halves together."},
   {"match": "^body", "name": "Body", "does": "Everything sits in here. The tail slides over the floor in place of a third wheel."}
  ],
- "back": ["#93a7ad", "#28353b"],
+ "back": ["#7fbfb6", "#2a665f"],
  "view": [0.62, 0.42, 0.75],
  "apart": {
   "axis": "up",

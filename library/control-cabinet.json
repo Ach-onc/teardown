@@ -1,6 +1,7 @@
 {
  "file": "automation-panel",
  "title": "Control cabinet",
+ "group": "computers",
  "summary": "The computer that runs a factory. It has no screen and no keyboard, it just watches sensors and switches machines, day and night, for twenty years.",
  "author": "Denis Silva",
  "authorUrl": "https://sketchfab.com/3d-models/none-bee84d14ec3f43bc89645d4ba7c533d4",
@@ -63,7 +64,7 @@
   {"match": "^roof|^side|^plinth", "name": "Panels", "does": "Keep out dust and fingers."},
   {"match": "^frame", "name": "Frame", "does": "Bent steel, open at the front so you can see in."}
  ],
- "back": ["#7d8790", "#23282e"],
+ "back": ["#6d93c8", "#243f6b"],
  "view": [-0.24, 0.12, 0.96],
  "apart": {
   "axis": "front",

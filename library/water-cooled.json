@@ -1,6 +1,7 @@
 {
  "file": "pc-desk",
  "title": "Water-cooled PC",
+ "group": "computers",
  "summary": "A gaming PC laid out flat in a tray. The heat is not blown away inside, it leaves with the coolant and comes out at the radiator.",
  "author": "rossrobotics",
  "authorUrl": "https://sketchfab.com/3d-models/none-9f38227c33a2440eb80e89b1cae9c955",
@@ -63,7 +64,7 @@
   {"match": "^board", "name": "Motherboard", "does": "Connects all of it."},
   {"match": "^tray|^walls", "name": "Tray", "does": "Everything is screwed onto this."}
  ],
- "back": ["#8b9096", "#2a2e34"],
+ "back": ["#a9c6e0", "#3d6285"],
  "view": [-0.4, 0.75, 0.6],
  "apart": {
   "axis": "up",

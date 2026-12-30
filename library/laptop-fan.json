@@ -1,6 +1,7 @@
 {
  "file": "laptop-fan",
  "title": "Laptop fan",
+ "group": "parts",
  "summary": "The thing you hear when a game starts. It sucks air in through the middle and throws it out of the side.",
  "author": "Guy in a Poncho",
  "authorUrl": "https://sketchfab.com/3d-models/none-0796a914f76944f8bb443dce83dc0c8a",
@@ -34,7 +35,7 @@
   {"match": "^frame", "name": "Frame", "does": "Shaped like a snail shell. It gets wider towards the exit, so the air speeds up smoothly."},
   {"match": "^base", "name": "Base plate", "does": "Carries the motor. More air comes in from below."}
  ],
- "back": ["#b3a08c", "#3a3532"],
+ "back": ["#6b99d0", "#234770"],
  "view": [0.5, 0.6, 0.8],
  "apart": {
   "axis": "up",

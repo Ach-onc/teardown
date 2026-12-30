@@ -1,6 +1,7 @@
 {
  "file": "skyminer",
  "title": "Mini data centre",
+ "group": "computers",
  "summary": "Eight small computers in one cube, joined by a network of their own. The giant halls behind Google and YouTube are the same thing, many thousands of times over.",
  "author": "Vadim Fedenko",
  "authorUrl": "https://sketchfab.com/3d-models/none-6d1ecf8d37774da5898463f5ec0f2b5d",
@@ -64,7 +65,7 @@
   {"match": "^frame_back", "name": "Back frame", "does": "Bolted on with nuts that slide inside the grooves."},
   {"match": "^frame$", "name": "Frame", "does": "The same beams that robots and factory machines are built from."}
  ],
- "back": ["#8f979c", "#2f3438"],
+ "back": ["#e09a62", "#7a3d1a"],
  "view": [-0.5, 0.35, 0.8],
  "apart": {
   "axis": "front",

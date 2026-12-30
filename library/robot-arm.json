@@ -1,6 +1,7 @@
 {
  "file": "robot-arm",
  "title": "Robot arm",
+ "group": "robots",
  "summary": "People teach this arm by hand, then an AI copies them. Anyone can print one: every part is free to download.",
  "author": "The Robot Studio",
  "authorUrl": "https://github.com/TheRobotStudio/SO-ARM100",
@@ -40,7 +41,7 @@
   {"match": "^motor._motor", "name": "Electric motor", "does": "Spins fast and weak. The gears make it slow and strong."},
   {"match": "^motor._board", "name": "Motor board", "does": "A small computer: it compares the angle it has with the angle it should have, and corrects."}
  ],
- "back": ["#8d9298", "#2b2f35"],
+ "back": ["#5f90e6", "#1c3a86"],
  "view": [0.55, 0.32, 0.8],
  "apart": {
   "axis": "up",

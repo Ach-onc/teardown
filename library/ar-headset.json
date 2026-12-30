@@ -1,6 +1,7 @@
 {
  "file": "ar-headset",
  "title": "AR headset",
+ "group": "gadgets",
  "summary": "Shows computer pictures floating in the real room. Two curved half mirrors do it: you look through them and see the screens at the same time.",
  "author": "Leap Motion",
  "authorUrl": "https://github.com/leapmotion/ProjectNorthStar",
@@ -57,7 +58,7 @@
   {"match": "^bolt", "name": "Hinge bolts", "does": "The visor swings around these."},
   {"match": "^screw", "name": "Screws", "does": "More than sixty of them."}
  ],
- "back": ["#a3a6ab", "#33363d"],
+ "back": ["#e08a5e", "#7d3219"],
  "view": [-0.62, 0.42, 0.78],
  "apart": {
   "axis": "up",

@@ -1,6 +1,7 @@
 {
  "file": "voodoo",
  "title": "3D card",
+ "group": "history",
  "summary": "The 3dfx Voodoo from 1996. Before it, games were flat and blocky. This card is why graphics cards exist.",
  "author": "Хлюпич",
  "authorUrl": "https://sketchfab.com/3d-models/none-809264c79923462a82dbc8ec70fe1624",
@@ -67,7 +68,7 @@
   {"match": "^contacts", "name": "Contacts", "does": "Gold, because gold never rusts. They slide into the PCI slot, and everything the card draws comes in through them."},
   {"match": "^board", "name": "Circuit board", "does": "Copper wiring under green lacquer, on a sheet of glass fibre and glue."}
  ],
- "back": ["#a9998d", "#352b33"],
+ "back": ["#e08472", "#75302c"],
  "view": [-0.5, 0.3, 0.85],
  "apart": {
   "axis": "front",

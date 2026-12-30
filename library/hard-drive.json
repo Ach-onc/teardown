@@ -2,6 +2,8 @@
  "order": 35,
  "file": "hdd",
  "title": "Hard drive",
+ "group": "parts",
+ "star": true,
  "summary": "A 3.5 inch drive with four disks, shown without its lid. The bits are tiny magnets, laid down in rings.",
  "author": "Nadya Sarieva",
  "authorUrl": "https://sketchfab.com/3d-models/none-66abd679b8934298ba8af35db56d8106",
@@ -42,7 +44,7 @@
   {"match": "^corner", "name": "Parking ramp", "does": "When the power goes off, the heads climb up here so they never land on the disks."},
   {"match": "^case", "name": "Case", "does": "Cast aluminium. Inside, the air has to stay cleaner than in an operating theatre."}
  ],
- "back": ["#8fb0b8", "#3c5a66"],
+ "back": ["#cc677e", "#661c30"],
  "view": [-0.3, 0.75, 0.75],
  "apart": {
   "axis": "up",

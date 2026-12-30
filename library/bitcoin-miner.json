@@ -1,6 +1,7 @@
 {
  "file": "bitcoin-miner",
  "title": "Bitcoin miner",
+ "group": "computers",
  "summary": "One chip that guesses numbers, a trillion times a second. One guess in the whole world wins, about every ten minutes.",
  "author": "Bitaxe community",
  "authorUrl": "https://github.com/bitaxeorg/bitaxeGamma",
@@ -37,7 +38,7 @@
   {"match": "^legs", "name": "Brass legs", "does": "Air has to get under it too."},
   {"match": "^leg_screws", "name": "Leg screws", "does": "One in every corner."}
  ],
- "back": ["#8f8a80", "#2b2c31"],
+ "back": ["#5fb08c", "#17543f"],
  "view": [0.5, 0.62, 0.75],
  "apart": {
   "axis": "up",

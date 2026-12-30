@@ -13,8 +13,8 @@ with sync_playwright() as p:
     def bar(x): s = pg.locator('#x').bounding_box(); at = float(pg.input_value('#x')); y = s['y'] + s['height'] / 2; pg.mouse.move(s['x'] + 8 + at * (s['width'] - 16), y); pg.mouse.down(); pg.mouse.move(s['x'] + 8 + x * (s['width'] - 16), y, steps=10); pg.mouse.up(); calm()
     # places on the screen where a part is, as far from the middle as possible
     spots = lambda: pg.evaluate('''() => { const r = T.v.r.domElement.getBoundingClientRect(), a = []; for (const n of [1, 3]) { if (a.length > 1) break; for (let i = 1; i < 15 * n; i++) for (let j = 1; j < 10 * n; j++) { const x = Math.round(r.left + r.width * i / 15 / n), y = Math.round(r.top + r.height * j / 11.5 / n), h = T.under(x, y); if (h) a.push([x, y, h[0], h[1], Math.hypot(x - r.left - r.width / 2, y - r.top - r.height / 2)]); } } a.sort((p, q) => q[4] - p[4]); return [a[0], a[a.length >> 1]].filter(Boolean); }''')
-    for k in sys.argv[1:] or pg.eval_on_selector_all('#pick option', 'o=>o.map(x=>x.value)'):
-        t0 = time.time(); pg.evaluate('k=>T.load(k)', k); calm(); off = []; back = []; fit = []; turned = []; zoomed = []
+    for k in sys.argv[1:] or pg.evaluate('Object.keys(LIBRARY)'):
+        t0 = time.time(); pg.evaluate('k=>T.visit(k)', k); calm(); off = []; back = []; fit = []; turned = []; zoomed = []
         for x, dx, dy in ((0, 0, 0), (.5, 260, 60), (1, -420, -40)):
             pg.evaluate('x=>T.set(x)', x); turn(dx, dy) if dx else None
             for n in (0, -1):
@@ -30,7 +30,7 @@ with sync_playwright() as p:
         # click a part, do not move the mouse, zoom: goes for that part. Then the bar: everything fits and the part stays chosen
         pg.evaluate('T.set(1)'); calm(); q = spots()[0]; pg.mouse.click(q[0], q[1]); calm(); z = pg.evaluate('T.state()'); wheel(-3); y = pg.evaluate('T.state()'); ok(f'{k}: after a click, zoom goes for that part', y['sel'] and math.dist(y['target'], y['centre']) < .05 and y['dist'] < z['dist'], str(y['sel']))
         bar(.4); y = pg.evaluate('T.state()'); e = pg.evaluate('T.edge()'); ok(f'{k}: the bar with a part chosen fits everything too', e < 1 and y['sel'] is not None, f'{e:.2f} {y["sel"]}')
-        pg.click('#list button.on'); calm(); q = spots()[0]; pg.mouse.move(q[0], q[1]); wheel(-4); s = pg.evaluate('p=>T.screen(p)', q[2]); e = math.hypot(s[0] - q[0], s[1] - q[1]); wheel(8); ok(f'{k}: cursor zoom on a part on its own', e < 3 and pg.evaluate('T.edge()') < 1, f'{e:.1f} px'); pg.keyboard.press('Escape'); calm(); pg.keyboard.press('Escape'); calm()
+        pg.click('#names'); pg.wait_for_timeout(500); pg.click('#list button.on'); pg.click('#names'); pg.wait_for_timeout(500); calm(); q = spots()[0]; pg.mouse.move(q[0], q[1]); wheel(-4); s = pg.evaluate('p=>T.screen(p)', q[2]); e = math.hypot(s[0] - q[0], s[1] - q[1]); wheel(8); ok(f'{k}: cursor zoom on a part on its own', e < 3 and pg.evaluate('T.edge()') < 1, f'{e:.1f} px'); pg.keyboard.press('Escape'); calm(); pg.keyboard.press('Escape'); calm()
         # nothing may jump: the biggest change of distance between two frames while the bar moves with the view zoomed in
         q = spots()[0]; pg.mouse.move(q[0], q[1]); wheel(-6); pg.evaluate("() => { window.J = []; let l = T.state().dist; const f = () => { const d = T.state().dist; J.push(Math.max(d / l, l / d)); l = d; window.J.length < 400 && requestAnimationFrame(f); }; f(); }"); bar(.9); j = pg.evaluate('Math.max(...J)'); ok(f'{k}: the camera glides, no jumps', j < 1.25, f'biggest step {(j - 1) * 100:.0f}%, {time.time() - t0:.0f} s')
         # from the whole view, quickly all the way open and shut again: parts may not leave the picture on the way

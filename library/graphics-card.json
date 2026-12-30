@@ -1,6 +1,8 @@
 {
  "file": "rtx3080",
  "title": "Graphics card",
+ "group": "parts",
+ "star": true,
  "summary": "An RTX 3080. One chip with 28 billion switches, and a very large machine for keeping it cool.",
  "author": "_surovic_",
  "authorUrl": "https://sketchfab.com/3d-models/none-8b947ee1bf7a4e3d8ffa1c24893ac160",
@@ -23,7 +25,7 @@
   {"match": "^motherboard", "name": "Circuit board", "does": "The chip sits in the middle with its memory around it."},
   {"match": "^body", "name": "Frame", "does": "Cast aluminium. It is also part of the cooling."}
  ],
- "back": ["#9aa7a0", "#3c4a45"],
+ "back": ["#7fbf9a", "#26604a"],
  "view": [0.45, 0.4, 0.9],
  "apart": {
   "axis": "front",

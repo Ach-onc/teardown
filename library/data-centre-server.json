@@ -1,6 +1,8 @@
 {
  "file": "data-centre-server",
  "title": "Data centre server",
+ "group": "computers",
+ "star": true,
  "summary": "The server Facebook designed for itself in 2011, then gave away. No lid, no paint, no logo: nothing in it that does not do work.",
  "author": "Open Compute Project",
  "authorUrl": "https://github.com/facebookarchive/opencompute",
@@ -75,7 +77,7 @@
   {"match": "^board_posts", "name": "Board posts", "does": "The board snaps onto them."},
   {"match": "^case$", "name": "Case", "does": "Bare zinc plated steel, 1.2 millimetres thick."}
  ],
- "back": ["#8b8f93", "#26282c"],
+ "back": ["#4fa3b5", "#15505f"],
  "view": [0.62, 0.7, 0.62],
  "apart": {
   "axis": "up",

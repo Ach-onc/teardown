@@ -1,6 +1,7 @@
 {
  "file": "apollo-computer",
  "title": "Apollo computer",
+ "group": "history",
  "summary": "It flew people to the Moon in 1969, with less memory than a single photo takes up today.",
  "author": "billybobcorncob",
  "authorUrl": "https://sketchfab.com/3d-models/none-17dd8ff638da4b18b607d2a6184f2a69",
@@ -35,7 +36,7 @@
   {"match": "^keypad", "name": "Keypad and display", "does": "The astronauts typed a verb and a noun. Verb 06, noun 62 meant: show me the speed and the height."},
   {"match": "^sample", "name": "One module", "does": "Taken out and laid in front, so you can see the chips. There are about 2,800 in the whole computer, and nearly all of them do the same tiny job: a NOR gate."}
  ],
- "back": ["#7f8fa6", "#1c2431"],
+ "back": ["#7a98d8", "#223874"],
  "view": [0.45, 0.5, 0.8],
  "apart": {
   "axis": "up",

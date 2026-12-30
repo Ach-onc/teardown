@@ -1,6 +1,7 @@
 {
  "file": "mouse",
  "title": "Mouse",
+ "group": "gadgets",
  "summary": "It takes thousands of photos of your desk every second, and works out how far you moved by comparing them.",
  "author": "Ploopy",
  "authorUrl": "https://github.com/ploopyco/mouse",
@@ -35,7 +36,7 @@
   {"match": "^feet", "name": "Feet", "does": "Teflon, the same slippery stuff as in a frying pan."},
   {"match": "^screws", "name": "Screws", "does": "These two hold the board and both frames."}
  ],
- "back": ["#8f8a80", "#2c2a28"],
+ "back": ["#e6b452", "#86571a"],
  "view": [-0.55, 0.5, -0.75],
  "apart": {
   "axis": "up",

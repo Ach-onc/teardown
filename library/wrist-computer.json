@@ -1,6 +1,7 @@
 {
  "file": "vintage-clock",
  "title": "Wrist computer",
+ "group": "gadgets",
  "summary": "A clock somebody designed at home, circuit board and all. It runs on one AA battery.",
  "author": "Marcin.Kwiatkowski",
  "authorUrl": "https://sketchfab.com/3d-models/none-bdd5fcb2f7fb496a8fc46b289cfee24d",
@@ -65,7 +66,7 @@
   {"match": "^copper", "name": "Copper", "does": "The wiring. It starts as a full sheet, and everything that is not a wire gets etched away."},
   {"match": "^core", "name": "Core", "does": "Glass cloth in hard glue. The holes are lined with copper to connect the two sides."}
  ],
- "back": ["#7d9298", "#20292d"],
+ "back": ["#a3c4e6", "#3d6a96"],
  "view": [0.62, 0.32, 0.72],
  "apart": {
   "axis": "front",

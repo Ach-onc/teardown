@@ -1,6 +1,7 @@
 {
  "order": 10,
  "title": "iPhone 12",
+ "group": "computers",
  "summary": "Every layer of the phone, down to the screws. Rebuilt from repair photos, so small details can differ.",
  "name": "_mat_.*$",
  "author": "Peter_D",

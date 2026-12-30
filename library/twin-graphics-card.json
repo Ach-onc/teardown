@@ -1,6 +1,7 @@
 {
  "file": "gtx690",
  "title": "Twin graphics card",
+ "group": "parts",
  "summary": "A GTX 690 with its cooler off. Two complete graphics cards squeezed onto one board, for people who wanted the fastest thing money could buy.",
  "author": "Sin Red",
  "authorUrl": "https://sketchfab.com/3d-models/none-66f275db55764a8785e9735ebe684a07",
@@ -96,7 +97,7 @@
   {"match": "^small", "name": "Small parts", "does": "Hundreds of capacitors and resistors, some smaller than a grain of salt."},
   {"match": "^board", "name": "Circuit board", "does": "Black lacquer over a sandwich of copper layers."}
  ],
- "back": ["#a7a39b", "#3b3a3c"],
+ "back": ["#e0a0b6", "#7d3a56"],
  "view": [-0.42, 0.28, 0.88],
  "apart": {
   "axis": "front",

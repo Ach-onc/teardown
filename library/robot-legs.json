@@ -1,6 +1,8 @@
 {
  "file": "robot-legs",
  "title": "Walking robot",
+ "group": "robots",
+ "star": true,
  "summary": "A research robot from New York University and the Max Planck Institute. Two legs, six motors, and it has to catch itself all the time or it falls over.",
  "author": "Open Dynamic Robot Initiative",
  "authorUrl": "https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware",
@@ -47,7 +49,7 @@
   {"match": "^body_bearings", "name": "Hip bearings", "does": "The hips turn in them."},
   {"match": "^body_screws", "name": "Body screws", "does": "Plain metric screws, any workshop has them."}
  ],
- "back": ["#a7a49c", "#2b2a2a"],
+ "back": ["#8fc6b6", "#2f6a5c"],
  "view": [0.55, 0.28, 1],
  "apart": {
   "axis": "up",

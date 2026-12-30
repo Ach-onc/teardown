@@ -1,6 +1,7 @@
 {
  "file": "battery-pack",
  "title": "Battery pack",
+ "group": "parts",
  "summary": "Six round cells and a small board that watches over them. Laptops, scooters and power tools all have one of these inside.",
  "author": "diygoodies",
  "authorUrl": "https://sketchfab.com/3d-models/none-8da91806d89b4510aea52c28d402f359",
@@ -39,7 +40,7 @@
   {"match": "^plate", "name": "Insulation", "does": "Keeps the metal of one cell away from the next."},
   {"match": "^frame", "name": "Frame", "does": "Holds the cells a little apart, so the heat can get out."}
  ],
- "back": ["#b7a58c", "#3b3229"],
+ "back": ["#efbe58", "#8f5c1a"],
  "view": [0.6, 0.42, 0.8],
  "apart": {
   "axis": "up",

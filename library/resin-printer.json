@@ -1,6 +1,7 @@
 {
  "file": "resin-printer",
  "title": "Resin printer",
+ "group": "gadgets",
  "summary": "Builds things out of liquid. Every layer is one flash of light that turns the resin hard.",
  "author": "YouniqueĪdeaStudio",
  "authorUrl": "https://sketchfab.com/3d-models/none-b77b9c1c4c1b4a35a867beebeac5de60",
@@ -83,7 +84,7 @@
   {"match": "^bolts", "name": "Bolts", "does": "They hold the case together."},
   {"match": "^base", "name": "Base", "does": "The electronics and the lamp live in here."}
  ],
- "back": ["#8d9ba3", "#252b31"],
+ "back": ["#5fb0c4", "#1a5264"],
  "view": [0.62, 0.32, 0.8],
  "apart": {
   "axis": "up",

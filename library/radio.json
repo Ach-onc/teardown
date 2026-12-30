@@ -1,6 +1,7 @@
 {
  "file": "qcx-radio",
  "title": "Morse radio",
+ "group": "gadgets",
  "summary": "A radio you solder together yourself. With 5 watts it can send Morse code to other continents, and a tiny computer runs it.",
  "author": "diygoodies",
  "authorUrl": "https://sketchfab.com/3d-models/none-247cf7adfb2043a39003d56a0f7cba3c",
@@ -92,7 +93,7 @@
   {"match": "^feet", "name": "Feet", "does": "Keep the solder side off the table."},
   {"match": "^board$", "name": "Circuit board", "does": "The white print tells you where every part goes."}
  ],
- "back": ["#8b8f86", "#2c302c"],
+ "back": ["#e0ac68", "#7f4d24"],
  "view": [-0.45, 0.7, 0.8],
  "apart": {
   "axis": "up",

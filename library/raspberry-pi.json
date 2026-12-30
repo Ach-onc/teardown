@@ -1,6 +1,7 @@
 {
  "file": "pi-cm4",
  "title": "Raspberry Pi",
+ "group": "computers",
  "summary": "A whole computer on a card, the same one as in the Raspberry Pi 4. Factories build it into their machines.",
  "author": "Vacui",
  "authorUrl": "https://sketchfab.com/3d-models/none-272a7060c84a430ba494b325f56d80f1",
@@ -42,7 +43,7 @@
   {"match": "^small", "name": "Small parts", "does": "Most are capacitors, sitting as close to the chips as they can get. They catch every dip in the power."},
   {"match": "^board", "name": "Circuit board", "does": "Several layers of copper with glass fibre between them."}
  ],
- "back": ["#9fb0a4", "#2f4038"],
+ "back": ["#e06f8e", "#7d1d40"],
  "view": [0.4, 0.6, 0.75],
  "apart": {
   "axis": "up",

@@ -1,6 +1,7 @@
 {
  "file": "ssd-anim",
  "title": "SSD",
+ "group": "parts",
  "summary": "Storage without moving parts. Your files are electrons, stuck in towers of silicon.",
  "author": "isnainul",
  "authorUrl": "https://sketchfab.com/3d-models/none-ad215e54c381456895e21db5062f8714",
@@ -33,7 +34,7 @@
   {"match": "^board", "name": "Circuit board", "does": "Connects the controller to every storage chip at the same time. That is a big part of the speed."},
   {"match": "^case", "name": "Case", "does": "The other half of the box."}
  ],
- "back": ["#7fa7b5", "#2b4552"],
+ "back": ["#5fbcd2", "#19606f"],
  "view": [-0.6, 0.45, 0.75],
  "apart": {
   "axis": "up",

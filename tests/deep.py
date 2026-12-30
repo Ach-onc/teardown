@@ -6,8 +6,8 @@ from playwright.sync_api import sync_playwright
 R = pathlib.Path(__file__).resolve().parent.parent; what = sys.argv[1] if len(sys.argv) > 1 else 'all'; bad = []
 def ok(n, c, d=''): print('PASS' if c else 'FAIL', n, d); c or bad.append(n)
 with sync_playwright() as p:
-    b = p.chromium.launch(channel='chrome', headless=True, args=['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--force_high_performance_gpu']); pg = b.new_page(viewport={'width': 1600, 'height': 900}); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:300])); pg.on('console', lambda m: m.type == 'error' and errs.append(m.text[:300]))
-    pg.goto((R / 'dist/index.html').as_uri(), timeout=60000); ready = "window.T&&document.querySelector('#wait').hidden"; pg.wait_for_function(ready); pg.evaluate("T.load('iphone-12')"); pg.wait_for_function(ready + "&&document.querySelector('#pick').value=='iphone-12'", timeout=60000); pg.wait_for_timeout(500)
+    b = p.chromium.launch(channel='chrome', headless=True, args=['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--force_high_performance_gpu']); pg = b.new_page(viewport={'width': 1310, 'height': 900}); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:300])); pg.on('console', lambda m: m.type == 'error' and errs.append(m.text[:300]))
+    pg.goto((R / 'dist/index.html').as_uri(), timeout=60000); ready = "window.T&&document.querySelector('#wait').hidden"; pg.wait_for_function(ready); pg.evaluate("T.visit('iphone-12')"); pg.wait_for_function(ready + "&&T.slug()=='iphone-12'", timeout=60000); pg.wait_for_timeout(500)
     deep = lambda: pg.evaluate('T.deep()'); state = lambda: pg.evaluate('T.state()'); shot = lambda: Image.open(io.BytesIO(pg.screenshot(type='jpeg', quality=85))).convert('RGB').crop((0, 0, 1310, 900))
     def scroll(dy, n=1, gap=40):
         for _ in range(n): pg.mouse.wheel(0, dy); pg.wait_for_timeout(gap)
@@ -40,15 +40,15 @@ with sync_playwright() as p:
         for dx, dy in ((-500, 0), (900, 0), (0, 380), (0, -700)):
             pg.mouse.move(655, 450); pg.mouse.down(); pg.mouse.move(655 + dx, 450 + dy, steps=12); pg.mouse.up(); pg.wait_for_timeout(500)
         tilt = pg.evaluate('T.v.cam.position.clone().sub(T.grain.P).normalize().dot(T.grain.n)'); ok('turning never goes under the surface', tilt > .5, f'{tilt:.2f}'); q = pg.evaluate('T.screen(T.grain.P.toArray())'); ok('and the spot stays in the picture', 0 < q[0] < 1310 and 0 < q[1] < 900, [round(x) for x in q])
-        pg.set_viewport_size({'width': 1300, 'height': 800}); pg.wait_for_timeout(500); ok('resizing the window keeps the zoom', deep() is not None); pg.set_viewport_size({'width': 1600, 'height': 900}); pg.wait_for_timeout(300); pg.mouse.click(655, 450); pg.wait_for_timeout(200); ok('a click does not pick a part in there', state()['sel'] is None)
+        pg.set_viewport_size({'width': 1010, 'height': 800}); pg.wait_for_timeout(500); ok('resizing the window keeps the zoom', deep() is not None); pg.set_viewport_size({'width': 1310, 'height': 900}); pg.wait_for_timeout(300); pg.mouse.click(655, 450); pg.wait_for_timeout(200); ok('a click does not pick a part in there', state()['sel'] is None)
         home(); n = pg.evaluate('T.parts().length'); ok('Escape goes back to the phone', n > 10 and deep() is None)
         # a part on its own
         pg.evaluate("T.choose('Battery')"); pg.wait_for_timeout(900); pg.evaluate("T.choose('Battery')"); pg.wait_for_timeout(1300); i = enter(655, 450); d = deep(); ok('works on a part on its own', d is not None, d and d['kind'])
         if d: pg.evaluate('T.go(4)'); calm(); home() if deep() else None; ok('and comes back to that part', state()['alone'] is not None)
         pg.evaluate("T.back()"); pg.wait_for_timeout(900); pg.evaluate("T.set(1)"); pg.evaluate("T.look('left')"); pg.wait_for_timeout(300)
         # another model while zoomed in
-        enter(300, 320); ok('gets in when taken apart', deep() is not None); pg.evaluate("T.load('hard-drive')"); pg.wait_for_function(ready + "&&document.querySelector('#pick').value=='hard-drive'", timeout=60000); pg.wait_for_timeout(400); ok('changing the model gets out cleanly', deep() is None and max(state()['box']) < 1.05)
-        pg.evaluate("T.load('iphone-12')"); pg.wait_for_function(ready + "&&document.querySelector('#pick').value=='iphone-12'", timeout=60000); pg.evaluate('T.set(1)'); pg.wait_for_timeout(300)
+        enter(300, 320); ok('gets in when taken apart', deep() is not None); pg.evaluate("T.visit('hard-drive')"); pg.wait_for_function(ready + "&&T.slug()=='hard-drive'", timeout=60000); pg.wait_for_timeout(400); ok('changing the model gets out cleanly', deep() is None and max(state()['box']) < 1.05)
+        pg.evaluate("T.visit('iphone-12')"); pg.wait_for_function(ready + "&&T.slug()=='iphone-12'", timeout=60000); pg.evaluate('T.set(1)'); pg.wait_for_timeout(300)
         # scrolling into the processor leads to the dive
         pg.evaluate("T.look('left')"); pg.wait_for_timeout(200); pg.evaluate("()=>{const v=T.v,c=[11.92,24.498,37.39]}"); s = pg.evaluate("(()=>{T.look([1,.05,.01]);return 0})()"); found = None
         for view in ('right', 'left', 'front', 'back'):

@@ -1,6 +1,7 @@
 {
  "file": "audio-player",
  "title": "Music player",
+ "group": "gadgets",
  "summary": "Made at home: a tiny computer with Wi-Fi, three keyboard switches and a speaker in a 3D printed case.",
  "author": "Max.K",
  "authorUrl": "https://sketchfab.com/3d-models/none-e600978761b144e380f5e9d8b943befa",
@@ -58,7 +59,7 @@
   {"match": "^bottom_shell", "name": "Case, bottom", "does": "The other half, with a handle."},
   {"match": ".", "name": "Small parts", "does": "Pins and bits of metal."}
  ],
- "back": ["#8fa0ad", "#33424d"],
+ "back": ["#5fabc0", "#1d5369"],
  "view": [-0.5, 0.45, 0.8],
  "apart": {
   "axis": "up",

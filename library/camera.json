@@ -1,6 +1,7 @@
 {
  "file": "pi-camera",
  "title": "Camera",
+ "group": "parts",
  "summary": "A Raspberry Pi camera, 25 mm wide. It is built the same way as the one in your phone.",
  "author": "F2A",
  "authorUrl": "https://sketchfab.com/3d-models/none-1bbd00ae9d334f52b1b8e5f11063f63c",
@@ -42,7 +43,7 @@
   {"match": "^small", "name": "Small parts", "does": "They smooth the power and keep the beat for the sensor."},
   {"match": "^board", "name": "Circuit board", "does": "Glass cloth and glue with copper wiring on both sides."}
  ],
- "back": ["#c98f8a", "#5b2f3a"],
+ "back": ["#e68a80", "#872f38"],
  "view": [0.55, 0.3, 0.9],
  "apart": {
   "axis": "front",

@@ -1,6 +1,7 @@
 {
  "file": "servo-blue",
  "title": "Servo motor",
+ "group": "robots",
  "summary": "The muscle of small robots. Tell it an angle, it goes there and holds on. The humanoid robot in this app has twenty of its big brothers.",
  "author": "oparaskos",
  "authorUrl": "https://sketchfab.com/3d-models/none-8399c04109964c2a89f9fee859adb115",
@@ -50,7 +51,7 @@
   {"match": "^case_bottom", "name": "Lower case", "does": "The cable leaves through a slot in its side."},
   {"match": "^screws", "name": "Screws", "does": "Two long ones hold all three layers together."}
  ],
- "back": ["#b8b0a6", "#39363c"],
+ "back": ["#efb86c", "#8f5526"],
  "view": [-0.5, 0.3, 0.85],
  "apart": {
   "axis": "up",

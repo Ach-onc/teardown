@@ -1,6 +1,7 @@
 {
  "file": "asrock-board",
  "title": "Mini PC",
+ "group": "computers",
  "summary": "A whole computer, 10 cm wide. Boards like this run shop screens, ticket machines and robots.",
  "author": "Joachim.Bornemann",
  "authorUrl": "https://sketchfab.com/3d-models/none-8f59d4a8e2fe43d292f5fc0e3ed2c2bc",
@@ -38,7 +39,7 @@
   {"match": "^ports", "name": "Ports", "does": "USB, network and screens, each in a metal shell that keeps radio noise out."},
   {"match": "^board", "name": "Circuit board", "does": "Several layers of copper wiring with glass cloth in between."}
  ],
- "back": ["#c9a56b", "#5a4632"],
+ "back": ["#ecb64c", "#8a5614"],
  "view": [-0.5, 0.55, 0.8],
  "apart": {
   "axis": "up",

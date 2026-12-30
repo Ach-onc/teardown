@@ -1,6 +1,7 @@
 {
  "file": "strix-x370",
  "title": "Motherboard",
+ "group": "parts",
  "summary": "The board that everything in a PC plugs into. Over 4,000 separate parts on this one.",
  "author": "MUSHROOM_BUILDS",
  "authorUrl": "https://sketchfab.com/3d-models/none-56bd8923fdf341fd8d81b717055a61dd",
@@ -75,7 +76,7 @@
   {"match": "^pcb", "name": "Circuit board", "does": "Several layers of copper wiring pressed into one board."},
   {"match": "^small_parts", "name": "Small parts", "does": "Thousands of resistors, capacitors and transistors, placed by a machine."}
  ],
- "back": ["#8c93a6", "#2b2f3d"],
+ "back": ["#dc6f64", "#7a2226"],
  "view": [-0.45, 0.75, 0.8],
  "apart": {
   "axis": "up",

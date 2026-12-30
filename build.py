@@ -18,6 +18,7 @@ def main():
     if len(jobs) > 1:
         with ProcessPoolExecutor(3) as ex: list(ex.map(write, jobs))
     elif jobs: write(jobs[0])
-    h = (R/'src/index.html').read_text('utf-8').replace('/*MODELS*/', json.dumps(L, ensure_ascii=False).replace('<', '\\u003c')).replace('/*WORKER*/', json.dumps(bundle('src/faceworker.js'))).replace('/*JS*/', bundle('src/main.js'))
+    css = (R/'src/site.css').read_text('utf-8').replace('/*FONT*/', base64.b64encode((R/'src/font.woff2').read_bytes()).decode())
+    h = (R/'src/index.html').read_text('utf-8').replace('/*CSS*/', css).replace('/*COUNT*/', str(len(L))).replace('/*MODELS*/', json.dumps(L, ensure_ascii=False).replace('<', '\\u003c')).replace('/*WORKER*/', json.dumps(bundle('src/faceworker.js'))).replace('/*JS*/', bundle('src/main.js'))
     (D/'index.html').write_text(h, 'utf-8'); print('built', {k: f"{(D/'models'/f'{k}.js').stat().st_size/1e6:.0f} MB" for k in L}, f"all {sum((D/'models'/f'{k}.js').stat().st_size for k in L)/1e6:.0f} MB")
 if __name__ == '__main__': main()

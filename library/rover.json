@@ -1,6 +1,7 @@
 {
  "file": "leo-rover",
  "title": "Rover",
+ "group": "robots",
  "summary": "A robot built to drive over rocks and sand, like the ones on Mars. Four motors, a camera and a Raspberry Pi.",
  "author": "Leo Rover",
  "authorUrl": "https://sketchfab.com/3d-models/none-3cfcacdab95345da843ad57d0b74b009",
@@ -114,7 +115,7 @@
   {"match": "^back_tray", "name": "Battery tray", "does": "Keeps the battery from sliding around."},
   {"match": "^battery", "name": "Battery", "does": "Lithium cells wrapped in blue film. Good for about four hours of driving."}
  ],
- "back": ["#a08f78", "#3b332b"],
+ "back": ["#e68a58", "#84381c"],
  "view": [-0.5, 0.4, 0.8],
  "apart": {
   "axis": "up",

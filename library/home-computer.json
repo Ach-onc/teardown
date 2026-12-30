@@ -1,6 +1,7 @@
 {
  "file": "zx-spectrum",
  "title": "Home computer",
+ "group": "history",
  "summary": "The ZX Spectrum from 1982. You plugged it into the TV, loaded games from a music cassette and learned to program on it.",
  "author": "MaaB",
  "authorUrl": "https://sketchfab.com/3d-models/none-a657d72420c44e0b8402179e6d061182",
@@ -104,7 +105,7 @@
   {"match": "^posts", "name": "Screw posts", "does": "They hold the two halves together."},
   {"match": "^bottom", "name": "Lower case", "does": "Four rubber feet, five screws, and you are in."}
  ],
- "back": ["#a79f93", "#2b2a2d"],
+ "back": ["#ee9678", "#8a3a26"],
  "view": [0.42, 0.62, 0.8],
  "apart": {
   "axis": "up",

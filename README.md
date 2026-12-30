@@ -63,6 +63,8 @@ What the files don't say is a guess or a standard size:
 
 Changes made to them: models that were one solid lump are cut into their real parts, blocky curves are rounder, some surfaces and colours are new, lighting is new, and so is the take-apart (except the iPhone's, whose author animated it). Where a chip lifts off a board that had a picture of that chip on it, solder pads are painted underneath.
 
+The page opens on a wall of tiles, one per device. Scroll to take the robot at the top apart, move the mouse across a tile to do the same to that device, and click it to go in. **Parts** at the top lists what is inside.
+
 Use the bar to take the model apart: the camera always pulls back so everything fits. Drag to turn it, and scroll to zoom in on whatever the cursor points at. Click a part to outline it and look around it. Click it again to see it on its own. Esc goes back.
 
 ## Go inside the chip
@@ -97,10 +99,15 @@ Scroll back out, or press Esc, to return. On the iPhone's processor it leads int
 | `src/dive.js` | the dive into the iPhone's chip: board, chip, wiring, switches and atoms, all built to scale, and the timeline that runs it |
 | `src/grain.js` | zoom in anywhere: one formula per material for its surface, and its atoms |
 | `src/chipface.js`, `src/faceworker.js` | draws the face of the chip, in the background |
-| `src/main.js`, `src/index.html` | the page |
+| `src/home.js` | the front page: the opening, the wall of tiles and the filters. It only shows photos, so the graphics card rests until you open a device |
+| `src/main.js`, `src/index.html`, `src/site.css` | the page with one device, and the looks of everything |
+| `src/word.json`, `word.py` | the shapes of the big stretching title, and the script that made them |
 | `prepare.py`, `src/prepare.js`, `src/smooth.js` | run once per new model: cuts it into real parts, rounds off blocky curves and saves `smooth.glb` next to the original |
 | `build.py` | puts it all in `dist/` |
-| `tests/use.py` | uses the page like a person |
+| `posters.py` | photographs every device in the real app for the front page. Run it after `build.py` when a device or the lighting changed, it only redoes what is out of date |
+| `tests/site.py` | uses the front page like a person: opening, tiles, filters, in and out of devices, small windows |
+| `tests/names.py` | checks on pictures that no name sits on top of its device |
+| `tests/use.py` | uses the page of a device like a person |
 | `tests/parts.py` | clicks every part of every model |
 | `tests/dive.py` | plays the dive, jumps around in it, turns into every corner and leaves again |
 | `tests/deep.py` | scrolls into the materials down to atoms, looks around and comes back out |
@@ -108,6 +115,7 @@ Scroll back out, or press Esc, to return. On the iPhone's processor it leads int
 | `tests/zoom.py` | zooms at the cursor and checks that everything always fits |
 
 The model files are not in git. `build.py` looks for them in `../downloads/teardown-models/<name>/model.glb`.
+The font is a trimmed copy of [Hubot Sans](https://github.com/github/hubot-sans) by GitHub, renamed as its licence asks, under the SIL Open Font License (`src/font-licence.txt`).
 On Windows, `Open teardown.bat` opens the page on the faster graphics card.
 
 `research.py`, `fix.py`, `label.py`, `src/build.js`, `src/kit.js`, `src/casing.js` and `models/` belong to the first version, where an AI designed the models. The page no longer uses them. Cards in `library/off/` are finished but not shown.

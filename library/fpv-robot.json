@@ -1,6 +1,7 @@
 {
  "file": "zerobot",
  "title": "FPV robot",
+ "group": "robots",
  "summary": "A robot on two wheels with a Raspberry Pi for a brain. You drive it from a web browser and see through its camera.",
  "author": "Max.K",
  "authorUrl": "https://sketchfab.com/3d-models/none-4c625d1aff004e889357951b01326083",
@@ -62,7 +63,7 @@
   {"match": "^socket", "name": "Charging port", "does": "Micro USB, like an old phone."},
   {"match": "^switch", "name": "Power switch", "does": "On and off."}
  ],
- "back": ["#8fa0a6", "#2e3a40"],
+ "back": ["#5fa6cc", "#1c4d6b"],
  "view": [-0.5, 0.4, 0.8],
  "apart": {
   "axis": "up",

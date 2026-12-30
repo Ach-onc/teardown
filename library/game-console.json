@@ -1,6 +1,7 @@
 {
  "file": "game-console",
  "title": "Game console",
+ "group": "gadgets",
  "summary": "One person designed this, and gave everything away: the board, the case and the software. The parts cost about 25 dollars.",
  "author": "kami4ka",
  "authorUrl": "https://github.com/kami4ka/F1GameStation-Handheld",
@@ -46,7 +47,7 @@
   {"match": "^screws", "name": "Screws", "does": "Four, and it is open."},
   {"match": "^nuts", "name": "Brass nuts", "does": "Melted into the plastic with a soldering iron, so the screws have metal to hold on to."}
  ],
- "back": ["#9a94a6", "#312d3b"],
+ "back": ["#9d86e0", "#3a2a78"],
  "view": [-0.42, 0.62, 0.75],
  "apart": {
   "axis": "up",

@@ -1,6 +1,7 @@
 {
  "file": "core-memory",
  "title": "Core memory",
+ "group": "history",
  "summary": "Memory from the 1960s. One iron ring holds one bit, and people threaded the wires by hand.",
  "author": "Хлюпич",
  "authorUrl": "https://sketchfab.com/3d-models/none-b1fa28e5cfb14a9985ee592fc59ce443",
@@ -26,7 +27,7 @@
   {"match": "^pins", "name": "Pins", "does": "Soldered to the next layer. Many of these were stacked up in one computer."},
   {"match": "^frame", "name": "Frame", "does": "Holds the wires tight so the rings float in the middle."}
  ],
- "back": ["#7fa39a", "#2c4540"],
+ "back": ["#4fb39c", "#165a4f"],
  "view": [-0.4, 0.8, 0.7],
  "apart": {
   "axis": "up",
@@ -47,5 +48,5 @@
   {"piece": "rings", "finish": "own", "roughness": 0.45},
   {"piece": "frame", "finish": "satin", "roughness": 0.5}
  ],
- "matter": [{"piece": "rings", "kind": "ferrite"}, {"piece": "wires|sense", "kind": "enamel"}, {"piece": "pins", "kind": "solder"}, {"kind": "plastic"}]
+ "matter": [{"piece": "rings", "kind": "core"}, {"piece": "wires|sense", "kind": "enamel"}, {"piece": "pins", "kind": "solder"}, {"kind": "plastic"}]
 }

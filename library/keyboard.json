@@ -1,6 +1,8 @@
 {
  "file": "keyboard-nzxt",
  "title": "Keyboard",
+ "group": "gadgets",
+ "star": true,
  "summary": "A mechanical keyboard. Every key has its own little switch with a spring inside.",
  "author": "BlackCube",
  "authorUrl": "https://sketchfab.com/3d-models/none-bcc7172169ac49e7bb7921de405e7a4c",
@@ -40,7 +42,7 @@
   {"match": "^feet", "name": "Rubber feet", "does": "They stop it from sliding away."},
   {"match": "^stand", "name": "Feet", "does": "Fold them out and the keyboard tilts."}
  ],
- "back": ["#8a8fb8", "#2f3152"],
+ "back": ["#9292e8", "#38358a"],
  "view": [-0.35, 0.75, 0.75],
  "apart": {
   "axis": "up",

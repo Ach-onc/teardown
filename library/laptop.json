@@ -1,6 +1,8 @@
 {
  "file": "laptop",
  "title": "Laptop",
+ "group": "computers",
+ "star": true,
  "summary": "An open laptop: the makers give away every drawing, down to the last screw. So this one is exact, with all 11,667 copper tracks.",
  "author": "MNT Research",
  "authorUrl": "https://source.mnt.re/reform/reform",
@@ -61,7 +63,7 @@
   {"match": "^buttons", "name": "Switches", "does": "Start-up switches and reset buttons for tinkerers."},
   {"match": "^small_parts", "name": "Small parts", "does": "Hundreds of resistors, capacitors and tiny switches."}
  ],
- "back": ["#8b9096", "#2a2e34"],
+ "back": ["#a9c4a4", "#456b52"],
  "view": [-0.55, 0.5, 0.75],
  "apart": {
   "axis": "up",

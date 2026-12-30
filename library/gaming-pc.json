@@ -1,6 +1,7 @@
 {
  "file": "gaming-pc",
  "title": "Gaming PC",
+ "group": "computers",
  "summary": "A big box, mostly for air. The computing happens in two chips the size of a coin.",
  "author": "Yolala3D | Y3D",
  "authorUrl": "https://sketchfab.com/3d-models/none-1a24273417534f69afa0f7c62b643ffc",
@@ -55,7 +56,7 @@
   {"match": "^shroud", "name": "Power supply cover", "does": "The power supply sits under here, a heavy box that turns the voltage from the wall into 12 volts. This model only has its label and its back."},
   {"match": "^case", "name": "Case", "does": "Steel sheet, folded and painted."}
  ],
- "back": ["#8d879f", "#2c2b40"],
+ "back": ["#b07fca", "#4a2766"],
  "view": [-0.72, 0.3, 0.62],
  "apart": {
   "axis": "up",

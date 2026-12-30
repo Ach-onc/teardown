@@ -1,6 +1,7 @@
 {
  "file": "humanoid",
  "title": "Humanoid robot",
+ "group": "robots",
  "summary": "Twenty small motors, one computer in its chest, and a lot of falling over before it learned to walk.",
  "author": "Interbotix",
  "authorUrl": "https://sketchfab.com/3d-models/none-28d2a6f8729d4d508820bcfd8f943bab",
@@ -72,7 +73,7 @@
   {"match": "^foot", "name": "Feet", "does": "Large and flat. Balance is easier that way."},
   {"match": "^frame", "name": "Chest frame", "does": "Four plates with posts in between."}
  ],
- "back": ["#a8a49c", "#2c2f35"],
+ "back": ["#8fbab4", "#2f5f5e"],
  "view": [0.5, 0.22, 0.85],
  "apart": {
   "axis": "up",

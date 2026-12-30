@@ -3,9 +3,9 @@ import pathlib, sys
 from playwright.sync_api import sync_playwright
 R = pathlib.Path(__file__).parent.parent; bad = 0
 with sync_playwright() as p:
-    b = p.chromium.launch(channel='chrome', headless=True, args=['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--force_high_performance_gpu']); pg = b.new_page(viewport={'width': 1300, 'height': 760}); pg.goto((R/'dist/index.html').as_uri(), timeout=60000); pg.wait_for_function("window.T&&document.querySelector('#wait').hidden", timeout=60000)
-    for k in sys.argv[1:] or pg.eval_on_selector_all('#pick option', 'o=>o.map(x=>x.value)'):
-        pg.evaluate('k=>T.load(k)', k)
+    b = p.chromium.launch(channel='chrome', headless=True, args=['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--force_high_performance_gpu']); pg = b.new_page(viewport={'width': 1010, 'height': 760}); pg.goto((R/'dist/index.html').as_uri(), timeout=60000); pg.wait_for_function("window.T&&document.querySelector('#wait').hidden", timeout=60000)
+    for k in sys.argv[1:] or pg.evaluate('Object.keys(LIBRARY)'):
+        pg.evaluate('k=>T.visit(k)', k)
         for t in (0, 1):
             pg.evaluate('t=>T.set(t)', t); pg.wait_for_timeout(500)
             r = pg.evaluate('''() => { const all = [], big = []; T.v.scene.traverse(m => { if (m.isMesh && Object.hasOwn(m, 'raycast')) big.push([m, m.raycast]); });

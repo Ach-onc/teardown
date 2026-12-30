@@ -1,6 +1,7 @@
 {
  "file": "cubesat-board",
  "title": "Satellite computer",
+ "group": "computers",
  "summary": "The brain of a satellite the size of a milk carton. Anyone can build it, and it has flown in space.",
  "author": "maholli",
  "authorUrl": "https://sketchfab.com/3d-models/none-5bcdb43cd8fa4c3ba0ff12f5ae45a838",
@@ -57,7 +58,7 @@
   {"match": "^small", "name": "Small parts", "does": "Resistors, capacitors and coils. They steady the power and protect the chips from each other."},
   {"match": "^board", "name": "Circuit board", "does": "Copper lines on both sides, under green lacquer. The empty pads are for your own experiments."}
  ],
- "back": ["#5a6a86", "#141a2b"],
+ "back": ["#6878cc", "#1f2968"],
  "view": [0.35, 0.62, 0.72],
  "apart": {
   "axis": "up",
