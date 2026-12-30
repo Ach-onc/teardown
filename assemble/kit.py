@@ -7,7 +7,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent.parent))
 import pcb
 import prepare
 
-DOWN = pathlib.Path(__file__).parent.parent.parent / 'downloads'
+DOWN = pathlib.Path(__file__).resolve().parents[2] / 'downloads'
+sys.path.append(str(DOWN / 'step-reader'))                      # mapbox_earcut, which fills outlines
 
 
 def move(P, N, rows, at):
@@ -274,8 +275,8 @@ def seats(part, thick=1.6):
         k = np.array([float(v) for v in pcb.get(m, 'scale')[0][1:]])
         a = [float(v) for v in pcb.get(m, 'rotate')[0][1:]]
         M = spin('z', -a[2]) @ spin('y', -a[1]) @ spin('x', -a[0]) @ np.diag(k)
-        if back:                                                # the other side of the board: turned over left to right
-            F = spin('z', r) @ spin('y', 180) if False else spin('y', 180) @ spin('z', -r)
+        if back:                                                # the other side of the board: tipped over, top edge towards you
+            F = spin('z', r) @ spin('x', 180)
             yield m[1], F @ M, F @ o + [x, -y, 0]
         else:
             F = spin('z', r)
@@ -301,8 +302,8 @@ def paint_board(model, board, step, faces, name, sides, move_by, part, edge='#8d
 
 class Marks:
     """Laser writing on top of chips: small dark labels, all in one picture."""
-    def __init__(self, cell=(320, 320), cols=8, rows=8):
-        self.im = Image.new('RGB', (cell[0] * cols, cell[1] * rows), (27, 28, 30))
+    def __init__(self, cell=(320, 320), cols=8, rows=8, ground=(27, 28, 30)):
+        self.im, self.ground = Image.new('RGB', (cell[0] * cols, cell[1] * rows), ground), ground
         self.cell, self.cols, self.rows, self.n = cell, cols, rows, 0
 
     def quad(self, lo, hi, z, words, tall=False, ink=(128, 130, 129)):
@@ -315,7 +316,7 @@ class Marks:
         w, h = (size[1], size[0]) if tall else size
         k = min(self.cell[0] / w, self.cell[1] / h) * .98
         W, H = round(w * k), round(h * k)
-        tag = Image.new('RGB', (W, H), (27, 28, 30))
+        tag = Image.new('RGB', (W, H), self.ground)
         d = ImageDraw.Draw(tag)
         px = min(H * .62 / len(words) / 1.15, W * .72 / max(1, max(len(s) for s in words)) / .56)
         f = ImageFont.truetype(pcb.FONT, max(8, int(px)))
@@ -549,3 +550,165 @@ def ribbon(path, x0, x1, thick=.12, soft=8):
     if np.dot(np.cross(t[1] - t[0], t[2] - t[0]), N[F[0][0]]) < 0:
         F = F[:, ::-1]
     return P, N, F, np.vstack(uv)
+
+
+def bare(B, thick=1.6, least=1.0):
+    """A board that only exists as a drawing: its outline, cut out, with real holes. Returns top, bottom (shape, picture place) and rim."""
+    import mapbox_earcut as earcut
+    runs = []
+    for q in B.tree[1:]:
+        if q[0] in ('gr_line', 'gr_arc') and pcb.get(q, 'layer', [''])[0] == 'Edge.Cuts':
+            a, b = (np.array(pcb.num(q, k)[:2]) for k in ('start', 'end'))
+            line = [a, b]
+            if q[0] == 'gr_arc':
+                m = np.array(pcb.num(q, 'mid')[:2])
+                M = 2 * np.array([m - a, b - a])
+                c = np.linalg.solve(M, [m @ m - a @ a, b @ b - a @ a])
+                r = np.linalg.norm(a - c)
+                u, v, w = (np.arctan2(*(p - c)[::-1]) for p in (a, m, b))
+                v, w = u + (v - u + np.pi) % (2 * np.pi) - np.pi, w
+                w = v + (w - v + np.pi) % (2 * np.pi) - np.pi
+                line = [c + r * np.array([np.cos(t), np.sin(t)]) for t in np.linspace(u, w, 17)]
+            runs.append(line)
+    edge = runs.pop(0)
+    while runs:                                                 # one stretch after the other
+        end = edge[-1]
+        i, back = min(((i, k) for i in range(len(runs)) for k in (0, 1)), key=lambda t: np.linalg.norm(runs[t[0]][-t[1]] - end))
+        line = runs.pop(i)
+        edge += (line[::-1] if back else line)[1:]
+    edge = np.array(edge[:-1]) * [1, -1]
+    if ((np.roll(edge[:, 0], -1) - edge[:, 0]) * (np.roll(edge[:, 1], -1) + edge[:, 1])).sum() > 0:
+        edge = edge[::-1]
+    rings, seen = [edge], []
+    for p in B.pads('F'):
+        if not p['hole'] or min(p['hole']) < least or any(np.hypot(p['x'] - x, p['y'] - y) < .3 for x, y in seen):
+            continue
+        seen.append((p['x'], p['y']))
+        w, h = (p['hole'] * 2)[:2]
+        r, t = min(w, h) / 2, np.linspace(0, 2 * np.pi, 41)[:-1]
+        q = np.c_[r * np.cos(t), r * np.sin(t)] + np.sign(np.c_[np.cos(t), np.sin(t)]) * [(w / 2 - r), (h / 2 - r)]
+        q = np.array([pcb.turn(*v, p['deg']) for v in q])
+        rings.append((q + [p['x'], p['y']]) * [1, -1])
+    V = np.vstack(rings)
+    tri = earcut.triangulate_float64(V, np.cumsum([len(r) for r in rings]).astype(np.uint32)).reshape(-1, 3)
+    u, v = V[tri[:, 1]] - V[tri[:, 0]], V[tri[:, 2]] - V[tri[:, 0]]
+    tri = np.where((u[:, 0] * v[:, 1] - u[:, 1] * v[:, 0] > 0)[:, None], tri, tri[:, ::-1])
+    x0, y0, x1, y1 = B.box
+    uv = np.c_[(V[:, 0] - x0) / (x1 - x0), (-V[:, 1] - y0) / (y1 - y0)]
+    up = np.tile([0, 0, 1.], (len(V), 1))
+    rim = []
+    for r in rings:
+        n = len(r)
+        i, j = np.arange(n), (np.arange(n) + 1) % n
+        rim.append((np.vstack([np.c_[r, np.full(n, thick)], np.c_[r, np.zeros(n)]]), np.r_[np.c_[i, i + n, j], np.c_[j, i + n, j + n]]))
+    return (np.c_[V, np.full(len(V), thick)], up, tri, uv), (np.c_[V, np.zeros(len(V))], -up, tri[:, ::-1], uv), rim
+
+
+def wire(path, r, n=14, bends=4):
+    """A round wire that follows a path, with soft bends."""
+    p = np.array(path, float)
+    for _ in range(bends):
+        q = [p[0]]
+        for a, b in zip(p, p[1:]):
+            q += [a * .75 + b * .25, a * .25 + b * .75]
+        p = np.array(q + [p[-1]])
+    d = np.gradient(p, axis=0)
+    d /= np.linalg.norm(d, axis=1)[:, None] + 1e-12
+    side = np.cross(d[0], [0, 0, 1] if abs(d[0][2]) < .9 else [1, 0, 0])
+    P, N, t = [], [], np.linspace(0, 2 * np.pi, n + 1)
+    for q, e in zip(p, d):
+        side = side - e * (side @ e)
+        side /= np.linalg.norm(side)
+        m = np.cos(t)[:, None] * side + np.sin(t)[:, None] * np.cross(e, side)
+        P.append(q + m * r), N.append(m)
+    k = np.arange((len(p) - 1) * (n + 1)).reshape(len(p) - 1, n + 1)[:, :-1].ravel()
+    F = np.r_[np.c_[k, k + n + 1, k + 1], np.c_[k + 1, k + n + 1, k + n + 2]]
+    P, N = np.vstack(P), np.vstack(N)
+    a, b, c = P[F[0]]
+    return P, N, F if np.cross(b - a, c - a) @ N[F[0][0]] > 0 else F[:, ::-1]
+
+
+def fan(size=40., deep=10., holes=32., blades=7, hub=.36):
+    """A square computer fan around the middle of the xy plane, standing on z = 0, blowing down. Returns {piece: [(P, N, F)]}."""
+    import mapbox_earcut as earcut
+    s, r, R = size / 2, size * .05, size * .475
+    t = np.linspace(0, 2 * np.pi, 145)[:-1]
+    c = np.c_[np.cos(t), np.sin(t)]
+    out = {'frame': [], 'rotor': [], 'label': []}
+
+    def slab(rings, z0, z1, lids=(1, 1)):
+        V = np.vstack(rings)
+        tri = earcut.triangulate_float64(V, np.cumsum([len(q) for q in rings]).astype(np.uint32)).reshape(-1, 3)
+        a, b = V[tri[:, 1]] - V[tri[:, 0]], V[tri[:, 2]] - V[tri[:, 0]]
+        tri = np.where((a[:, 0] * b[:, 1] - a[:, 1] * b[:, 0] > 0)[:, None], tri, tri[:, ::-1])
+        P, F, k = [], [], 0
+        for on, z, f in ((lids[1], z1, tri), (lids[0], z0, tri[:, ::-1])):
+            if on:
+                P.append(np.c_[V, np.full(len(V), z)]), F.append(f + k)
+                k += len(V)
+        for q in rings:
+            n = len(q)
+            i, j = np.arange(n) + k, (np.arange(n) + 1) % n + k
+            P.append(np.vstack([np.c_[q, np.full(n, z1)], np.c_[q, np.full(n, z0)]]))
+            F.append(np.r_[np.c_[i, i + n, j], np.c_[j, i + n, j + n]])
+            k += 2 * n
+        return shade(np.vstack(P), np.vstack(F))
+
+    corner = np.sign(c) * (s - r) + c * r
+    near = [np.array([x, y]) * holes / 2 + c[::-4] * size * .045 for x in (-1, 1) for y in (-1, 1)]
+    flange = size * .075
+    for z0, z1 in ((0, flange), (deep - flange, deep)):         # two square plates ...
+        out['frame'].append(slab([corner, c[::-1] * R] + near, z0, z1))
+    neck = c * np.minimum(s * .985, R * 1.045)                    # ... and the round duct between them
+    out['frame'].append(slab([neck, c[::-1] * R], flange, deep - flange, (0, 0)))
+    h = size * hub / 2
+    out['frame'].append(slab([c * h * 1.02], 0, size * .045))
+    for i in range(3):                                          # three arms carry the motor
+        a = np.radians(100 + i * 120)
+        e, w = np.array([np.cos(a), np.sin(a)]), np.array([-np.sin(a), np.cos(a)]) * size * .022
+        out['frame'].append(slab([np.array([e * h * .9 - w, e * R * 1.01 - w + w * 2, e * R * 1.01 + w * 3, e * h * .9 + w])], .02, size * .04))
+    prof = [(h, size * .07), (h, deep - size * .045), (h - size * .012, deep - size * .02), (h - size * .035, deep - size * .012)]
+    P = np.vstack([np.c_[c * q, np.full(len(c), z)] for q, z in prof] + [[[0, 0, prof[-1][1]]]])
+    n, F = len(c), []
+    for k in range(len(prof) - 1):
+        i, j = np.arange(n) + k * n, (np.arange(n) + 1) % n + k * n
+        F += [np.c_[i, j, i + n], np.c_[j, j + n, i + n]]
+    i = np.arange(n) + (len(prof) - 1) * n
+    out['rotor'].append(shade(P, np.vstack(F + [np.c_[i, np.roll(i, -1), np.full(n, len(P) - 1)]])))
+    U, W = 15, 11
+    for b in range(blades):
+        a0 = 2 * np.pi * b / blades
+        top = []
+        for u in np.linspace(0, 1, U):                          # from the hub outwards the blade gets flatter and sweeps forward
+            q = h * .97 + (R * .975 - h * .97) * u
+            chord = 2 * np.pi / blades * (.86 + .12 * u)
+            pitch = np.radians(47 - 17 * u)
+            for v in np.linspace(-.5, .5, W):
+                ang = a0 + .42 * u ** 1.6 + v * chord
+                z = deep * .54 + np.clip(v * chord * q * np.tan(pitch) * .82, -deep * .36, deep * .36) + deep * .05 * (1 - 4 * v * v)
+                top.append([q * np.cos(ang), q * np.sin(ang), z])
+        top = np.array(top)
+        k = (np.arange(U - 1)[:, None] * W + np.arange(W - 1)).ravel()
+        F = np.r_[np.c_[k, k + W, k + 1], np.c_[k + 1, k + W, k + W + 1]]
+        a_, b_, c_ = top[F[0]]
+        if np.cross(b_ - a_, c_ - a_)[2] < 0:
+            F = F[:, ::-1]
+        m = np.zeros_like(top)
+        fn = np.cross(top[F[:, 1]] - top[F[:, 0]], top[F[:, 2]] - top[F[:, 0]])
+        for j in range(3):
+            np.add.at(m, F[:, j], fn)
+        m /= np.linalg.norm(m, axis=1)[:, None]
+        th = size * .011
+        rim = np.r_[np.arange(W), np.arange(1, U) * W + W - 1, (U - 1) * W + np.arange(W - 2, -1, -1), np.arange(U - 2, 0, -1) * W]
+        A, B_ = top + m * th, top - m * th
+        out['rotor'] += [(A, m, F), (B_, -m, F[:, ::-1])]
+        e = np.vstack([A[rim], B_[rim]])
+        n = len(rim)
+        i, j = np.arange(n), (np.arange(n) + 1) % n
+        f = np.r_[np.c_[i, j, i + n], np.c_[j, j + n, i + n]]
+        mid = e.mean(0)
+        x = e[f[0]]
+        if np.cross(x[1] - x[0], x[2] - x[0]) @ (x[0] - mid) < 0:
+            f = f[:, ::-1]
+        out['rotor'].append(shade(e, f))
+    return out

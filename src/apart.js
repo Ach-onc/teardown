@@ -18,7 +18,7 @@ export function layers(meshes, card, nameOf) {
   const main = how.axis === 'up' ? ['up', 'down'] : ['front', 'back'], rules = how.rules.map((r, i) => ({ ...r, i, re: new RegExp(r.match) }));
   for (const p of pieces) { if (p.stay) continue; const r = p.rule = rules.find(r => r.re.test(p.n) && (!r.where || p.c.clone().sub(mid).dot(SIDE[r.where]) > 0)) || { i: 99 }, off = p.c.clone().sub(mid);
     p.dir = r.dir === 'spoke' ? spokes.reduce((a, b) => b.dot(off) > a.dot(off) ? b : a) : r.dir === 'side' ? off.setZ(0).normalize() : (Array.isArray(r.dir) ? V(...r.dir).normalize() : SIDE[r.dir]) || SIDE[off.dot(SIDE[main[0]]) >= 0 ? main[0] : main[1]];
-    const at = r.on && new RegExp(r.on.replace(/\$(\d)/g, (_, i) => p.n.match(r.re)[i])); p.on = at && pieces.find(q => q !== p && at.test(q.n)); }
+    const at = r.on && new RegExp(r.on.replace(/\$(\d)/g, (_, i) => p.n.match(r.re)[i])); p.on = at && pieces.find(q => q !== p && !q.stay && at.test(q.n)); }
   // how far out each piece goes: past everything already standing in its way, plus a gap
   const span = (b, d) => { let lo = 1e9, hi = -1e9; for (let i = 0; i < 8; i++) { const v = V(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).dot(d); lo = Math.min(lo, v); hi = Math.max(hi, v); } return [lo, hi]; }, lanes = new Map();
   for (const p of pieces) if (!p.stay) { const k = p.dir.toArray().map(x => x.toFixed(2)) + (p.on?.n || ''); if (!lanes.has(k)) lanes.set(k, []); lanes.get(k).push(p); }

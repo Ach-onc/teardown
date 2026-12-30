@@ -5,22 +5,29 @@ Computer hardware you can take apart in your browser, and zoom into until you se
 The 3D models are made by people who share them under free licences. Each one is credited on the page.
 No AI makes the models. The short part descriptions were written with an AI's help. Each piece was looked at, but only a few were checked against repair guides.
 
-The laptop, game console, robot arm and mouse are special: their makers publish the real factory files, so the scripts in `assemble/`
-put them together from those. Every part sits where its own screw holes say, and `pcb.py` paints the circuit boards from their
-drawings, track by track. The put together models are shared under the same licences as the files. Logos are left out.
+Seven devices are special: the data centre server, laptop, AR headset, game console, bitcoin miner, robot arm and mouse. Their makers
+publish the real factory files, so the scripts in `assemble/` put them together from those. Every part sits where its own screw holes say,
+and `pcb.py` paints the circuit boards from their drawings, track by track. The put together models are shared under the same licences as
+the files. Logos are left out.
 
-What the files don't say is a guess: the pictures on the screens, the tracks on the robot arm's small boards, the mouse's feet and
-screws, and the look of the batteries.
+What the files don't say is a guess or a standard size:
+- server: the hard drives, fans, cables, the inside of the power supply, the thin copper lines and the tiny parts on the board
+- AR headset: the pictures on the displays and the inside of the hand tracker
+- bitcoin miner: the fan, its cable, the brass legs, the words on the display. The chip's shape is its older brother's, resized
+- the rest: the pictures on the screens, the tracks on the robot arm's small boards, the mouse's feet and screws, the look of the batteries
 
 | Device | 3D model | Author | Licence |
 |---|---|---|---|
+| Data centre server | [Open Compute Project server v1](https://github.com/facebookarchive/opencompute) | Open Compute Project | CC BY 3.0 |
+| AR headset | [Project North Star, factory files](https://github.com/leapmotion/ProjectNorthStar) | Leap Motion | Apache 2.0 |
 | Laptop | [MNT Reform, factory files](https://source.mnt.re/reform/reform) | MNT Research | CERN-OHL-S 2.0 |
 | Game console | [F1GameStation, factory files](https://github.com/kami4ka/F1GameStation-Handheld) | kami4ka | CERN-OHL-S 2.0 |
 | Water-cooled PC | [Custom Desk with Buit-in Computer - DIY](https://sketchfab.com/3d-models/none-9f38227c33a2440eb80e89b1cae9c955) | rossrobotics | CC BY 4.0 |
+| Bitcoin miner | [Bitaxe Gamma, factory files](https://github.com/bitaxeorg/bitaxeGamma) | Bitaxe community | CERN-OHL-S 2.0 |
 | Robot arm | [SO-101 robot arm, factory file](https://github.com/TheRobotStudio/SO-ARM100) | The Robot Studio | Apache 2.0 |
 | iPhone 12 | [iPhone 12](https://sketchfab.com/3d-models/iphone-12-teardown-708eaa5d195544918e5f70b69eedcdfa) | Peter_D | CC BY 4.0 |
 | Motherboard | [Rog Strix x370-f Motherboard](https://sketchfab.com/3d-models/none-56bd8923fdf341fd8d81b717055a61dd) | MUSHROOM_BUILDS | CC BY 4.0 |
-| Gaming PC | [Custom Gaming PC](https://sketchfab.com/3d-models/none-1a24273417534f69afa0f7c62b643ffc) | Yolala3D | Y3D | CC BY 4.0 |
+| Gaming PC | [Custom Gaming PC](https://sketchfab.com/3d-models/none-1a24273417534f69afa0f7c62b643ffc) | Yolala3D / Y3D | CC BY 4.0 |
 | Mini data centre | [Skyminer 2.0](https://sketchfab.com/3d-models/none-6d1ecf8d37774da5898463f5ec0f2b5d) | Vadim Fedenko | CC BY 4.0 |
 | Processor | [Processor Intel Core i9](https://sketchfab.com/3d-models/none-cdfe2dfc7b884f25964ada8b11dc535b) | Ivan Vakulko | CC BY 4.0 |
 | Mouse | [Ploopy Mouse, factory files](https://github.com/ploopyco/mouse) | Ploopy | CERN-OHL-S 2.0 |

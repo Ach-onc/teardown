@@ -70,7 +70,10 @@
    {"match": "^screws", "dir": "down", "by": 6}
   ]
  },
- "look": [{"piece": "^front|^back", "material": "^shell$", "finish": "print", "fine": 4}, {"piece": ".", "material": "^caps$", "finish": "plastic"}],
+ "look": [
+  {"piece": "^front|^back", "material": "^shell$", "finish": "print", "fine": 4, "roughness": 0.44, "wear": 0.14},
+  {"piece": ".", "material": "^caps$", "finish": "plastic"}
+ ],
  "matter": [
   {"material": "^game$", "kind": "screen"},
   {"material": "^glass$", "kind": "glass"},
