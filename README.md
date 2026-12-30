@@ -1,6 +1,6 @@
 # Teardown
 
-Computer hardware you can take apart in your browser, and zoom into until you see atoms.
+Computers, a human, a flower, a virus and a whole bacterium, all to take apart in your browser and zoom into until you see atoms.
 
 The 3D models are made by people who share them under free licences. Each one is credited on the page.
 No AI makes the models. The short part descriptions were written with an AI's help. Each piece was looked at, but only a few were checked against repair guides.
@@ -17,8 +17,21 @@ What the files don't say is a guess or a standard size:
 - bitcoin miner: the fan, its cable, the brass legs, the words on the display. The chip's shape is its older brother's, resized
 - the rest: the pictures on the screens, the tracks on the robot arm's small boards, the mouse's feet and screws, the look of the batteries
 
+Four are alive, or nearly. They are put together by scripts in `assemble/` too, from what scientists measured:
+- human: 198 pieces from a medical atlas, sorted into layers. It has no skin, and it is not complete: hair and sex organs are left out, and so are most nerves
+  and small vessels. The colours are made up, and so is the fine pattern on every surface
+- virus: every atom of its shell and tail was measured. The skin around them is made here. The middle of the long legs was never measured, so that is a plain rod,
+  and how the DNA is wound up inside is a guess, but it has the real length
+- bacterium: a published model of a whole Mycoplasma cell, with 28,243 proteins. Nobody can photograph that yet: the scientists worked out how many
+  of each there are and packed them in. Colours are made up, and the cell's skin is drawn smooth
+- lily: a real flower, photographed from all sides. The cuts between the parts are made here, along the creases
+
 | Device | 3D model | Author | Licence |
 |---|---|---|---|
+| Human | [BodyParts3D 3.0](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html) | BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International | CC BY 4.0 |
+| Virus | Protein Data Bank [9MKB](https://www.rcsb.org/structure/9MKB), [7VS5](https://www.rcsb.org/structure/7VS5), [4UXE](https://www.rcsb.org/structure/4UXE), [2XGF](https://www.rcsb.org/structure/2XGF) | Fokine, Rao and others | CC0 |
+| Bacterium | [Mycoplasma genitalium model](https://github.com/ccsb-scripps/MycoplasmaGenitalium) | Maritan, Autin, Karr, Covert, Olson and Goodsell, [2022](https://doi.org/10.1016/j.jmb.2021.167351) | MIT (`src/mesoscope-licence.txt`) |
+| Lily | [Siberian lily](https://sketchfab.com/3d-models/none-cb851e66c8674117b8c9ee13da686584) | ffish.asia and floraZia.com | CC0 |
 | Data centre server | [Open Compute Project server v1](https://github.com/facebookarchive/opencompute) | Open Compute Project | CC BY 3.0 |
 | AR headset | [Project North Star, factory files](https://github.com/leapmotion/ProjectNorthStar) | Leap Motion | Apache 2.0 |
 | Laptop | [MNT Reform, factory files](https://source.mnt.re/reform/reform) | MNT Research | CERN-OHL-S 2.0 |
@@ -63,7 +76,7 @@ What the files don't say is a guess or a standard size:
 
 Changes made to them: models that were one solid lump are cut into their real parts, blocky curves are rounder, some surfaces and colours are new, lighting is new, and so is the take-apart (except the iPhone's, whose author animated it). Where a chip lifts off a board that had a picture of that chip on it, solder pads are painted underneath.
 
-The page opens on a wall of tiles, one per device. Scroll to take the robot at the top apart, move the mouse across a tile to do the same to that device, and click it to go in. **Parts** at the top lists what is inside.
+The page opens on a wall of tiles, one for each thing. Scroll to take the robot at the top apart, move the mouse across a tile to do the same to that device, and click it to go in. **Parts** at the top lists what is inside.
 
 Use the bar to take the model apart: the camera always pulls back so everything fits. Drag to turn it, and scroll to zoom in on whatever the cursor points at. Click a part to outline it and look around it. Click it again to see it on its own. Esc goes back.
 
@@ -79,13 +92,14 @@ atoms. Scroll to take over, drag to look around, Esc to leave.
 
 ## Zoom in anywhere
 On every device, keep scrolling past the normal limit. The spot under the cursor keeps growing until you see atoms. There are
-about thirty materials: the magnetic bits on a hard disk, the towers in a flash chip, the wires and switches of a processor,
-colour filters on a camera sensor, solder, ferrite, glass, plastic and more. Move the mouse and scroll to aim at another spot.
+about fifty materials: the magnetic bits on a hard disk, the towers in a flash chip, the wires and switches of a processor,
+colour filters on a camera sensor, solder, ferrite, glass, plastic, and in the living ones muscle, bone, blood, nerve cells, petals and pollen. Move the mouse and scroll to aim at another spot.
 Scroll back out, or press Esc, to return. On the iPhone's processor it leads into the chip above.
 
 - **Real:** sizes follow measured ones where they are known, such as screen dots 55 µm apart, holes in the aluminium's skin about
   100 nm apart, and metal atoms and graphite sheets at their true distances. The size of each device is its real size, or a good guess.
-- **Made up:** the exact scratches, grains, lumps and bits. It shows what that kind of material typically looks like, not a scan of
+- **Real atoms:** the protein, cell skin and DNA at the very end are not typical balls, they are cut out of the measured virus and the bacterium model.
+- **Made up:** the exact scratches, grains, lumps, cells and bits. It shows what that kind of material typically looks like, not a scan of
   this one. Colours stop meaning anything below about 400 nm, so it turns grey there like an electron microscope picture.
 
 ## How it fits together
@@ -98,6 +112,8 @@ Scroll back out, or press Esc, to return. On the iPhone's processor it leads int
 | `src/view.js` | film lights with a visible beam, backdrop, lens blur, soft shadows (started from One of one) |
 | `src/dive.js` | the dive into the iPhone's chip: board, chip, wiring, switches and atoms, all built to scale, and the timeline that runs it |
 | `src/grain.js` | zoom in anywhere: one formula per material for its surface, and its atoms |
+| `src/alive.js`, `src/measured.js` | the same for living things, and their real atoms (made by `assemble/atoms.py`) |
+| `src/flesh.js` | how muscle, bone, organs, molecules and petals look from normal distance |
 | `src/chipface.js`, `src/faceworker.js` | draws the face of the chip, in the background |
 | `src/home.js` | the front page: the opening, the wall of tiles and the filters. It only shows photos, so the graphics card rests until you open a device |
 | `src/main.js`, `src/index.html`, `src/site.css` | the page with one device, and the looks of everything |

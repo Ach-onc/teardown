@@ -1,5 +1,6 @@
 // Better surfaces for models that came with plain colours. The fine texture is worked out on the part itself, so no pictures are needed.
 import * as THREE from 'three';
+import { flesh } from './flesh.js';
 const NOISE = `varying vec3 vMm;uniform mat3 normalMatrix;uniform vec3 uAx;uniform float uK;
 float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
@@ -26,6 +27,7 @@ const KINDS = {
   print: [{ metalness: 0, roughness: .36, clearcoat: .45, clearcoatRoughness: .3, specularIntensity: 1 }, 1, .055, .5], steel: [{ metalness: 1, roughness: .24, clearcoat: 0 }, 2, .006, .7], rubber: [{ metalness: 0, roughness: .5, clearcoat: .12, clearcoatRoughness: .5, sheen: .5, sheenRoughness: .5, sheenColor: new THREE.Color('#9ad4e0') }, 3, .05, .4],
   lacquer: [{ metalness: 0, roughness: .42, clearcoat: .6, clearcoatRoughness: .035 }, 2, 0, .25], plastic: [{ metalness: 0, roughness: .34, clearcoat: .25, clearcoatRoughness: .25 }, 2, .008, .5], chrome: [{ metalness: 1, roughness: .1 }, 2, .002, .6], satin: [{ metalness: 0, roughness: .4, clearcoat: .5, clearcoatRoughness: .28 }, 2, .004, .4] };
 export function finish(old, look, k, axis, long, wide) {
+  if (look.finish === 'flesh') return flesh(old, look);
   if (look.finish === 'wood') return wood(old, look, k, long, wide);
   if (look.finish === 'own') { const m = old.clone(); if (look.color) m.color.set(look.color); if (look.plain) m.map = m.normalMap = m.metalnessMap = m.roughnessMap = m.aoMap = null; for (const p of ['roughness', 'metalness', 'opacity', 'envMapIntensity']) if (look[p] != null) m[p] = look[p]; if (look.glow) { m.emissive.set(look.glow); m.emissiveIntensity = look.power ?? 1; } return m; }          // the model's own surface with a few values changed
   if (look.finish === 'glass') return new THREE.MeshPhysicalMaterial({ name: old.name, color: look.color || '#0a0d12', metalness: 0, roughness: look.roughness ?? .02, transparent: true, opacity: look.opacity ?? .4, depthWrite: false, specularIntensity: 1, ior: 1.7, iridescence: look.coat ?? .9, iridescenceIOR: 1.6, iridescenceThicknessMinimum: 220, iridescenceThicknessMaximum: 220, envMapIntensity: 1.6 });

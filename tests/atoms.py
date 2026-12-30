@@ -3,7 +3,7 @@ import io, pathlib, re, sys, time
 from PIL import Image, ImageChops, ImageFilter, ImageStat
 from playwright.sync_api import sync_playwright
 R = pathlib.Path(__file__).parent.parent; bad = 0; errors = []
-KINDS = set(re.findall(r"^(?:  |KINDS\.)(\w+)(?:: \{ word:| = \{)", (R/'src/grain.js').read_text('utf-8'), re.M))
+KINDS = set(re.findall(r"^(?:  |KINDS\.|ALIVE\.)(\w+)(?:: \{ word:| = \{)", (R/'src/grain.js').read_text('utf-8') + (R/'src/alive.js').read_text('utf-8'), re.M))
 BEST = "g=>{const o={};for(let y=70;y<700;y+=g)for(let x=40;x<960;x+=g){const q=T.dip(x,y);if(q&&(!o[q[0]]||q[4]>o[q[0]][1]))o[q[0]]=[q[0],q[4],x,y]}return o}"          # the best spot of every material in the picture
 def ok(name, good, note=''):
     global bad; bad += not good; print('PASS' if good else 'FAIL', name, note, flush=True)
@@ -32,7 +32,7 @@ with sync_playwright() as p:
             sx, sy = near[2:]
             if not pg.evaluate('p=>T.sink(...p)', [sx, sy]): wrong.append(kind); continue
             pg.wait_for_function('T.deep()&&T.deep().ready', timeout=30000); d = pg.evaluate('T.deep()'); d['kind'] == kind or wrong.append((kind, d['kind']))
-            for nm in (3e4, 1500, 200, 1.8):
+            for nm in (3e4, 1500, 200, 1.8) if pg.evaluate('k=>LIBRARY[k].mm', k) > .01 else (50, 20, 7, 1.8):          # a virus is smaller than the first steps
                 pg.evaluate(f'T.fall({nm})'); pg.wait_for_timeout(260); s = look(); s > .5 or (kind, nm) in (('glass', 3e4), ('glass', 1500), ('disk', 3e4)) or (flat.append((kind, nm, round(s, 1))), pg.screenshot(path=str(R/f'shots/flat-{k}-{kind}-{nm:.0f}.jpg'), type='jpeg'))          # an empty picture is .1 to .3. Glass and a disk really are that smooth, and their captions say so
             end = max(end, pg.evaluate('T.deep().nm')); pg.evaluate('T.rise()'); pg.wait_for_timeout(80); pg.evaluate('!T.deep()&&!T.v.film.enabled') or stuck.append(kind)
         ok(f'{k}: down to atoms and back on {len(seen)} materials', not wrong and not stuck and end < 2, f'{sorted(seen)} {wrong} {stuck} {time.time()-t0:.0f} s'); ok(f'{k}: there is something to see at every depth', not flat, flat)

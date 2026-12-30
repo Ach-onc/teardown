@@ -2,7 +2,7 @@
 // Everything here is a finished photo from posters.py, so this page needs no 3D and keeps the laptop cool.
 import WORD from './word.json';
 const $ = s => document.querySelector(s), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = x => x * x * (3 - 2 * x);
-const KINDS = [['', 'All'], ['computers', 'Computers'], ['parts', 'Parts'], ['robots', 'Robots'], ['gadgets', 'Gadgets'], ['history', 'History']];
+const KINDS = [['', 'All'], ['computers', 'Computers'], ['parts', 'Parts'], ['robots', 'Robots'], ['gadgets', 'Gadgets'], ['history', 'History'], ['life', 'Living things']];
 const FRAMES = 24, W = 960, H = 640, OPENING = 48;
 
 // Films are lists of small pictures inside a script file (posters.py makes them). They are unpacked in the background, so nothing stutters.

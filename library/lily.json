@@ -1,0 +1,153 @@
+{
+ "file": "lily",
+ "title": "Lily",
+ "group": "life",
+ "star": true,
+ "summary": "A real Siberian lily, photographed from every side and turned into 3D, then cut into its parts along the creases.",
+ "author": "ffish.asia and floraZia.com",
+ "authorUrl": "https://sketchfab.com/3d-models/none-cb851e66c8674117b8c9ee13da686584",
+ "source": "https://sketchfab.com/3d-models/none-cb851e66c8674117b8c9ee13da686584",
+ "licence": "CC0",
+ "order": 0.8,
+ "mm": 160,
+ "smooth": false,
+ "parts": [
+  {
+   "match": "^petal",
+   "name": "Petal",
+   "does": "Three of these six are really the green leaves that wrapped the bud. In lilies they turn into petals too. The spots guide insects to the middle."
+  },
+  {
+   "match": "^stamen",
+   "name": "Stamen",
+   "does": "The male part. The brown bag at the end is full of pollen, and it swings so that it brushes against visitors."
+  },
+  {
+   "match": "^pistil",
+   "name": "Pistil",
+   "does": "The female part. Pollen that lands on top grows a tube all the way down through the inside to reach the eggs."
+  },
+  {
+   "match": "^leaf",
+   "name": "Leaf",
+   "does": "Makes sugar out of light, air and water. It breathes through thousands of tiny mouths on the underside."
+  },
+  {
+   "match": "^stem",
+   "name": "Stem",
+   "does": "Bundles of thin pipes. One kind carries water up, the other carries sugar down."
+  }
+ ],
+ "back": [
+  "#a9bda0",
+  "#24382f"
+ ],
+ "view": [
+  0.35,
+  0.42,
+  0.85
+ ],
+ "apart": {
+  "axis": "up",
+  "stay": "^stem$",
+  "gap": 3,
+  "rules": [
+   {
+    "match": "^leaf_",
+    "dir": "spoke",
+    "by": 9
+   },
+   {
+    "match": "^petal_",
+    "dir": "spoke",
+    "by": 11
+   },
+   {
+    "match": "^stamen_",
+    "dir": "spoke",
+    "on": "^pistil$",
+    "by": 4.5
+   },
+   {
+    "match": "^pistil$",
+    "dir": "up",
+    "by": 9
+   }
+  ],
+  "spokes": [
+   0,
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   70,
+   80,
+   90,
+   100,
+   110,
+   120,
+   130,
+   140,
+   150,
+   160,
+   170,
+   180,
+   190,
+   200,
+   210,
+   220,
+   230,
+   240,
+   250,
+   260,
+   270,
+   280,
+   290,
+   300,
+   310,
+   320,
+   330,
+   340,
+   350
+  ]
+ },
+ "look": [
+  {
+   "piece": "^(petal)",
+   "finish": "flesh",
+   "as": "petal",
+   "color": "#d6b098"
+  },
+  {
+   "piece": "^(stamen|pistil)",
+   "finish": "flesh",
+   "as": "stamen",
+   "color": "#d9c4b4"
+  },
+  {
+   "piece": "^(leaf|stem)",
+   "finish": "flesh",
+   "as": "leaf",
+   "color": "#d8dcc8"
+  }
+ ],
+ "matter": [
+  {
+   "piece": "^petal",
+   "kind": "petal"
+  },
+  {
+   "piece": "^stamen",
+   "kind": "pollen"
+  },
+  {
+   "piece": "^pistil",
+   "kind": "pistil"
+  },
+  {
+   "kind": "leaf"
+  }
+ ]
+}

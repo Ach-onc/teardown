@@ -1,0 +1,194 @@
+{
+ "file": "bacterium",
+ "title": "Bacterium",
+ "group": "life",
+ "star": true,
+ "summary": "Mycoplasma, one of the simplest things alive. This is a whole cell, with all 28,000 of its proteins in place. Three thousand of them side by side make one millimetre.",
+ "author": "Maritan, Autin, Karr, Covert, Olson and Goodsell",
+ "authorUrl": "https://doi.org/10.1016/j.jmb.2021.167351",
+ "source": "https://github.com/ccsb-scripps/MycoplasmaGenitalium",
+ "licence": "MIT",
+ "order": 0.7,
+ "mm": 0.00032,
+ "smooth": false,
+ "parts": [
+  {
+   "match": "^membrane",
+   "name": "Skin",
+   "does": "Two layers of fat molecules, five millionths of a millimetre thick. It holds together only because fat hates water."
+  },
+  {
+   "match": "^pumps",
+   "name": "Gates and pumps",
+   "does": "Proteins stuck through the skin. They let food in, throw waste out, and hold on to your cells."
+  },
+  {
+   "match": "^enzymes",
+   "name": "Chemistry",
+   "does": "Each one does a single job, thousands of times a second. They cut up sugar and turn it into fuel."
+  },
+  {
+   "match": "^folders",
+   "name": "Folding helpers",
+   "does": "New proteins come out as a loose string. These hold them until they have the right shape."
+  },
+  {
+   "match": "^unknown",
+   "name": "Unknown",
+   "does": "Nobody knows what these do. Take them away and the cell often dies."
+  },
+  {
+   "match": "^readers",
+   "name": "Readers and copiers",
+   "does": "They read the DNA, copy it, and repair it when it breaks."
+  },
+  {
+   "match": "^ribosomes",
+   "name": "Ribosomes",
+   "does": "The factories. They read a message and string a protein together from it. The cell has about 90 of them. One of yours has millions."
+  },
+  {
+   "match": "^spares",
+   "name": "Factory workers",
+   "does": "They bring the pieces, start and stop the factory, or wait to be built into a new one."
+  },
+  {
+   "match": "^rna",
+   "name": "Messages",
+   "does": "Copies of single instructions, on RNA. They fall apart after a few minutes, so old orders do not pile up."
+  },
+  {
+   "match": "^trna",
+   "name": "Delivery",
+   "does": "Each carries one building block to the factory and fits only the matching three letters."
+  },
+  {
+   "match": "^dna",
+   "name": "DNA",
+   "does": "The whole plan: 580,000 letters in one closed loop. Yours has three billion."
+  }
+ ],
+ "back": [
+  "#7d9bb0",
+  "#1b2c40"
+ ],
+ "view": [
+  0.28,
+  0.16,
+  1
+ ],
+ "apart": {
+  "axis": "front",
+  "stay": "^nothing$",
+  "gap": 3,
+  "rules": [
+   {
+    "match": "^pumps_(left|right)",
+    "dir": "out",
+    "on": "^membrane_$1$",
+    "by": 0.01,
+    "beat": "skin"
+   },
+   {
+    "match": "^membrane_left",
+    "dir": "left",
+    "by": 49,
+    "beat": "skin"
+   },
+   {
+    "match": "^membrane_right",
+    "dir": "right",
+    "by": 49,
+    "beat": "skin"
+   },
+   {
+    "match": "^enzymes",
+    "dir": [
+     -31.5,
+     16,
+     0
+    ],
+    "by": 35.3
+   },
+   {
+    "match": "^(folders|unknown)",
+    "dir": [
+     31.5,
+     16,
+     0
+    ],
+    "by": 35.3,
+    "together": "all"
+   },
+   {
+    "match": "^readers",
+    "dir": [
+     31.5,
+     -16,
+     0
+    ],
+    "by": 35.3
+   },
+   {
+    "match": "^(ribosomes|spares)",
+    "dir": [
+     0,
+     16,
+     0
+    ],
+    "by": 16.0,
+    "together": "all"
+   },
+   {
+    "match": "^(rna|trna)",
+    "dir": [
+     -31.5,
+     -16,
+     0
+    ],
+    "by": 35.3,
+    "together": "all"
+   },
+   {
+    "match": "^dna",
+    "dir": [
+     0,
+     -16,
+     0
+    ],
+    "by": 16.0
+   }
+  ]
+ },
+ "look": [
+  {
+   "material": "^protein$",
+   "finish": "flesh",
+   "as": "protein"
+  },
+  {
+   "material": "^dna$",
+   "finish": "flesh",
+   "as": "dna"
+  },
+  {
+   "material": "^lipid$",
+   "finish": "flesh",
+   "as": "lipid"
+  }
+ ],
+ "matter": [
+  {
+   "material": "^dna$",
+   "kind": "dna",
+   "along": true
+  },
+  {
+   "material": "^lipid$",
+   "kind": "membrane"
+  },
+  {
+   "kind": "protein"
+  }
+ ]
+}

@@ -157,11 +157,12 @@ class Model:
         self.mats[name] = dict(color=color, metal=metal, rough=rough, image=image, glow=glow, opacity=opacity)
         return name
 
-    def add(self, part, mat, P, N, F, uv=None):
+    def add(self, part, mat, P, N, F, uv=None, extra=None):
+        """extra = more numbers per point, such as COLOR_0 (red, green, blue and one more, 0 to 1) or _FIBRE."""
         assert mat in self.mats, mat
         if N is None:
             P, N, F = shade(P, F) if uv is None else (P, None, F)
-        self.parts.setdefault(part, {}).setdefault(mat, []).append((P, N, F, uv))
+        self.parts.setdefault(part, {}).setdefault(mat, []).append((P, N, F, uv, extra))
 
     def box(self):
         P = np.vstack([p[0] for m in self.parts.values() for s in m.values() for p in s])
@@ -179,7 +180,7 @@ class Model:
 
         def numbers(a, kind, target):
             a = np.ascontiguousarray(a)
-            g['accessors'].append({'bufferView': view(a.tobytes(), target), 'componentType': 5126 if a.dtype.kind == 'f' else 5125, 'count': len(a), 'type': kind, **({'min': a.min(0).tolist(), 'max': a.max(0).tolist()} if kind == 'VEC3' else {})})
+            g['accessors'].append({'bufferView': view(a.tobytes(), target), 'componentType': 5126 if a.dtype.kind == 'f' else 5123 if a.dtype.itemsize == 2 else 5125, **({'normalized': True} if a.dtype.itemsize == 2 else {}), 'count': len(a), 'type': kind, **({'min': a.min(0).tolist(), 'max': a.max(0).tolist()} if kind == 'VEC3' else {})})
             return len(g['accessors']) - 1
         ids = {}
         for name, m in self.mats.items():
@@ -205,6 +206,9 @@ class Model:
                 A = {'POSITION': numbers(np.vstack([s[0] for s in shapes]).astype('<f4') / 1000, 'VEC3', 34962), 'NORMAL': numbers(np.vstack([s[1] for s in shapes]).astype('<f4'), 'VEC3', 34962)}
                 if shapes[0][3] is not None:
                     A['TEXCOORD_0'] = numbers(np.vstack([s[3] for s in shapes]).astype('<f4'), 'VEC2', 34962)
+                for k in (shapes[0][4:] or [None])[0] or {}:
+                    a = np.vstack([s[4][k] for s in shapes])
+                    A[k] = numbers((a * 65535).round().astype('<u2') if k == 'COLOR_0' else a.astype('<f4'), f'VEC{a.shape[1]}', 34962)
                 prims.append({'attributes': A, 'indices': numbers(np.vstack([s[2] + k for s, k in zip(shapes, n)]).astype('<u4').reshape(-1, 1), 'SCALAR', 34963), 'material': ids[mat]})
             g['meshes'].append({'name': part, 'primitives': prims})
             g['nodes'].append({'name': part, 'mesh': len(g['meshes']) - 1})

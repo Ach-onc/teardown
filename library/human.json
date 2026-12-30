@@ -1,0 +1,766 @@
+{
+ "file": "human",
+ "title": "Human",
+ "group": "life",
+ "star": true,
+ "summary": "Every muscle, bone and organ of a man, from a medical atlas. The skin is already off.",
+ "author": "BodyParts3D, © DBCLS",
+ "authorUrl": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html",
+ "source": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html",
+ "licence": "CC BY 4.0",
+ "order": 0.5,
+ "mm": 1647,
+ "smooth": false,
+ "parts": [
+  {
+   "match": "^platysma__",
+   "name": "Neck sheet",
+   "does": "Thin as paper, just under the skin. It is what tightens when you say \"eek\"."
+  },
+  {
+   "match": "^face__",
+   "name": "Face muscles",
+   "does": "They pull on skin instead of bone. That is all a smile is."
+  },
+  {
+   "match": "^scalp__",
+   "name": "Scalp sheet",
+   "does": "A flat tendon over the skull. The muscles at both ends slide it, so you can raise your eyebrows."
+  },
+  {
+   "match": "^chest__",
+   "name": "Chest",
+   "does": "Pulls the arm in and forward: a push-up, a hug, a throw."
+  },
+  {
+   "match": "^shoulder__",
+   "name": "Shoulder cap",
+   "does": "Three muscles in one. Front, middle and back lift the arm in three directions."
+  },
+  {
+   "match": "^biceps__",
+   "name": "Biceps",
+   "does": "It bends the elbow, but its best trick is turning your palm up, like with a screwdriver."
+  },
+  {
+   "match": "^grip__",
+   "name": "Forearm, palm side",
+   "does": "They bend the wrist. Their long tendons run through to the hand."
+  },
+  {
+   "match": "^hand__",
+   "name": "Hand",
+   "does": "Small muscles for fine work, most of them for the thumb."
+  },
+  {
+   "match": "^oblique__",
+   "name": "Side",
+   "does": "The outermost of three layers around the belly. Its flat white tendon runs over the abs."
+  },
+  {
+   "match": "^sideband__",
+   "name": "Outer thigh band",
+   "does": "A tendon as long as the thigh. It steadies the knee when you stand on one leg."
+  },
+  {
+   "match": "^sartorius__",
+   "name": "Tailor muscle",
+   "does": "The longest muscle in the body. It lets you sit cross-legged."
+  },
+  {
+   "match": "^thigh__",
+   "name": "Front of the thigh",
+   "does": "Straightens the knee. Three of the four heads of the strongest group you have."
+  },
+  {
+   "match": "^innerthigh__",
+   "name": "Inner thigh",
+   "does": "Pulls the legs together."
+  },
+  {
+   "match": "^shin__",
+   "name": "Shin",
+   "does": "Lifts the front of the foot, so you do not trip over your own toes."
+  },
+  {
+   "match": "^chewing__",
+   "name": "Chewing muscles",
+   "does": "For their size, about the strongest you have."
+  },
+  {
+   "match": "^neckfront__",
+   "name": "Side of the neck",
+   "does": "Turns the head. You see it stand out when you look over your shoulder."
+  },
+  {
+   "match": "^chestdeep__",
+   "name": "Under the chest",
+   "does": "Holds the shoulder blade against the ribs."
+  },
+  {
+   "match": "^armdeep__",
+   "name": "Under the biceps",
+   "does": "The real elbow bender. It does most of the lifting while the biceps gets the credit."
+  },
+  {
+   "match": "^gripdeep__",
+   "name": "Finger benders",
+   "does": "The fingers are moved from here, by tendons, like a puppet."
+  },
+  {
+   "match": "^abs__",
+   "name": "Abs",
+   "does": "Everybody has them. White bands of tendon cut the muscle into blocks."
+  },
+  {
+   "match": "^obliquedeep__",
+   "name": "Side, middle layer",
+   "does": "Its threads cross the ones of the layer on top, like plywood."
+  },
+  {
+   "match": "^serratus__",
+   "name": "Saw muscle",
+   "does": "Pulls the shoulder blade forward when you punch. Named after its saw teeth."
+  },
+  {
+   "match": "^thighdeep__",
+   "name": "Front of the thigh, deep",
+   "does": "The fourth head. It lies flat on the bone."
+  },
+  {
+   "match": "^innerthighdeep__",
+   "name": "Inner thigh, deep",
+   "does": "The big one here also pushes you up when you stand up from a squat."
+  },
+  {
+   "match": "^foot__",
+   "name": "Foot",
+   "does": "Four layers of small muscles that hold up the arch."
+  },
+  {
+   "match": "^corset__",
+   "name": "Corset",
+   "does": "The deepest belly layer. Its threads run around you like a belt, and it tightens before you lift something."
+  },
+  {
+   "match": "^intercostals__",
+   "name": "Between the ribs",
+   "does": "They move the ribs when you breathe. On an animal this is the meat on a spare rib."
+  },
+  {
+   "match": "^diaphragm__",
+   "name": "Diaphragm",
+   "does": "The muscle you breathe with. It pulls down about 20,000 times a day. When it cramps, you hiccup."
+  },
+  {
+   "match": "^throat__",
+   "name": "Throat",
+   "does": "Thin straps that move the voice box and the tongue bone when you swallow."
+  },
+  {
+   "match": "^neckdeep__",
+   "name": "Neck, deep",
+   "does": "They hold the neck up from the front and side."
+  },
+  {
+   "match": "^hipflexor__",
+   "name": "Hip lifter",
+   "does": "From the lower back through to the thigh. It lifts the leg with every step."
+  },
+  {
+   "match": "^ribs__",
+   "name": "Ribs",
+   "does": "Twelve pairs. The lowest two do not reach the front at all."
+  },
+  {
+   "match": "^ribcartilage__",
+   "name": "Rib cartilage",
+   "does": "The bendy part, so the whole cage can grow when you breathe in."
+  },
+  {
+   "match": "^breastbone__",
+   "name": "Breastbone",
+   "does": "Closes the cage at the front."
+  },
+  {
+   "match": "^heart__",
+   "name": "Heart",
+   "does": "Beats about 100,000 times a day and never gets a break longer than a second."
+  },
+  {
+   "match": "^coronary__",
+   "name": "Heart vessels",
+   "does": "The heart feeds itself first. When one of these gets blocked, that is a heart attack."
+  },
+  {
+   "match": "^lungs__",
+   "name": "Lungs",
+   "does": "Five lobes: three on the right, two on the left, because the heart needs the room."
+  },
+  {
+   "match": "^lungtree__",
+   "name": "Lung vessels",
+   "does": "They split until they are as thin as one blood cell. That is where blood picks up air."
+  },
+  {
+   "match": "^windpipe__",
+   "name": "Windpipe and voice box",
+   "does": "Rings of cartilage keep it open."
+  },
+  {
+   "match": "^gullet__",
+   "name": "Food pipe",
+   "does": "It pushes food down with muscle, so you could swallow standing on your head."
+  },
+  {
+   "match": "^thymus__",
+   "name": "Thymus",
+   "does": "A school for immune cells. Big in children, nearly gone in adults."
+  },
+  {
+   "match": "^stomach__",
+   "name": "Stomach",
+   "does": "A bag of acid that grows a new lining all the time, so it does not digest itself."
+  },
+  {
+   "match": "^liver__",
+   "name": "Liver",
+   "does": "The heaviest organ inside you, about one and a half kilos. It can grow back."
+  },
+  {
+   "match": "^gallbladder__",
+   "name": "Gallbladder",
+   "does": "Stores the green stuff that breaks up fat."
+  },
+  {
+   "match": "^pancreas__",
+   "name": "Pancreas",
+   "does": "Makes juice to digest food, and insulin for the blood."
+  },
+  {
+   "match": "^spleen__",
+   "name": "Spleen",
+   "does": "Filters old blood cells out."
+  },
+  {
+   "match": "^smallgut__",
+   "name": "Small intestine",
+   "does": "About six metres, folded up. This is where food gets into the blood."
+  },
+  {
+   "match": "^largegut__",
+   "name": "Large intestine",
+   "does": "Takes the water back out. Most of your bacteria live here."
+  },
+  {
+   "match": "^kidneys__",
+   "name": "Kidneys",
+   "does": "They clean all of your blood dozens of times a day."
+  },
+  {
+   "match": "^adrenals__",
+   "name": "Adrenal glands",
+   "does": "They sit on the kidneys and make adrenaline."
+  },
+  {
+   "match": "^bladder__",
+   "name": "Bladder",
+   "does": "Holds about half a litre before it gets urgent."
+  },
+  {
+   "match": "^trapezius__",
+   "name": "Trapezius",
+   "does": "The big kite on your back. It carries the shoulders, and it is where stress sits."
+  },
+  {
+   "match": "^lats__",
+   "name": "Lats",
+   "does": "The widest muscle in the body. It does the pull-ups."
+  },
+  {
+   "match": "^triceps__",
+   "name": "Triceps",
+   "does": "Straightens the elbow. It is bigger than the biceps."
+  },
+  {
+   "match": "^openers__",
+   "name": "Forearm, back side",
+   "does": "They straighten the wrist and the fingers."
+  },
+  {
+   "match": "^glutes__",
+   "name": "Buttocks",
+   "does": "The biggest muscle you have. It made walking upright possible."
+  },
+  {
+   "match": "^hamstrings__",
+   "name": "Hamstrings",
+   "does": "Bend the knee and slow the leg down when you run. That is when they tear."
+  },
+  {
+   "match": "^calf__",
+   "name": "Calf",
+   "does": "Two heads and the Achilles tendon, the thickest in the body."
+  },
+  {
+   "match": "^rhomboids__",
+   "name": "Between the shoulder blades",
+   "does": "Pulls the shoulder blades together."
+  },
+  {
+   "match": "^cuff__",
+   "name": "Rotator cuff",
+   "does": "Four small muscles that keep the arm in its very shallow socket."
+  },
+  {
+   "match": "^spinemuscles__",
+   "name": "Along the spine",
+   "does": "Dozens of small straps, bone to bone, that keep you upright all day."
+  },
+  {
+   "match": "^openersdeep__",
+   "name": "Forearm, back side, deep",
+   "does": "Mostly for the thumb."
+  },
+  {
+   "match": "^glutesdeep__",
+   "name": "Buttocks, deep",
+   "does": "They keep your hips level when one foot is off the ground."
+  },
+  {
+   "match": "^hipturners__",
+   "name": "Hip turners",
+   "does": "Short muscles that turn the leg outward."
+  },
+  {
+   "match": "^calfdeep__",
+   "name": "Calf, deep",
+   "does": "Works all day while you stand, and hardly gets tired."
+  },
+  {
+   "match": "^toes__",
+   "name": "Toe benders",
+   "does": "They sit in the calf and pull on the toes from there."
+  },
+  {
+   "match": "^skullcap__",
+   "name": "Top of the skull",
+   "does": "Three plates that grew together. In a baby they can still move."
+  },
+  {
+   "match": "^cortex__",
+   "name": "Brain",
+   "does": "The folds are there to fit more of it in. Flat, it would cover a big pillowcase."
+  },
+  {
+   "match": "^white__",
+   "name": "Brain wiring",
+   "does": "Long nerve fibres in white fat. They connect the two halves, and everything else."
+  },
+  {
+   "match": "^deepbrain__",
+   "name": "Middle of the brain",
+   "does": "Sorts what comes in from the senses, and starts every movement."
+  },
+  {
+   "match": "^cerebellum__",
+   "name": "Little brain",
+   "does": "Keeps you balanced. It holds more nerve cells than all the rest of the brain."
+  },
+  {
+   "match": "^brainstem__",
+   "name": "Brain stem",
+   "does": "Runs what you never think about, like breathing."
+  },
+  {
+   "match": "^skull__",
+   "name": "Skull",
+   "does": "Face and base. Fourteen bones for the face alone, most of them paper thin."
+  },
+  {
+   "match": "^jaw__",
+   "name": "Jaw",
+   "does": "The only bone of the skull that moves."
+  },
+  {
+   "match": "^teeth__",
+   "name": "Teeth",
+   "does": "Enamel is the hardest thing your body makes. It cannot grow back."
+  },
+  {
+   "match": "^gums__",
+   "name": "Gums",
+   "does": ""
+  },
+  {
+   "match": "^ears__",
+   "name": "Ears and nose",
+   "does": "Cartilage, which is why they bend."
+  },
+  {
+   "match": "^eyes__",
+   "name": "Eyes",
+   "does": "A lens, a hole and a screen. The picture on the screen is upside down."
+  },
+  {
+   "match": "^optic__",
+   "name": "Eye nerves",
+   "does": "About a million wires per eye. Half of them cross over to the other side of the brain."
+  },
+  {
+   "match": "^hyoid__",
+   "name": "Tongue bone",
+   "does": "The one bone that touches no other bone."
+  },
+  {
+   "match": "^arteries__",
+   "name": "Arteries",
+   "does": "Blood on its way out, under pressure. The biggest is as thick as a garden hose."
+  },
+  {
+   "match": "^veins__",
+   "name": "Veins",
+   "does": "Blood on its way back. It is dark red. Blue is only how drawings show it."
+  },
+  {
+   "match": "^neckbones__",
+   "name": "Neck bones",
+   "does": "Seven, the same number as in a giraffe."
+  },
+  {
+   "match": "^chestspine__",
+   "name": "Spine, chest",
+   "does": "Twelve bones, one for every pair of ribs."
+  },
+  {
+   "match": "^lowerspine__",
+   "name": "Spine, lower back",
+   "does": "Five big ones. They carry everything above them."
+  },
+  {
+   "match": "^discs__",
+   "name": "Discs",
+   "does": "Cushions between the bones. They lose water during the day, so you are a bit shorter in the evening."
+  },
+  {
+   "match": "^sacrum__",
+   "name": "Sacrum",
+   "does": "Five bones that grew into one."
+  },
+  {
+   "match": "^collarbone__",
+   "name": "Collarbone",
+   "does": "The only bone that ties the arm to the rest of you."
+  },
+  {
+   "match": "^shoulderblade__",
+   "name": "Shoulder blade",
+   "does": "Floats on the back, held only by muscles."
+  },
+  {
+   "match": "^upperarm__",
+   "name": "Upper arm bone",
+   "does": ""
+  },
+  {
+   "match": "^forearmbones__",
+   "name": "Forearm bones",
+   "does": "Turn your palm over and one crosses the other."
+  },
+  {
+   "match": "^wristbones__",
+   "name": "Wrist",
+   "does": "Eight pebbles that slide over each other."
+  },
+  {
+   "match": "^handbones__",
+   "name": "Hand bones",
+   "does": "Nineteen in each hand. There is not a single muscle in the fingers themselves."
+  },
+  {
+   "match": "^hipbones__",
+   "name": "Hip bones",
+   "does": "Three bones each, grown together by the time you are an adult."
+  },
+  {
+   "match": "^thighbone__",
+   "name": "Thigh bone",
+   "does": "The longest and strongest bone. It holds many times your weight."
+  },
+  {
+   "match": "^kneecap__",
+   "name": "Kneecap",
+   "does": "A bone inside a tendon. It gives the thigh muscle a better angle."
+  },
+  {
+   "match": "^shinbones__",
+   "name": "Shin bones",
+   "does": "The thick one carries you. The thin one is for the ankle."
+  },
+  {
+   "match": "^footbones__",
+   "name": "Foot bones",
+   "does": "Twenty-six in each foot. Both feet together have a quarter of all your bones."
+  },
+  {
+   "match": "^membranes__",
+   "name": "Bone sheets",
+   "does": "Tough sheets that tie two bones together."
+  },
+  {
+   "match": "^pelvicfloor__",
+   "name": "Pelvic floor",
+   "does": "A hammock that holds everything in from below."
+  }
+ ],
+ "back": [
+  "#8fb3b5",
+  "#1f4a52"
+ ],
+ "view": [
+  0.62,
+  0.1,
+  0.78
+ ],
+ "apart": {
+  "axis": "front",
+  "stay": "__S_",
+  "gap": 3,
+  "rules": [
+   {
+    "match": "__F1_",
+    "dir": "front",
+    "by": 44
+   },
+   {
+    "match": "__B1_",
+    "dir": "back",
+    "by": 30
+   },
+   {
+    "match": "__F2_",
+    "dir": "front",
+    "by": 33
+   },
+   {
+    "match": "__B2_",
+    "dir": "back",
+    "by": 17
+   },
+   {
+    "match": "__F3_",
+    "dir": "front",
+    "by": 22
+   },
+   {
+    "match": "^(heart|coronary)__",
+    "dir": "front",
+    "by": 17
+   },
+   {
+    "match": "^(lungs|liver|stomach|gallbladder|smallgut|largegut|thymus)__",
+    "dir": "front",
+    "by": 11.5
+   },
+   {
+    "match": "__O_",
+    "dir": "front",
+    "by": 6
+   },
+   {
+    "match": "__C_",
+    "dir": "up",
+    "by": 9
+   },
+   {
+    "match": "__U_",
+    "dir": "up",
+    "by": 4.5
+   }
+  ]
+ },
+ "look": [
+  {
+   "material": "^muscle$",
+   "finish": "flesh",
+   "as": "muscle"
+  },
+  {
+   "material": "^tendon$",
+   "finish": "flesh",
+   "as": "tendon"
+  },
+  {
+   "material": "^scalp$",
+   "finish": "flesh",
+   "as": "scalp"
+  },
+  {
+   "material": "^bone$",
+   "finish": "flesh",
+   "as": "bone"
+  },
+  {
+   "material": "^tooth$",
+   "finish": "flesh",
+   "as": "tooth"
+  },
+  {
+   "material": "^gum$",
+   "finish": "flesh",
+   "as": "gum"
+  },
+  {
+   "material": "^cartilage$",
+   "finish": "flesh",
+   "as": "cartilage"
+  },
+  {
+   "material": "^eye$",
+   "finish": "flesh",
+   "as": "eye"
+  },
+  {
+   "material": "^nerve$",
+   "finish": "flesh",
+   "as": "nerve"
+  },
+  {
+   "material": "^brain$",
+   "finish": "flesh",
+   "as": "brain"
+  },
+  {
+   "material": "^cerebellum$",
+   "finish": "flesh",
+   "as": "cerebellum"
+  },
+  {
+   "material": "^deepbrain$",
+   "finish": "flesh",
+   "as": "deepbrain"
+  },
+  {
+   "material": "^heart$",
+   "finish": "flesh",
+   "as": "heart"
+  },
+  {
+   "material": "^artery$",
+   "finish": "flesh",
+   "as": "artery"
+  },
+  {
+   "material": "^vein$",
+   "finish": "flesh",
+   "as": "vein"
+  },
+  {
+   "material": "^lung$",
+   "finish": "flesh",
+   "as": "lung"
+  },
+  {
+   "material": "^fat$",
+   "finish": "flesh",
+   "as": "fat"
+  },
+  {
+   "material": "^gut$",
+   "finish": "flesh",
+   "as": "gut"
+  },
+  {
+   "material": "^stomach$",
+   "finish": "flesh",
+   "as": "stomach"
+  },
+  {
+   "material": "^liver$",
+   "finish": "flesh",
+   "as": "liver"
+  },
+  {
+   "material": "^gall$",
+   "finish": "flesh",
+   "as": "gall"
+  },
+  {
+   "material": "^pancreas$",
+   "finish": "flesh",
+   "as": "pancreas"
+  },
+  {
+   "material": "^spleen$",
+   "finish": "flesh",
+   "as": "spleen"
+  },
+  {
+   "material": "^colon$",
+   "finish": "flesh",
+   "as": "colon"
+  },
+  {
+   "material": "^kidney$",
+   "finish": "flesh",
+   "as": "kidney"
+  }
+ ],
+ "matter": [
+  {
+   "material": "^muscle$",
+   "if": "tendon",
+   "kind": "tendon",
+   "along": true
+  },
+  {
+   "material": "^muscle$",
+   "kind": "muscle",
+   "along": true
+  },
+  {
+   "material": "^(tendon|scalp)$",
+   "kind": "tendon",
+   "along": true
+  },
+  {
+   "material": "^bone$",
+   "kind": "bone"
+  },
+  {
+   "material": "^tooth$",
+   "kind": "tooth"
+  },
+  {
+   "material": "^cartilage$",
+   "kind": "cartilage"
+  },
+  {
+   "material": "^eye$",
+   "kind": "eye"
+  },
+  {
+   "material": "^(nerve|brain|cerebellum|deepbrain)$",
+   "kind": "nerve"
+  },
+  {
+   "material": "^(artery|vein)$",
+   "kind": "vessel"
+  },
+  {
+   "material": "^lung$",
+   "kind": "lung"
+  },
+  {
+   "material": "^fat$",
+   "kind": "fat"
+  },
+  {
+   "material": "^heart$",
+   "kind": "heart"
+  },
+  {
+   "kind": "organ"
+  }
+ ]
+}

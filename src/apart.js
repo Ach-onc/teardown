@@ -5,7 +5,7 @@ const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), boxOf = ms => { c
 const ease = t => t <= 0 ? 0 : t >= 1 ? 1 : t < .5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2;
 
 // Card settings (card.apart): stay = pieces that never move, rules = who goes where, in order.
-// A rule: match, dir ('front', 'back', 'left', 'right', 'up', 'down', 'spoke', 'side', 'out' and 'in' (away from the middle and towards it, left or right), or [x, y, z]), on (rides on another piece, which may ride on a third; $1 = the first group of match), by (fixed distance), gap,
+// A rule: match, dir ('front', 'back', 'left', 'right', 'up', 'down', 'spoke', 'side', 'out' and 'in' (away from the middle and towards it, left or right), 'away' = straight away from the middle of the piece named in from, in any direction, or [x, y, z]), on (rides on another piece, which may ride on a third; $1 = the first group of match), by (fixed distance), gap,
 // together (pieces of the same kind leave as one flat layer; 'all' = everything in this rule does), wave (they start one after another from left to right, this many in one go),
 // beat (neighbouring rules with the same beat leave at the same moment),
 // flip (it turns over like a page on the way out, together with everything that rides on it),
@@ -18,7 +18,7 @@ export function layers(meshes, card, nameOf) {
   const SIDE = { front: V(0, 0, 1), back: V(0, 0, -1), up: V(0, 1, 0), down: V(0, -1, 0), left: V(-1), right: V(1) }, spokes = (how.spokes || []).map(a => V(Math.cos(a * Math.PI / 180), 0, Math.sin(a * Math.PI / 180)));
   const main = how.axis === 'up' ? ['up', 'down'] : ['front', 'back'], rules = how.rules.map((r, i) => ({ ...r, i, re: new RegExp(r.match) }));
   for (const p of pieces) { if (p.stay) continue; const r = p.rule = rules.find(r => r.re.test(p.n) && (!r.where || p.c.clone().sub(mid).dot(SIDE[r.where]) > 0)) || { i: 99 }, off = p.c.clone().sub(mid);
-    p.dir = r.dir === 'spoke' ? spokes.reduce((a, b) => b.dot(off) > a.dot(off) ? b : a) : r.dir === 'side' ? off.setZ(0).normalize() : r.dir === 'out' || r.dir === 'in' ? V(Math.sign(off.x) * (r.dir === 'in' ? -1 : 1)) : (Array.isArray(r.dir) ? V(...r.dir).normalize() : SIDE[r.dir]) || SIDE[off.dot(SIDE[main[0]]) >= 0 ? main[0] : main[1]];
+    p.dir = r.dir === 'away' ? p.c.clone().sub((pieces.find(q => new RegExp(r.from).test(q.n)) || { c: mid }).c).normalize() : r.dir === 'spoke' ? spokes.reduce((a, b) => b.dot(off) > a.dot(off) ? b : a) : r.dir === 'side' ? off.setZ(0).normalize() : r.dir === 'out' || r.dir === 'in' ? V(Math.sign(off.x) * (r.dir === 'in' ? -1 : 1)) : (Array.isArray(r.dir) ? V(...r.dir).normalize() : SIDE[r.dir]) || SIDE[off.dot(SIDE[main[0]]) >= 0 ? main[0] : main[1]];
     const at = r.on && new RegExp(r.on.replace(/\$(\d)/g, (_, i) => p.n.match(r.re)[i])); p.on = at && pieces.find(q => q !== p && !q.stay && at.test(q.n)); }
   // how far out each piece goes: past everything already standing in its way, plus a gap
   const span = (b, d) => { let lo = 1e9, hi = -1e9; for (let i = 0; i < 8; i++) { const v = V(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).dot(d); lo = Math.min(lo, v); hi = Math.max(hi, v); } return [lo, hi]; }, lanes = new Map();
@@ -31,7 +31,7 @@ export function layers(meshes, card, nameOf) {
     const row = row0.sort((a, b) => b.rule.i - a.rule.i || a.hi - b.hi);
     for (const p of row) { const f = flat(p), gap = (p.rule.gap ?? how.gap ?? 4) * unit * Math.min(1, Math.max(.4, p.r / (4 * unit))); let o = gap; for (const [q, hi, r] of put) if (!(r && r === p.rule) && f[0] < q[1] && f[1] > q[0] && f[2] < q[3] && f[3] > q[2]) o = Math.max(o, hi + gap - p.lo); o = p.rule.by ? p.rule.by * unit : o; if (p.rule.stair) o += rung(p) * p.rule.stair * unit; for (const q of p.list) { q.by = o; q.top = p.hi; q.mid = p.box.getCenter(V()); } put.push([f, p.hi + o, p.rule.stair && p.rule]); } }
   // who goes when: by rule, outermost first; the same kind of piece at the same depth leaves together, a beat apart
-  const go = pieces.filter(p => !p.stay).sort((a, b) => a.rule.i - b.rule.i || (a.rule.stair && b.by - a.by) || (a.rule.wave ? a.c.x - b.c.x : 0) || (a.rule.dir === 'spoke' ? 0 : b.top - a.top) || b.by - a.by), steps = [];
+  const go = pieces.filter(p => !p.stay).sort((a, b) => a.rule.i - b.rule.i || (a.rule.stair && b.by - a.by) || (a.rule.wave ? a.c.x - b.c.x : 0) || (a.rule.dir === 'away' ? b.c.y - a.c.y : 0) || (a.rule.dir === 'spoke' ? 0 : b.top - a.top) || b.by - a.by), steps = [];
   for (const p of go) { const key = p.rule.beat || p.rule.together === 'all' ? p.rule.beat || p.rule.i + 'all' : p.rule.i + p.part + (p.rule.together ? p.kind : p.rule.dir === 'spoke' ? '' : Math.round(p.hi / unit / 1.5)), s = steps.find(s => s.key === key && s.list.length < (p.rule.wave || (p.rule.stair || p.rule.beat || p.rule.together === 'all' ? 99 : 14))); if (s) s.list.push(p); else steps.push({ key, list: [p] }); }
   const T = steps.length + 1.1; steps.forEach((s, i) => s.list.forEach((p, j) => { p.t0 = (i + .5 * j / s.list.length) / T; p.len = 1.6 / T; }));
   const q = new THREE.Quaternion(), k = V(), P0 = V(), local = (m, v) => v.clone().applyMatrix3(new THREE.Matrix3().setFromMatrix4(new THREE.Matrix4().copy(m.parent.matrixWorld).invert()));

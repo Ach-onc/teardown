@@ -1,0 +1,238 @@
+{
+ "file": "phage",
+ "title": "Virus",
+ "group": "life",
+ "star": true,
+ "summary": "T4 hunts bacteria. It lands on six legs, drives a needle through the wall and shoots its DNA in. It cannot hurt you.",
+ "author": "Fokine, Rao and others, Protein Data Bank 9MKB and 7VS5",
+ "authorUrl": "https://www.rcsb.org/structure/9MKB",
+ "source": "https://www.rcsb.org/structure/9MKB",
+ "licence": "CC0",
+ "order": 0.6,
+ "mm": 0.00025,
+ "smooth": false,
+ "parts": [
+  {
+   "match": "^tile_?",
+   "name": "Shell tile",
+   "does": "Six copies of one protein make a tile, and 155 tiles make the shell. The pale dots are clamps that hold them together."
+  },
+  {
+   "match": "^corner_?",
+   "name": "Shell corner",
+   "does": "Five instead of six. That is the trick that makes a flat sheet close into a ball, just like on a football."
+  },
+  {
+   "match": "^dna_?",
+   "name": "DNA",
+   "does": "All its instructions: 169,000 letters on one thread. It is 500 times as long as the head it is packed into, and pushes like champagne behind a cork."
+  },
+  {
+   "match": "^portal_?",
+   "name": "Gate",
+   "does": "A ring of 12. A motor stuffs the DNA in through here, and later it shoots out the same way."
+  },
+  {
+   "match": "^neck_?",
+   "name": "Neck",
+   "does": "A stopper that keeps the DNA in until the tail has found a victim."
+  },
+  {
+   "match": "^collar_?",
+   "name": "Collar",
+   "does": "Joins the head and the tail, which are built separately."
+  },
+  {
+   "match": "^whiskers_?",
+   "name": "Whiskers",
+   "does": "They hold the legs up while it is not a good time to attack."
+  },
+  {
+   "match": "^cap_?",
+   "name": "Tail cap",
+   "does": "Tells the tail when it is long enough."
+  },
+  {
+   "match": "^sheath_?",
+   "name": "Spring sleeve",
+   "does": "138 proteins, wound up like a spring. When the feet touch a bacterium it snaps to less than half its length and rams the tube through the wall."
+  },
+  {
+   "match": "^tube_?",
+   "name": "Needle",
+   "does": "A hollow tube as wide as the DNA. This is what goes into the bacterium."
+  },
+  {
+   "match": "^wedge_?",
+   "name": "Baseplate wedge",
+   "does": "Six of them make the landing gear. When the feet touch down, the plate opens like a flower and sets off the spring."
+  },
+  {
+   "match": "^cover_?",
+   "name": "Claw cover",
+   "does": "Holds the folded claw until landing."
+  },
+  {
+   "match": "^hip_?",
+   "name": "Hip joint",
+   "does": "The leg swings on this."
+  },
+  {
+   "match": "^claw_?",
+   "name": "Claw",
+   "does": "Folded away for the flight. It flips down after landing and never lets go."
+  },
+  {
+   "match": "^spike_?",
+   "name": "Spike",
+   "does": "The tip that goes in first. It also carries an enzyme that eats a hole into the wall."
+  },
+  {
+   "match": "^hub_?",
+   "name": "Hub",
+   "does": "The middle of the baseplate. The needle grows from here."
+  },
+  {
+   "match": "^leg_?",
+   "name": "Leg",
+   "does": "Feels for the right bacterium. The two coloured pieces are measured atom by atom. The rest is shaped after its real length."
+  }
+ ],
+ "back": [
+  "#c9a98c",
+  "#46303f"
+ ],
+ "view": [
+  0.08,
+  0.13,
+  1
+ ],
+ "apart": {
+  "axis": "up",
+  "stay": "^dna$",
+  "gap": 3,
+  "rules": [
+   {
+    "match": "^leg_",
+    "dir": "spoke",
+    "on": "^tube$",
+    "by": 5,
+    "together": "all"
+   },
+   {
+    "match": "^claw_",
+    "dir": "spoke",
+    "on": "^tube$",
+    "by": 9.5,
+    "together": "all"
+   },
+   {
+    "match": "^cover_",
+    "dir": "spoke",
+    "on": "^tube$",
+    "by": 7.4,
+    "together": "all"
+   },
+   {
+    "match": "^hip_",
+    "dir": "spoke",
+    "on": "^tube$",
+    "by": 6.4,
+    "together": "all"
+   },
+   {
+    "match": "^wedge_",
+    "dir": "spoke",
+    "on": "^tube$",
+    "by": 4,
+    "together": "all"
+   },
+   {
+    "match": "^spike$",
+    "dir": "down",
+    "on": "^tube$",
+    "by": 6
+   },
+   {
+    "match": "^hub$",
+    "dir": "down",
+    "on": "^tube$",
+    "by": 3
+   },
+   {
+    "match": "^sheath_",
+    "dir": "spoke",
+    "on": "^tube$",
+    "by": 2.6,
+    "together": "all"
+   },
+   {
+    "match": "^tube$",
+    "dir": "down",
+    "by": 11.5
+   },
+   {
+    "match": "^cap$",
+    "dir": "down",
+    "by": 9.6
+   },
+   {
+    "match": "^whiskers$",
+    "dir": "down",
+    "by": 7.8
+   },
+   {
+    "match": "^collar$",
+    "dir": "down",
+    "by": 7
+   },
+   {
+    "match": "^neck$",
+    "dir": "down",
+    "by": 5
+   },
+   {
+    "match": "^(tile|corner)_",
+    "dir": "away",
+    "from": "^dna$",
+    "by": 8.5,
+    "wave": 28
+   },
+   {
+    "match": "^portal$",
+    "dir": "down",
+    "by": 3
+   }
+  ],
+  "spokes": [
+   0,
+   60,
+   120,
+   180,
+   240,
+   300
+  ]
+ },
+ "look": [
+  {
+   "material": "^protein$",
+   "finish": "flesh",
+   "as": "protein"
+  },
+  {
+   "material": "^dna$",
+   "finish": "flesh",
+   "as": "dna"
+  }
+ ],
+ "matter": [
+  {
+   "material": "^dna$",
+   "kind": "dna",
+   "along": true
+  },
+  {
+   "kind": "protein"
+  }
+ ]
+}

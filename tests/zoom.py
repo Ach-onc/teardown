@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 R = pathlib.Path(__file__).parent.parent; errors = []
 def ok(name, good, note=''): print('PASS' if good else 'FAIL', name, note, flush=True)
 with sync_playwright() as p:
-    b = p.chromium.launch(channel='chrome', headless=True, args=['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--force_high_performance_gpu']); pg = b.new_page(viewport={'width': 1690, 'height': 900}); pg.on('pageerror', lambda e: errors.append(str(e))); pg.on('crash', lambda _: print('FAIL the page crashed', flush=True)); pg.set_default_timeout(8000); pg.goto((R/'dist/index.html').as_uri(), timeout=40000); pg.wait_for_function("window.T && document.querySelector('#wait').hidden")
+    b = p.chromium.launch(channel='chrome', headless=True, args=['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--force_high_performance_gpu']); pg = b.new_page(viewport={'width': 1690, 'height': 900}); pg.on('pageerror', lambda e: errors.append(str(e))); pg.on('crash', lambda _: print('FAIL the page crashed', flush=True)); c = b.new_browser_cdp_session(); c.send('Target.setDiscoverTargets', {'discover': True}); c.on('Target.targetCrashed', lambda e: print('crash code', e, flush=True)); pg.set_default_timeout(8000); pg.goto((R/'dist/index.html').as_uri(), timeout=40000); pg.wait_for_function("window.T && document.querySelector('#wait').hidden")
     calm = lambda: (pg.wait_for_timeout(60), pg.wait_for_function('T.calm()', timeout=8000), pg.wait_for_timeout(40))
     def wheel(n):
         for _ in range(abs(n)): pg.mouse.wheel(0, 100 if n > 0 else -100); pg.wait_for_timeout(18)

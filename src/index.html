@@ -2,7 +2,7 @@
 <style>/*CSS*/</style></head><body>
 <!-- one device: the 3D picture fills the window, everything else lies on top of it -->
 <main id="stage"><canvas></canvas>
-  <nav id="top"><a id="home" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-7-7 7 7 7"/></svg>All devices</a><span></span><button id="names" aria-expanded="false" aria-controls="panel">Parts</button><a id="prev" aria-label="Previous device"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-7-7 7 7 7"/></svg></a><a id="next"><b></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></a></nav>
+  <nav id="top"><a id="home" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-7-7 7 7 7"/></svg>Everything</a><span></span><button id="names" aria-expanded="false" aria-controls="panel">Parts</button><a id="prev" aria-label="Previous device"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-7-7 7 7 7"/></svg></a><a id="next"><b></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></a></nav>
   <section id="what"><h1></h1><div><p id="sum"></p><a id="by" target="_blank" rel="noopener noreferrer"></a></div></section>
   <button id="go" class="solid" hidden>Go inside the chip</button>
   <section id="card" hidden><h2></h2><p></p><small></small></section>
@@ -15,9 +15,9 @@
 <!-- the home page: the opening, then the wall of tiles -->
 <div id="site">
   <header id="hero"><div><canvas id="opening"></canvas><h1 id="word">Teardown</h1>
-    <p id="lead">/*COUNT*/ devices you can take apart,<br>all the way down to the atoms.</p><p id="hint">Scroll to take it apart</p><p id="end">This is a walking robot from a research lab.<br><a href="#robot-legs">Open it in 3D</a></p></div></header>
+    <p id="lead">/*COUNT*/ things you can take apart,<br>all the way down to the atoms.</p><p id="hint">Scroll to take it apart</p><p id="end">This is a walking robot from a research lab.<br><a href="#robot-legs">Open it in 3D</a></p></div></header>
   <nav id="kinds" aria-label="Kinds of device"></nav>
   <div id="wall"></div>
-  <footer><p>Pick a device, pull the bar, click any part. Then keep scrolling into it.</p><div><p>Most of these models were made by 3D artists who share their work for free. The rest are put together from the makers' own factory files, so every screw is where it really is.</p><p>Each device names its author and links to the original. Where something had to be guessed, the project's notes say so.</p></div></footer>
+  <footer><p>Pick something, pull the bar, click any part. Then keep scrolling into it.</p><div><p>Most of these models were made by 3D artists who share their work for free. The rest are put together from the makers' own factory files, or for the living things from what scientists measured.</p><p>Each one names its author and links to the original. Where something had to be guessed, the project's notes say so.</p></div></footer>
 </div>
 <script>window.GLB={};window.LIBRARY=/*MODELS*/;window.FACE=/*WORKER*/;</script><script>/*JS*/</script></body></html>

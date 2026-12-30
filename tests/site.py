@@ -27,7 +27,7 @@ with sync_playwright() as p:
     pg.evaluate('y => scrollTo(0, y)', hero); pg.wait_for_timeout(400); t = pg.locator('.tile').first; r = t.bounding_box(); pg.evaluate('F.length = 0'); half = lambda: float(t.evaluate("a => a.style.getPropertyValue('--open') || 0"))
     for i in range(24): pg.mouse.move(r['x'] + r['width'] * (.05 + i * .035), r['y'] + 300); pg.wait_for_timeout(25)
     pg.wait_for_timeout(600); a = half(); f = sorted(pg.evaluate('F.slice(2)')); ok('moving across a tile takes it apart', a > .8 and t.locator('canvas').count() == 1, str(a)); ok('and it is smooth', f[int(len(f) * .98)] < 34, f'typical {f[len(f)//2]:.0f} ms, worst 2% {f[int(len(f)*.98)]:.0f} ms, worst {f[-1]:.0f} ms'); pg.mouse.move(r['x'] + r['width'] * .3, r['y'] + 300); pg.wait_for_timeout(500); ok('and back', .1 < half() < .5, str(half())); pg.mouse.move(800, 30); pg.wait_for_timeout(900); ok('leaving puts it back together', half() == 0 and t.locator('canvas').count() == 0)
-    for n, k in (('Computers', 'computers'), ('Parts', 'parts'), ('Robots', 'robots'), ('Gadgets', 'gadgets'), ('History', 'history'), ('All', '')):
+    for n, k in (('Computers', 'computers'), ('Parts', 'parts'), ('Robots', 'robots'), ('Gadgets', 'gadgets'), ('History', 'history'), ('Living things', 'life'), ('All', '')):
         pg.click(f'#kinds button:text-is("{n}")'); pg.wait_for_timeout(850); g = pg.evaluate(GAPS); want = sorted(q for q, m in models.items() if not k or m[0] == k); ok(f'{n}: the right tiles, no gaps', sorted(pg.eval_on_selector_all('.tile', 'a => a.map(x => x.dataset.k)')) == want and g[1] > .998 and not g[2], str(g))
     ok('the home page draws no 3D at all', pg.evaluate('DRAWN') == 0, str(pg.evaluate('DRAWN')))
     # in and out again
