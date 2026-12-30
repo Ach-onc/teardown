@@ -1,5 +1,6 @@
 """Photographs every device in the real app for the home page: python posters.py [--all] [names...]
 dist/pics/<name>.webp        the whole device
+dist/pics/<name>-wide.webp   the same, big and with more room at the sides: fills the window while the model loads
 dist/pics/<name>.js          24 small pictures of it coming apart
 dist/pics/hero.js            the opening: 48 pictures of the walking robot, once with its background and once cut out
 Only what changed is photographed again. The home page shows these, so it needs no 3D and no graphics card."""
@@ -38,7 +39,8 @@ window.P = {
   async tile() {
     const N = 24, W = 960, H = 640, film = []; P.size(W, H); P.film(N, [-.86, .86, -.72, .84]); const [c, x] = P.sheet(W, H);
     for (let i = 0; i < N; i++) { P.stand(i, i / (N - 1)); T.photo(12); x.drawImage(T.v.r.domElement, 0, 0, W, H); film.push(await P.webp(c, .82)); }
-    P.size(1620, 1080); P.stand(0, 0); T.photo(40); const [d, y] = P.sheet(1620, 1080); y.drawImage(T.v.r.domElement, 0, 0); return [await P.webp(d, .88), film];
+    P.size(1620, 1080); P.stand(0, 0); T.photo(40); const [d, y] = P.sheet(1620, 1080); y.drawImage(T.v.r.domElement, 0, 0); const one = await P.webp(d, .88);
+    P.size(2720, 1360); P.stand(0, 0); T.photo(40); const [e, z] = P.sheet(2720, 1360); z.drawImage(T.v.r.domElement, 0, 0); return [one, film, await P.webp(e, .86)];
   },
   async hero(from, to, n) {
     const W = 1920, H = 1080; P.size(W, H); P.film(n, [-.9, .9, -.8, .84]); const out = [], [c, x] = P.sheet(W, H), [m, z] = P.sheet(W, H);
@@ -53,7 +55,7 @@ def stamp(k):
     """Changes whenever the device, its card or the studio changes."""
     m = R / 'dist' / 'models' / f'{k}.js'
     h = hashlib.sha1((R / 'library' / f'{k}.json').read_bytes() + str(m.stat().st_mtime_ns).encode())
-    for f in ('posters.py', 'src/view.js', 'src/apart.js', 'src/finish.js', 'src/real.js'):
+    for f in ('posters.py', 'src/view.js', 'src/apart.js', 'src/finish.js', 'src/flesh.js', 'src/real.js'):
         h.update((R / f).read_bytes())
     return h.hexdigest()
 
@@ -89,7 +91,8 @@ def main():
                     (OUT / f'{tag}.webp').write_bytes(base64.b64decode(x))
             else:
                 pg.evaluate('k => P.open(k)', k)
-                whole, apart = pg.evaluate('P.tile()')
+                whole, apart, wide = pg.evaluate('P.tile()')
+                (OUT / f'{k}-wide.webp').write_bytes(base64.b64decode(wide))
                 (OUT / f'{k}.webp').write_bytes(base64.b64decode(whole))
                 film(OUT / f'{k}.js', **{k: apart})
             (marks / k).write_text(stamp(HERO if k == 'hero' else k))

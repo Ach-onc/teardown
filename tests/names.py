@@ -5,7 +5,7 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 R = pathlib.Path(__file__).parent.parent; errors = []
 with sync_playwright() as p:
-    b = p.chromium.launch(channel='chrome', headless=True, args=['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--force_high_performance_gpu']); pg = b.new_page(viewport={'width': 1690, 'height': 900}); pg.on('pageerror', lambda e: errors.append(str(e)[:300])); pg.goto((R/'dist/index.html').as_uri()); pg.wait_for_function('window.T')
+    b = p.chromium.launch(channel='chrome', headless=True, args=['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--force_high_performance_gpu']); pg = b.new_page(viewport={'width': 1690, 'height': 900}); pg.on('pageerror', lambda e: errors.append(str(e)[:300])); pg.on('console', lambda m: errors.append(m.text[:300]) if 'Shader Error' in m.text else None); pg.goto((R/'dist/index.html').as_uri()); pg.wait_for_function('window.T')
     for k in sys.argv[1:] or pg.evaluate('Object.keys(LIBRARY)'):
         pg.evaluate('k => { location.hash = k; }', k); pg.wait_for_function(f"document.querySelector('#wait').hidden && T.slug() == '{k}' && T.parts().length && !T.state().flying", timeout=30000); pg.wait_for_timeout(500)
         shape = np.asarray(Image.open(io.BytesIO(__import__('base64').b64decode(pg.evaluate("() => { T.cutout(true); const u = T.v.r.domElement.toDataURL('image/png').split(',')[1]; T.cutout(false); return u; }")))).convert('L').resize((1690, 900))) > 128

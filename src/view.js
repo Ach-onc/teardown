@@ -88,7 +88,7 @@ export function makeView(canvas) {
   // quality: 0 everything (gaming graphics) ... 4 bare but smooth
   v.level = -1; v.every = 1; let tick = 0;
   v.quality = n => {
-    n = Math.max(0, Math.min(4, n)); if (n === v.level) return; v.level = n; v.scale = [.74, .7, .64, .56, .5][n];          // while moving; a still picture is always drawn at full sharpness
+    n = Math.max(0, Math.min(4, n)); if (n === v.level) return; v.level = n; v.scale = [.88, .8, .7, .6, .5][n];          // while moving; a still picture is always drawn at full sharpness
     v.blur = n < 2; v.every = [1, 1, 2, 3, 5][n]; bloom.enabled = n < 4;
     key.shadow.mapSize.setScalar([2048, 2048, 2048, 1024, 1024][n]); key.shadow.map?.dispose(); key.shadow.map = null; key.shadow.radius = [3, 3, 3, 2, 2][n]; ao.beautyRenderTarget.dispose(); ao.beautyRenderTarget.samples = n < 3 ? 4 : 2;
     ao.setQualityMode(n < 2 ? 'Medium' : 'Low'); ao.configuration.aoSamples = [16, 12, 6, 4, 4][n]; ao.configuration.denoiseIterations = n < 2 ? 2 : 1; v.simple = n > 2; r.shadowMap.needsUpdate = true; if (v.w) v.resize();

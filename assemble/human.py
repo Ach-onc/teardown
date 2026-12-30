@@ -56,8 +56,8 @@ PARTS = [
     ('spinemuscles', r'iliocostalis|longissimus|spinalis|multifidus|rotator|levatores|interspinales|intertransvers|splenius|quadratus lumborum|serratus posterior|capitis', 'B2', 'muscle')]
 SKIN = {'muscle': '#6a201c', 'tendon': '#cdb99b', 'scalp': '#bda587', 'bone': '#dccfb2', 'tooth': '#ece4d0', 'gum': '#b5605a', 'cartilage': '#d3cab6', 'eye': '#ddd3c5', 'nerve': '#dfcfae', 'brain': '#c9998a', 'cerebellum': '#b98776', 'deepbrain': '#b58d80',
         'heart': '#751f1c', 'artery': '#a8201c', 'vein': '#3d4a78', 'lung': '#c98a86', 'fat': '#d8b36a', 'gut': '#c98476', 'stomach': '#c0736a', 'liver': '#5c221b', 'gall': '#5c7a3a', 'pancreas': '#d0a070', 'spleen': '#5e2430', 'colon': '#b98273', 'kidney': '#7a2d24'}
-FINE = {'face': 2.2, 'chewing': 1.4, 'teeth': 1.6, 'ears': 2.4, 'skull': 1.5, 'jaw': 1.4, 'hand': 1.5, 'handbones': 1.3, 'wristbones': 1.2, 'cortex': 1.5, 'heart': 1.4, 'coronary': 1.2, 'eyes': 1.2, 'intercostals': .55, 'diaphragm': .6, 'obliquedeep': .7, 'corset': .6, 'white': .4, 'deepbrain': .6, 'scalp': .5, 'smallgut': 1.6, 'largegut': 1.5, 'liver': 1.5, 'stomach': 1.5}
-BUDGET = 1.42e6
+FINE = {'face': 2.2, 'chewing': 1.4, 'teeth': 1.6, 'ears': 2.4, 'skull': 1.9, 'jaw': 1.4, 'hand': 1.5, 'handbones': 1.3, 'wristbones': 1.2, 'cortex': 1.5, 'heart': 1.4, 'coronary': 3, 'eyes': 1.2, 'intercostals': .55, 'diaphragm': .6, 'obliquedeep': .7, 'corset': .6, 'white': .4, 'deepbrain': .6, 'scalp': .5, 'smallgut': 1.6, 'largegut': 1.5, 'liver': 1.5, 'stomach': 1.5}
+BUDGET = 1.75e6
 
 
 def read(names):
@@ -87,6 +87,11 @@ def srgb(h):
     return np.array([int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)])
 
 
+# Which way the fibres run in the flat muscles that wrap around the trunk, as if it was rolled out like paper: away from the middle line, up
+RUNS = (('external oblique|external intercostal', (.62, .78)), ('internal oblique|internal intercostal|innermost intercostal', (.7, -.71)), ('transversus abdominis', (1, 0)), ('rectus abdominis', (0, 1)))
+TRUNK = [0., 125.]                                                                         # where its middle is, front to back, and how wide it is
+
+
 def fibres(P, name):
     """Straightens a muscle out: how far along it a point sits, and where across it. Also how much of it is tendon there: a muscle gets thin where it turns into tendon."""
     c = P.mean(0)
@@ -114,7 +119,15 @@ def fibres(P, name):
     end = np.abs((s - lo) / (hi - lo + 1e-9) - .5) * 2
     t = (1 - ss(.42, .66, thick)) * ss(.35, .6, end) if not flat else ss(.93, 1., end) * .7
     t = np.maximum(t, .75 * ss(.95, 1., end))
-    return np.c_[(q - M) / (W + .12 * big) * np.minimum(big, 12), s], t
+    if name == 'diaphragm':                                                                # its fibres run out from the middle like spokes
+        d = P - c
+        return np.c_[np.arctan2(d[:, 1], d[:, 0]) * 95, d[:, 2] * .15, np.hypot(d[:, 0], d[:, 1])], t
+    for what, (x, y) in RUNS:
+        if re.search(what, name):
+            d = np.c_[np.abs(P[:, 0]), TRUNK[0] - P[:, 1]]                                  # the right side is the mirror image
+            u = np.arctan2(d[:, 0], d[:, 1]) * TRUNK[1]
+            return np.c_[u * y - P[:, 2] * x, .5 * np.hypot(*d.T), u * x + P[:, 2] * y], t
+    return np.c_[(q - M) / (W + .12 * big) * big * 1.12, s], t                             # real millimetres at the thickest place, closer together where the muscle gets thin
 
 
 def main():
@@ -143,6 +156,9 @@ def main():
     for _ in range(50):
         k = (lo + hi) / 2
         lo, hi = (k, hi) if np.minimum(own, np.maximum(60, k * w)).sum() < BUDGET else (lo, k)
+    ribs = np.vstack([j[2] for j in jobs if 'external intercostal' in j[0]])
+    TRUNK[0] = (ribs[:, 1].min() + ribs[:, 1].max()) / 2
+    print('trunk', ribs.min(0).round(), ribs.max(0).round())
     thin = slim([(j[2], j[3]) for j in jobs], np.minimum(own, np.maximum(60, k * w)).astype(int))
     M, r = Model(), np.random.default_rng(4)
     for m in sorted({p[3] for p in PARTS}):
@@ -162,7 +178,7 @@ def main():
             fib, t = fibres(P, n)
             x, y, z = P.T
             if re.search('external oblique', n):
-                t = np.maximum(t, (.66 + .12 * np.sin(z / 17)) * (1 - ss(52, 88, np.abs(x) + .05 * np.abs(z - 1000))))       # so thin that the abs shine through
+                t = np.maximum(t, (.9 + .03 * np.sin(z / 17)) * (1 - ss(52, 88, np.abs(x) + .05 * np.abs(z - 1000))))       # so thin that the abs shine through
             if re.search('latissimus', n):
                 t = np.maximum(t, 1 - ss(18, 105, np.abs(x) + .55 * np.maximum(0, z - 960)))
             if re.search('transverse part of trapezius|descending part of trapezius', n):
@@ -173,7 +189,6 @@ def main():
                 t = np.maximum(t, .85 * np.max([1 - ss(3, 8, np.abs(z - h - 5 * np.sin(x / 14))) for h in (1003, 1062, 1122)], axis=0))
             if mat != 'muscle':
                 t[:] = 1
-            c = c * (1 - t[:, None]) + srgb(SKIN['tendon']) * t[:, None] if mat == 'muscle' else c
             a = t
         elif mat == 'eye':                                                                  # where the eye looks: straight ahead
             o = (P.min(0) + P.max(0)) / 2

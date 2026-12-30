@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 R = pathlib.Path(__file__).resolve().parent.parent; what = sys.argv[1] if len(sys.argv) > 1 else 'all'; bad = []
 def ok(n, c, d=''): print('PASS' if c else 'FAIL', n, d); c or bad.append(n)
 with sync_playwright() as p:
-    b = p.chromium.launch(channel='chrome', headless=True, args=['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--force_high_performance_gpu']); pg = b.new_page(viewport={'width': 1310, 'height': 900}); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:300])); pg.on('console', lambda m: m.type == 'error' and errs.append(m.text[:300]))
+    b = p.chromium.launch(channel='chrome', headless=True, args=['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--force_high_performance_gpu']); pg = b.new_page(viewport={'width': 1310, 'height': 900}); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:300])); pg.on('console', lambda m: errs.append(m.text[:300]) if 'Shader Error' in m.text else None); pg.on('console', lambda m: m.type == 'error' and errs.append(m.text[:300]))
     pg.goto((R / 'dist/index.html').as_uri(), timeout=60000); ready = "window.T&&document.querySelector('#wait').hidden"; pg.wait_for_function(ready); pg.evaluate("T.visit('iphone-12')"); pg.wait_for_function(ready + "&&T.slug()=='iphone-12'", timeout=60000); pg.wait_for_timeout(500)
     deep = lambda: pg.evaluate('T.deep()'); state = lambda: pg.evaluate('T.state()'); shot = lambda: Image.open(io.BytesIO(pg.screenshot(type='jpeg', quality=85))).convert('RGB').crop((0, 0, 1310, 900))
     def scroll(dy, n=1, gap=40):

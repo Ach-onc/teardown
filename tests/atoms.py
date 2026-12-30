@@ -8,7 +8,7 @@ BEST = "g=>{const o={};for(let y=70;y<700;y+=g)for(let x=40;x<960;x+=g){const q=
 def ok(name, good, note=''):
     global bad; bad += not good; print('PASS' if good else 'FAIL', name, note, flush=True)
 with sync_playwright() as p:
-    b = p.chromium.launch(channel='chrome', headless=True, args=['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--force_high_performance_gpu']); pg = b.new_page(viewport={'width': 1010, 'height': 760}); pg.on('pageerror', lambda e: errors.append(str(e)[:300])); pg.on('console', lambda m: m.type == 'error' and errors.append(m.text[:300]))
+    b = p.chromium.launch(channel='chrome', headless=True, args=['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--force_high_performance_gpu']); pg = b.new_page(viewport={'width': 1010, 'height': 760}); pg.on('pageerror', lambda e: errors.append(str(e)[:300])); pg.on('console', lambda m: errors.append(m.text[:300]) if 'Shader Error' in m.text else None); pg.on('console', lambda m: m.type == 'error' and errors.append(m.text[:300]))
     pg.goto((R/'dist/index.html').as_uri(), timeout=60000); pg.wait_for_function("window.T&&document.querySelector('#wait').hidden", timeout=60000)
     def look():                                                        # how much real detail there is. A soft gradient does not count, so the picture minus its blurred self
         im = Image.open(io.BytesIO(pg.screenshot(clip={'x': 330, 'y': 60, 'width': 600, 'height': 420}))).convert('L'); return ImageStat.Stat(ImageChops.difference(im, im.filter(ImageFilter.GaussianBlur(12)))).mean[0]
