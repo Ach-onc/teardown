@@ -5,19 +5,25 @@ Computer hardware you can take apart in your browser, and zoom into until you se
 The 3D models are made by people who share them under free licences. Each one is credited on the page.
 No AI makes the models. The short part descriptions were written with an AI's help. Each piece was looked at, but only a few were checked against repair guides.
 
-The laptop is special: its makers publish all their factory files, so `assemble/laptop.py` puts it together from those. Every
-part sits where its own screw holes say, and `pcb.py` paints the circuit boards from their drawings, track by track. The put
-together model is shared under the same licence as the files (CERN-OHL-S 2.0). Their logos are left out, as they ask.
+The laptop, game console, robot arm and mouse are special: their makers publish the real factory files, so the scripts in `assemble/`
+put them together from those. Every part sits where its own screw holes say, and `pcb.py` paints the circuit boards from their
+drawings, track by track. The put together models are shared under the same licences as the files. Logos are left out.
+
+What the files don't say is a guess: the pictures on the screens, the tracks on the robot arm's small boards, the mouse's feet and
+screws, and the look of the batteries.
 
 | Device | 3D model | Author | Licence |
 |---|---|---|---|
 | Laptop | [MNT Reform, factory files](https://source.mnt.re/reform/reform) | MNT Research | CERN-OHL-S 2.0 |
+| Game console | [F1GameStation, factory files](https://github.com/kami4ka/F1GameStation-Handheld) | kami4ka | CERN-OHL-S 2.0 |
 | Water-cooled PC | [Custom Desk with Buit-in Computer - DIY](https://sketchfab.com/3d-models/none-9f38227c33a2440eb80e89b1cae9c955) | rossrobotics | CC BY 4.0 |
+| Robot arm | [SO-101 robot arm, factory file](https://github.com/TheRobotStudio/SO-ARM100) | The Robot Studio | Apache 2.0 |
 | iPhone 12 | [iPhone 12](https://sketchfab.com/3d-models/iphone-12-teardown-708eaa5d195544918e5f70b69eedcdfa) | Peter_D | CC BY 4.0 |
 | Motherboard | [Rog Strix x370-f Motherboard](https://sketchfab.com/3d-models/none-56bd8923fdf341fd8d81b717055a61dd) | MUSHROOM_BUILDS | CC BY 4.0 |
 | Gaming PC | [Custom Gaming PC](https://sketchfab.com/3d-models/none-1a24273417534f69afa0f7c62b643ffc) | Yolala3D | Y3D | CC BY 4.0 |
 | Mini data centre | [Skyminer 2.0](https://sketchfab.com/3d-models/none-6d1ecf8d37774da5898463f5ec0f2b5d) | Vadim Fedenko | CC BY 4.0 |
 | Processor | [Processor Intel Core i9](https://sketchfab.com/3d-models/none-cdfe2dfc7b884f25964ada8b11dc535b) | Ivan Vakulko | CC BY 4.0 |
+| Mouse | [Ploopy Mouse, factory files](https://github.com/ploopyco/mouse) | Ploopy | CERN-OHL-S 2.0 |
 | Graphics card | [GeForce RTX 3080 Graphics Card](https://sketchfab.com/3d-models/none-8b947ee1bf7a4e3d8ffa1c24893ac160) | _surovic_ | CC BY 4.0 |
 | Twin graphics card | [Placa de video - GTX 690](https://sketchfab.com/3d-models/none-66f275db55764a8785e9735ebe684a07) | Sin Red | CC BY 4.0 |
 | 3D card | [VideoCard 3Dfx Voodoo Graphics](https://sketchfab.com/3d-models/none-809264c79923462a82dbc8ec70fe1624) | Хлюпич | CC BY 4.0 |

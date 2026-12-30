@@ -27,7 +27,7 @@ with sync_playwright() as p:
         for kind, (rho, x, view, sx, sy) in seen.items():
             view or pg.evaluate('k=>T.load(k)', k); pg.evaluate('x=>T.set(x)', x); view and pg.evaluate('v=>T.look(v,1)', view); still()
             near = pg.evaluate(BEST, 35).get(kind) or pg.evaluate(BEST, 11).get(kind)                         # the camera never stands in exactly the same place twice, so point at it again
-            if not near: wrong.append((kind, 'gone')); continue
+            if not near: wrong.append((kind, 'gone', x, view, list(pg.evaluate(BEST, 35)), [round(c) for c in pg.evaluate('T.v.cam.position.toArray()')])); continue
             sx, sy = near[2:]
             if not pg.evaluate('p=>T.sink(...p)', [sx, sy]): wrong.append(kind); continue
             pg.wait_for_function('T.deep()&&T.deep().ready', timeout=30000); d = pg.evaluate('T.deep()'); d['kind'] == kind or wrong.append((kind, d['kind']))

@@ -47,7 +47,7 @@ function ground() {
   const b = boxOf(shown()), s = b.getBoundingSphere(new THREE.Sphere()), k = Math.max(1, s.radius / R), c = key.shadow.camera; floor.position.y = b.min.y - .05; lamp = s; lights(); c.left = c.bottom = -s.radius * 1.9; c.right = c.top = s.radius * 1.9; c.near = 5; c.far = 260 * k; c.updateProjectionMatrix(); v.dirty = true; return s;
 }
 function frame() {
-  const s = ground(), dir = V(...(model.view || [-.36, .36, .86])).normalize(); fit = { c: s.center, d: reach(dir, s.center, alone ? .9 : .8) }; fly = spot = null; setZoom(0); ctl.target.copy(s.center); cam.position.copy(s.center).addScaledVector(dir, fit.d);
+  const s = ground(), dir = V(...(model.view || [-.36, .36, .86])).normalize(); fit = { c: s.center, d: reach(dir, s.center, alone ? .9 : .8) }; fly = spot = null; setZoom(0); ctl.target.copy(s.center); cam.position.copy(s.center).addScaledVector(dir, fit.d); cam.lookAt(s.center); cam.updateMatrixWorld();          // look the right way at once, not on the next frame
 }
 // Work out the fit again for the current pose and angle. keep = how much of the zoom and of the offset survives: 1 keeps the view as it was, less moves it towards 'everything in the picture'.
 // A part can shoot out suddenly. So the camera looks ahead to where the bar is going and starts backing off early, but it is never closer than what fits right now.

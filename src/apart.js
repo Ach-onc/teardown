@@ -5,7 +5,7 @@ const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), boxOf = ms => { c
 const ease = t => t <= 0 ? 0 : t >= 1 ? 1 : t < .5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2;
 
 // Card settings (card.apart): stay = pieces that never move, rules = who goes where, in order.
-// A rule: match, dir ('front', 'back', 'left', 'right', 'up', 'down', 'spoke', 'side'), on (rides on another piece first), by (fixed distance), gap,
+// A rule: match, dir ('front', 'back', 'left', 'right', 'up', 'down', 'spoke', 'side', or [x, y, z]), on (rides on another piece, which may ride on a third; $1 = the first group of match), by (fixed distance), gap,
 // together (pieces of the same kind leave as one flat layer; 'all' = everything in this rule does), wave (they start one after another from left to right, this many in one go),
 // flip (it turns over like a page on the way out, together with everything that rides on it),
 // stair (pieces in a row, like boards in a rack, rise like steps: the one furthest back goes highest, each step this high).
@@ -17,8 +17,8 @@ export function layers(meshes, card, nameOf) {
   const SIDE = { front: V(0, 0, 1), back: V(0, 0, -1), up: V(0, 1, 0), down: V(0, -1, 0), left: V(-1), right: V(1) }, spokes = (how.spokes || []).map(a => V(Math.cos(a * Math.PI / 180), 0, Math.sin(a * Math.PI / 180)));
   const main = how.axis === 'up' ? ['up', 'down'] : ['front', 'back'], rules = how.rules.map((r, i) => ({ ...r, i, re: new RegExp(r.match) }));
   for (const p of pieces) { if (p.stay) continue; const r = p.rule = rules.find(r => r.re.test(p.n) && (!r.where || p.c.clone().sub(mid).dot(SIDE[r.where]) > 0)) || { i: 99 }, off = p.c.clone().sub(mid);
-    p.dir = r.dir === 'spoke' ? spokes.reduce((a, b) => b.dot(off) > a.dot(off) ? b : a) : r.dir === 'side' ? off.setZ(0).normalize() : SIDE[r.dir] || SIDE[off.dot(SIDE[main[0]]) >= 0 ? main[0] : main[1]];
-    p.on = r.on && pieces.find(q => new RegExp(r.on).test(q.n)); }
+    p.dir = r.dir === 'spoke' ? spokes.reduce((a, b) => b.dot(off) > a.dot(off) ? b : a) : r.dir === 'side' ? off.setZ(0).normalize() : (Array.isArray(r.dir) ? V(...r.dir).normalize() : SIDE[r.dir]) || SIDE[off.dot(SIDE[main[0]]) >= 0 ? main[0] : main[1]];
+    const at = r.on && new RegExp(r.on.replace(/\$(\d)/g, (_, i) => p.n.match(r.re)[i])); p.on = at && pieces.find(q => q !== p && at.test(q.n)); }
   // how far out each piece goes: past everything already standing in its way, plus a gap
   const span = (b, d) => { let lo = 1e9, hi = -1e9; for (let i = 0; i < 8; i++) { const v = V(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).dot(d); lo = Math.min(lo, v); hi = Math.max(hi, v); } return [lo, hi]; }, lanes = new Map();
   for (const p of pieces) if (!p.stay) { const k = p.dir.toArray().map(x => x.toFixed(2)) + (p.on?.n || ''); if (!lanes.has(k)) lanes.set(k, []); lanes.get(k).push(p); }
@@ -35,9 +35,9 @@ export function layers(meshes, card, nameOf) {
   const T = steps.length + 1.1; steps.forEach((s, i) => s.list.forEach((p, j) => { p.t0 = (i + .5 * j / s.list.length) / T; p.len = 1.6 / T; }));
   const q = new THREE.Quaternion(), k = V(), P0 = V(), local = (m, v) => v.clone().applyMatrix3(new THREE.Matrix3().setFromMatrix4(new THREE.Matrix4().copy(m.parent.matrixWorld).invert()));
   // flip: the piece turns over on its way out, and takes along everything that rides on it (over = show it turned over right away, for looking at one part)
-  const moves = go.flatMap(p => p.meshes.map(m => { const base = p.on || p, f = base.rule.flip && { axis: local(m, V(0, 0, 1)).normalize(), c: m.parent.worldToLocal(base.mid.clone()), home: m.quaternion.clone() };
-    return { m, p, base, f, at: m.position.clone(), own: local(m, p.dir.clone().multiplyScalar(p.by)), ride: p.on && local(m, p.on.dir.clone().multiplyScalar(p.on.by)) }; }));
+  const moves = go.flatMap(p => p.meshes.map(m => { const under = []; for (let q = p.on; q; q = q.on) under.push(q); const base = under.at(-1) || p, f = base.rule.flip && { axis: local(m, V(0, 0, 1)).normalize(), c: m.parent.worldToLocal(base.mid.clone()), home: m.quaternion.clone() };
+    return { m, p, base, f, at: m.position.clone(), own: local(m, p.dir.clone().multiplyScalar(p.by)), ride: under.map(q => [q, local(m, q.dir.clone().multiplyScalar(q.by))]) }; }));
   return (t, over) => { for (const { m, p, base, f, at, own, ride } of moves) {
-    const e = ease((t - p.t0) / p.len), g = (t - base.t0) / base.len, r = ride ? ease(g) : 0; m.position.copy(at); if (f) { q.setFromAxisAngle(f.axis, Math.PI * (over ? 1 : ease(g * 1.4 - .4))); if (ride) m.position.addScaledVector(own, e); m.position.sub(f.c).applyQuaternion(q).add(f.c); m.quaternion.copy(q).multiply(f.home); if (!ride) m.position.addScaledVector(own, e); }
-    else m.position.addScaledVector(own, e); if (ride) m.position.addScaledVector(ride, r); } };
+    const e = ease((t - p.t0) / p.len), g = (t - base.t0) / base.len, rides = ride.length; m.position.copy(at); if (f) { q.setFromAxisAngle(f.axis, Math.PI * (over ? 1 : ease(g * 1.4 - .4))); if (rides) m.position.addScaledVector(own, e); m.position.sub(f.c).applyQuaternion(q).add(f.c); m.quaternion.copy(q).multiply(f.home); if (!rides) m.position.addScaledVector(own, e); }
+    else m.position.addScaledVector(own, e); for (const [q, far] of ride) m.position.addScaledVector(far, ease((t - q.t0) / q.len)); } };
 }

@@ -210,8 +210,8 @@ class Model:
             g['scenes'][0]['nodes'].append(len(g['nodes']) - 1)
         out.extend(b'\0' * (-len(out) % 4))
         g['buffers'] = [{'byteLength': len(out)}]
-        for k in ('images', 'textures', 'samplers'):
-            if not g[k] or not g['images']:
+        for k in ('samplers', 'textures', 'images'):
+            if not g.get('images') and k in g or not g[k]:
                 g.pop(k)
         j = json.dumps(g, separators=(',', ':')).encode()
         j += b' ' * (-len(j) % 4)
@@ -331,3 +331,221 @@ class Marks:
             u = np.array([[0, 0], [0, 1], [1, 1], [1, 0]], float)
         uv = (u * [W - 1, H - 1] + [cx, cy] + .5) / self.im.size
         return P, np.tile([0, 0, 1.], (4, 1)), np.array([[0, 1, 2], [0, 2, 3]]), uv
+
+
+def fit(A, B):
+    """The turn and shift that lays the points A onto the points B (the same shape somewhere else)."""
+    a, b = A.mean(0), B.mean(0)
+    U, _, V = np.linalg.svd((A - a).T @ (B - b))
+    R = (U @ np.diag([1, 1, np.sign(np.linalg.det(U @ V))]) @ V).T
+    return R, b - R @ a
+
+
+def sketch(w, h, pads, outlines=(), holes=(), seed=1, mask=(13, 62, 44), k=36, words=()):
+    """A believable circuit board picture for boards whose real drawing is not public.
+    All in millimetres from the top left: pads and outlines (x0, y0, x1, y1), holes (x, y, radius)."""
+    from PIL import ImageDraw, ImageFont
+    import random
+    r = random.Random(seed)
+    W, H = round(w * k), round(h * k)
+    im = Image.new('RGB', (W, H), tuple(int(c * 1.22) for c in mask))
+    d = ImageDraw.Draw(im)
+    g = .25                                                     # the routing grid, in millimetres
+    taken = np.zeros((int(w / g) + 2, int(h / g) + 2), int)
+    for i, (a, b, c, e) in enumerate(pads):
+        taken[max(0, int(a / g) - 1):int(c / g) + 2, max(0, int(b / g) - 1):int(e / g) + 2] = i + 1
+    for x, y, q in holes:
+        taken[max(0, int((x - q) / g) - 1):int((x + q) / g) + 2, max(0, int((y - q) / g) - 1):int((y + q) / g) + 2] = -1
+    C = [((a + c) / 2, (b + e) / 2) for a, b, c, e in pads]
+    tracks, vias = [], []
+
+    def lay(p, q, own):
+        (x0, y0), (x1, y1) = p, q
+        dx, dy = x1 - x0, y1 - y0
+        m = min(abs(dx), abs(dy))
+        bend = (x0 + m * np.sign(dx), y0 + m * np.sign(dy)) if r.random() < .5 else (x1 - m * np.sign(dx), y1 - m * np.sign(dy))
+        cells = set()
+        for (ax, ay), (bx, by) in ((p, bend), (bend, q)):
+            n = int(max(abs(bx - ax), abs(by - ay)) / g * 2) + 1
+            for t in np.linspace(0, 1, n + 1):
+                c = int((ax + (bx - ax) * t) / g), int((ay + (by - ay) * t) / g)
+                if not (0 < c[0] < taken.shape[0] - 1 and 0 < c[1] < taken.shape[1] - 1) or taken[c] not in (0, *own):
+                    return False
+                cells.add(c)
+        for c in cells:
+            taken[c[0] - 1:c[0] + 2, c[1] - 1:c[1] + 2][taken[c[0] - 1:c[0] + 2, c[1] - 1:c[1] + 2] == 0] = own[0]
+        tracks.append(((p, bend, q), r.choice((.16, .16, .16, .3))))
+        return True
+    for i, p in enumerate(C):
+        near = sorted(range(len(C)), key=lambda j: np.hypot(C[j][0] - p[0], C[j][1] - p[1]))[1:14]
+        r.shuffle(near)
+        if not any(lay(p, C[j], (i + 1, j + 1)) for j in near[:9]):
+            for _ in range(12):
+                a, l = r.randrange(8) * np.pi / 4, r.uniform(.8, 3)
+                v = p[0] + l * np.cos(a), p[1] + l * np.sin(a)
+                if lay(p, v, (i + 1,)):
+                    vias.append(v)
+                    break
+    for _ in range(int(w * h / 14)):
+        p = r.uniform(1, w - 1), r.uniform(1, h - 1)
+        if taken[int(p[0] / g), int(p[1] / g)] == 0:
+            a, l = r.randrange(8) * np.pi / 4, r.uniform(2, min(w, h) / 2)
+            q = p[0] + l * np.cos(a), p[1] + l * np.sin(a)
+            if lay(p, q, (999,)):
+                vias += [p, q]
+    t = lambda p: (p[0] * k, p[1] * k)
+    for grow, color in ((.36, tuple(int(c * .72) for c in mask)), (0, tuple(int(c * 1.7 + 16) for c in mask))):
+        for path, wide in tracks:
+            d.line([t(p) for p in path], fill=color, width=max(1, int((wide + grow) * k)), joint='curve')
+            for p in path:
+                q = (wide + grow) / 2 * k
+                d.ellipse([p[0] * k - q, p[1] * k - q, p[0] * k + q, p[1] * k + q], fill=color)
+    gold = (206, 170, 100)
+    for x, y in vias:
+        d.ellipse([(x - .27) * k, (y - .27) * k, (x + .27) * k, (y + .27) * k], fill=gold)
+        d.ellipse([(x - .13) * k, (y - .13) * k, (x + .13) * k, (y + .13) * k], fill=(24, 26, 22))
+    for a, b, c, e in pads:
+        d.rectangle([a * k, b * k, c * k, e * k], fill=gold)
+    for x, y, q in holes:
+        q += .45
+        d.ellipse([(x - q) * k, (y - q) * k, (x + q) * k, (y + q) * k], fill=gold)
+    ink = (222, 226, 222)
+    for a, b, c, e in outlines:
+        d.rectangle([a * k, b * k, c * k, e * k], outline=ink, width=max(2, int(.13 * k)))
+    for x, y, size, s in words:
+        d.text((x * k, y * k), s, font=ImageFont.truetype(pcb.FONT, int(size * k)), fill=ink)
+    return im
+
+
+def screw(top, length, d, head, away=(0, 0, 1)):
+    """A pan head screw with a cross slot and a real thread. top = where the head starts, away = where the head points."""
+    n, m, pitch = 48, 14, d * .18
+    turns = int(length / pitch)
+    rows = [(0, 0)]
+    prof = [(head / 2 * np.sin(a), head * .32 * np.cos(a)) for a in np.linspace(.0, np.pi / 2, 9)][1:] + [(head / 2, 0), (d / 2, 0)]
+    a = np.linspace(0, 2 * np.pi, n + 1)
+    P, F = [], []
+    shape_ = [(r, z) for r, z in prof]
+    for r, z in shape_:
+        P.append(np.c_[r * np.cos(a), r * np.sin(a), np.full(n + 1, z)])
+    for i in range(turns * 4 + 1):                               # the thread winds down in one long spiral
+        z = -(i / 4 * pitch) - a / (2 * np.pi) * pitch
+        r = d / 2 * np.where(i % 4 in (0, 1), 1, .8)
+        r = r if z.min() > -length + d * .3 else r * .8
+        P.append(np.c_[r * np.cos(a), r * np.sin(a), np.maximum(z, -length)])
+    P.append(np.c_[0 * a, 0 * a, np.full(n + 1, -length)])
+    k = len(P)
+    top_ = np.array([[0, 0, head * .32]])
+    P = np.vstack(P + [top_])
+    for i in range(k - 1):
+        for j in range(n):
+            u = i * (n + 1) + j
+            F += [[u, u + n + 1, u + 1], [u + 1, u + n + 1, u + n + 2]]
+    F += [[len(P) - 1, j, j + 1] for j in range(n)]
+    away = np.array(away, float)
+    side = np.cross(away, [1, 0, 0] if abs(away[0]) < .9 else [0, 1, 0])
+    side /= np.linalg.norm(side)
+    M = np.stack([np.cross(side, away), side, away], 1)
+    cross = []
+    for u, v in ((.3, .075), (.075, .3)):                       # the slot: two dark bars let into the head
+        q, f = box((-u * head, -v * head, head * .18), (u * head, v * head, head * .325))
+        cross.append((q @ M.T + top, f))
+    return P @ M.T + top, np.array(F), cross
+
+
+def rounded(lo, hi, r, z0, z1, n=10, r2=None):
+    """A flat plate with round corners between two heights."""
+    pts = []
+    for cx, cy, a in ((hi[0] - r, hi[1] - r, 0), (lo[0] + r, hi[1] - r, 90), (lo[0] + r, lo[1] + r, 180), (hi[0] - r, lo[1] + r, 270)):
+        t = np.radians(np.linspace(a, a + 90, n))
+        pts.append(np.c_[cx + r * np.cos(t), cy + r * np.sin(t)])
+    p = np.vstack(pts)
+    return prism(p, z0, z1)
+
+
+def prism(p, z0, z1):
+    """A flat outline pulled up from z0 to z1 (the outline must bulge outwards everywhere)."""
+    p = np.asarray(p, float)
+    if ((np.roll(p[:, 0], -1) - p[:, 0]) * (np.roll(p[:, 1], -1) + p[:, 1])).sum() > 0:
+        p = p[::-1]
+    n = len(p)
+    P = np.vstack([np.c_[p, np.full(n, z0)], np.c_[p, np.full(n, z1)]])
+    i, j = np.arange(n), (np.arange(n) + 1) % n
+    k = np.arange(1, n - 1)
+    return P, np.r_[np.c_[i, j, i + n], np.c_[j, j + n, i + n], np.c_[0 * k, k + 1, k], np.c_[0 * k + n, k + n, k + 1 + n]]
+
+
+def legs(lo, hi, z, pads, thick=.18):
+    """Bent metal legs from the side of a chip (lo-hi, at height z) down to its pads (x0, y0, x1, y1) at height 0."""
+    out = []
+    lo, hi = np.array(lo, float), np.array(hi, float)
+    for a, b, c, d in pads:
+        c0 = np.array([(a + c) / 2, (b + d) / 2])
+        over = np.maximum(np.maximum(lo - c0, c0 - hi), 0)
+        ax = int(over[1] > over[0])
+        s = 1 if c0[ax] > (lo[ax] + hi[ax]) / 2 else -1
+        w = min((c - a, d - b)[1 - ax] * .62, 1.2) / 2
+        edge = hi[ax] if s > 0 else lo[ax]
+        foot0, foot1 = sorted(((a, b)[ax], (c, d)[ax]), key=lambda v: abs(v - edge))
+        knee = edge + s * max(.12, abs(foot0 - edge) + .1)
+        toe = knee + s * min(.9, abs(foot1 - knee) - .1)
+        path = [(edge - s * .1, z), (knee, z), (knee + s * .12, thick / 2 + .02), (toe, thick / 2 + .02)]
+        pts = []
+        for q0, q1 in zip(path, path[1:]):
+            u = np.array(q1) - q0
+            u /= np.linalg.norm(u)
+            nrm = np.array([-u[1], u[0]]) * thick / 2
+            pts.append((np.array(q0) - u * thick * .3, np.array(q1) + u * thick * .3, nrm))
+        for q0, q1, nrm in pts:
+            ring = np.array([q0 - nrm, q1 - nrm, q1 + nrm, q0 + nrm])
+            P = np.zeros((8, 3))
+            for k, e in enumerate((-w, w)):
+                P[k * 4:k * 4 + 4, ax] = ring[:, 0]
+                P[k * 4:k * 4 + 4, 2] = ring[:, 1]
+                P[k * 4:k * 4 + 4, 1 - ax] = c0[1 - ax] + e
+            F = np.array([[0, 1, 2], [0, 2, 3], [4, 6, 5], [4, 7, 6], *[t for i in range(4) for t in ([i, i + 4, (i + 1) % 4], [(i + 1) % 4, i + 4, (i + 1) % 4 + 4])]])
+            out.append((P, F))
+    return out
+
+
+def collar(c, inner, outer, z0, z1, teeth=0, n=96):
+    """A ring standing on the xy plane, with a knurled outside if teeth is given."""
+    t = np.linspace(0, 2 * np.pi, n + 1)[:-1]
+    r = outer * (1 - .05 * (np.sin(t * teeth) > 0)) if teeth else np.full(n, outer)
+    a, b = np.c_[c[0] + r * np.cos(t), c[1] + r * np.sin(t)], np.c_[c[0] + inner * np.cos(t), c[1] + inner * np.sin(t)]
+    P = np.vstack([np.c_[q, np.full(n, z)] for q in (a, b) for z in (z0, z1)])   # 0 outside low, 1 outside high, 2 inside low, 3 inside high
+    i, j = np.arange(n), (np.arange(n) + 1) % n
+    quad = lambda p, q, r_, s_: np.r_[np.c_[p, q, r_], np.c_[p, r_, s_]]
+    return P, np.r_[quad(i, j, j + n, i + n), quad(j + 2 * n, i + 2 * n, i + 3 * n, j + 3 * n), quad(i + n, j + n, j + 3 * n, i + 3 * n), quad(j, i, i + 2 * n, j + 2 * n)]
+
+
+def ribbon(path, x0, x1, thick=.12, soft=8):
+    """A flat cable running along a path in the yz plane, between x0 and x1. Returns shape and picture place (across, along)."""
+    p = np.array(path, float)
+    for _ in range(3):                                          # round the bends
+        q = [p[0]]
+        for a, b in zip(p, p[1:]):
+            q += [a * .75 + b * .25, a * .25 + b * .75]
+        p = np.array(q + [p[-1]])
+    d = np.gradient(p, axis=0)
+    d /= np.linalg.norm(d, axis=1)[:, None]
+    nrm = np.c_[-d[:, 1], d[:, 0]] * thick / 2
+    far = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]
+    P, N, F, uv = [], [], [], []
+    for s in (1, -1):
+        k = len(P) * len(p) * 2 if P else 0
+        q = p + nrm * s
+        for x, u in ((x0, 0), (x1, 1)):
+            P.append(np.c_[np.full(len(p), x), q])
+            N.append(np.c_[np.zeros(len(p)), nrm * s / (thick / 2)])
+            uv.append(np.c_[np.full(len(p), u), far / far[-1]])
+        k = (0 if s > 0 else 2) * len(p)
+        i = np.arange(len(p) - 1) + k
+        m = len(p)
+        f = np.r_[np.c_[i, i + m, i + 1], np.c_[i + 1, i + m, i + m + 1]]
+        F.append(f if s < 0 else f[:, ::-1])
+    P, N, F = np.vstack(P), np.vstack(N), np.vstack(F)
+    t = P[F[0]]
+    if np.dot(np.cross(t[1] - t[0], t[2] - t[0]), N[F[0][0]]) < 0:
+        F = F[:, ::-1]
+    return P, N, F, np.vstack(uv)
