@@ -85,7 +85,7 @@ function choose(p) { if (alone) { if (sel.part === p) return; const old = alone;
 function solo() {
   spot = null; refit = false; const home = { p: cam.position.clone(), t: ctl.target.clone() }; let ms = sel.meshes;
   if (sel.whole && sel.part.one) { const o = ms.map(m => [ballOf([m]).radius, m]).sort((a, b) => a[0] - b[0]); ms = [o[o.length >> 1][1]]; }          // screws and the like: show a typical one
-  else if (sel.whole) { move(0); stage.updateMatrixWorld(true); }                                                                                       // a part made of several pieces: show it put together
+  else { move(sel.whole ? 0 : open, true); stage.updateMatrixWorld(true); }                                                                                       // a part made of several pieces: show it put together
   const s = ballOf(ms), k = R / s.radius; alone = { meshes: ms, home, scale: stage.scale.x }; for (const p of parts) for (const m of p.meshes) m.visible = ms.includes(m);
   // blow the part up to the size the studio lights were made for
   stage.scale.multiplyScalar(k); stage.position.copy(s.center).multiplyScalar(1 - k); stage.updateMatrixWorld(true); document.body.classList.add('alone'); glow(null);
