@@ -2,6 +2,8 @@
 
 Computers, a human, a flower, a virus and a whole bacterium, all to take apart in your browser and zoom into until you see atoms.
 
+**[Try it in your browser](https://teardown-site-iota.vercel.app)**
+
 <img src="media/opening.webp" width="100%" alt="A walking robot comes apart piece by piece and goes back together">
 
 | | |
