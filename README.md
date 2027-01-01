@@ -2,13 +2,13 @@
 
 Computers, a human, a flower, a virus and a whole bacterium, all to take apart in your browser and zoom into until you see atoms.
 
-<img src="media/opening.gif" width="100%" alt="A walking robot comes apart piece by piece and goes back together">
+<img src="media/opening.webp" width="100%" alt="A walking robot comes apart piece by piece and goes back together">
 
 | | |
 |---|---|
-| ![iPhone coming apart](media/iphone-12.gif) | ![Graphics card coming apart](media/graphics-card.gif) |
-| ![Human coming apart in layers](media/human.gif) | ![Game console coming apart](media/game-console.gif) |
-| ![Virus coming apart](media/phage.gif) | ![Hard drive coming apart](media/hard-drive.gif) |
+| ![iPhone coming apart](media/iphone-12.webp) | ![Graphics card coming apart](media/graphics-card.webp) |
+| ![Human coming apart in layers](media/human.webp) | ![Game console coming apart](media/game-console.webp) |
+| ![Virus coming apart](media/phage.webp) | ![Hard drive coming apart](media/hard-drive.webp) |
 
 From the main board of a phone down to the atoms in its chip:
 
@@ -137,7 +137,7 @@ Scroll back out, or press Esc, to return. On the iPhone's processor it leads int
 | `prepare.py`, `src/prepare.js`, `src/smooth.js` | run once per new model: cuts it into real parts, rounds off blocky curves and saves `smooth.glb` next to the original |
 | `build.py` | puts it all in `dist/` |
 | `posters.py` | photographs every device in the real app for the front page. Run it after `build.py` when a device or the lighting changed, it only redoes what is out of date |
-| `media.py` | makes the pictures and GIFs in this README. Run it after `posters.py` |
+| `media.py` | makes the pictures and animations in this README. Run it after `posters.py` |
 | `tests/site.py` | uses the front page like a person: opening, tiles, filters, in and out of devices, small windows |
 | `tests/names.py` | checks on pictures that no name sits on top of its device |
 | `tests/use.py` | uses the page of a device like a person |

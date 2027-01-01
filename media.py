@@ -1,6 +1,6 @@
-"""Makes the pictures and GIFs in the README: python media.py [opening] [wall] [apart] [dive]
-Run it after posters.py. It photographs the real app in a hidden browser and needs ffmpeg."""
-import base64, io, json, pathlib, subprocess, sys, tempfile
+"""Makes the pictures and animations in the README: python media.py [opening] [wall] [apart [names...]] [dive]
+Run it after posters.py. It photographs the real app in a hidden browser."""
+import base64, io, json, pathlib, sys
 from PIL import Image
 from playwright.sync_api import sync_playwright
 from posters import CHROME, TOOLS
@@ -14,24 +14,22 @@ FILM = '''async n => { const W = 1080, H = 720, out = []; P.size(W, H); P.film(n
   for (let i = 0; i < n; i++) { P.stand(i, i / (n - 1)); T.photo(12); x.drawImage(T.v.r.domElement, 0, 0, W, H); out.push(await P.webp(c, .95)); } return out; }'''
 
 
-def gif(name, frames, width, fps, colours=160, hold=(.6, 1.2), back=True):
-    """frames: pictures as bytes. Waits at both ends and plays back to the start, so it loops without a jump."""
-    order = [0] * round(hold[0] * fps) + list(range(len(frames))) + [len(frames) - 1] * round(hold[1] * fps)
-    order += list(range(len(frames) - 2, 0, -1)) if back else []
-    with tempfile.TemporaryDirectory() as d:
-        pics = [Image.open(io.BytesIO(f)).convert('RGB') for f in frames]
-        for i, j in enumerate(order):
-            pics[j].save(f'{d}/{i:04}.png', compress_level=1)
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(fps), '-i', f'{d}/%04d.png', '-vf',
-                        f'scale={width}:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors={colours}:stats_mode=full[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle',
-                        str(OUT / f'{name}.gif')], check=True)
-    print(name, f'{(OUT / f"{name}.gif").stat().st_size / 1e6:.1f} MB', flush=True)
+def film(name, frames, width, ms, hold=(600, 1200), back=True, quality=70):
+    """frames: pictures as bytes. Waits at both ends and plays back to the start, so it loops without a jump.
+    WebP and not GIF: a fraction of the size, and GitHub shows a GIF only once all of it has arrived."""
+    pics = [Image.open(io.BytesIO(f)).convert('RGB') for f in frames]
+    pics = [p.resize((width, round(p.height * width / p.width)), Image.LANCZOS) for p in pics]
+    times = [hold[0]] + [ms] * (len(pics) - 2) + [hold[1]]
+    if back:
+        pics, times = pics + pics[-2:0:-1], times + [ms] * (len(pics) - 2)
+    pics[0].save(OUT / f'{name}.webp', save_all=True, append_images=pics[1:], duration=times, loop=0, quality=quality, method=4)
+    print(name, f'{(OUT / f"{name}.webp").stat().st_size / 1e6:.1f} MB', flush=True)
 
 
 def opening():
-    film = (PICS / 'hero.js').read_text('ascii')
-    frames = json.loads(film[len('FILM("back",'):film.index(');FILM(')])
-    gif('opening', [base64.b64decode(f) for f in frames], 800, 20, colours=128)
+    text = (PICS / 'hero.js').read_text('ascii')
+    frames = json.loads(text[len('FILM("back",'):text.index(');FILM(')])
+    film('opening', [base64.b64decode(f) for f in frames], 1200, 50)
 
 
 def wall(cols=4, w=480, h=320, gap=8):
@@ -45,9 +43,9 @@ def wall(cols=4, w=480, h=320, gap=8):
 
 def apart(pg):
     pg.evaluate(TOOLS)
-    for k in APART:
+    for k in [k for k in APART if k in sys.argv] or APART:
         pg.evaluate('k => P.open(k)', k)
-        gif(k, [base64.b64decode(f) for f in pg.evaluate(FILM, 40)], 540, 18)
+        film(k, [base64.b64decode(f) for f in pg.evaluate(FILM, 40)], 720, 55)
 
 
 def dive(pg, n=120):
@@ -64,9 +62,7 @@ def dive(pg, n=120):
         pg.evaluate('u => T.at(u)', .5 + 11.5 * i / (n - 1))
         pg.wait_for_timeout(160)
         frames.append(pg.screenshot(type='png'))
-    pics = [Image.open(io.BytesIO(f)).convert('RGB') for f in frames]         # too many colours and details for a GIF, which would be four times as big
-    pics[0].save(OUT / 'dive.webp', save_all=True, append_images=pics[1:], duration=[600] + [90] * (n - 2) + [2500], loop=0, quality=62, method=4)
-    print('dive', f'{(OUT / "dive.webp").stat().st_size / 1e6:.1f} MB', flush=True)
+    film('dive', frames, 960, 90, hold=(600, 2500), back=False, quality=62)
 
 
 if __name__ == '__main__':
